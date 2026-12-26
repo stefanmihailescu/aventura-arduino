@@ -1,0 +1,2475 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aventura Arduino</title>
+<meta name="claude:search" content="Tutorial interactiv în limba română despre Arduino UNO, pentru începători de 13 ani. Lecții pas cu pas despre componente, breadboard, LED-uri, rezistori, senzori și programare în Arduino Cloud Editor, cu simulare în Wokwi. Fiecare lecție are quiz-uri, întrebări de gândire și un proiect practic. Seamănă cu un manual de robotică pentru copii, cu desene ale plăcii și un breadboard pe care poți da click.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c1d1f);--ink:light-dark(#11292b,#e6f2f2);--soft:light-dark(#4a6466,#a9c3c4);
+--teal:#00878f;--deep:light-dark(#005a61,#7fd6dc);--band:light-dark(#00878f,#04545a);
+--panel:light-dark(#e8f5f5,#12302f);--line:light-dark(#cfe3e3,#24484a);
+--acc:#ffc23d;--red:light-dark(#d93a2b,#ff7a6b);--ok:light-dark(#1d7a3a,#6fdc8f);
+--code:light-dark(#0f2426,#081415);--codeink:#e6f7f2}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.1;margin:1.4em 0 .5em}
+h1{font-size:clamp(32px,5vw,52px);margin:0}
+h2{font-size:clamp(28px,3.6vw,40px);margin-top:0}
+h3{font-size:24px;color:var(--deep)}
+h4{font-size:19px}
+p,li{max-width:70ch}
+a{color:var(--deep);font-weight:700}
+img,svg{max-width:100%}
+code{font-family:"JetBrains Mono",Consolas,monospace;font-size:.9em;background:var(--panel);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+pre{overflow-x:auto;background:var(--code);color:var(--codeink);padding:18px 18px 16px;border-radius:12px;margin:0;font-size:15px;line-height:1.55}
+pre code{background:none;padding:0;font-size:inherit;overflow-wrap:normal;color:inherit}
+.codebox{position:relative;margin:16px 0}
+.codebox .copy{position:absolute;top:8px;right:8px;min-height:36px;padding:4px 14px;font-size:14px;background:#244a4d;color:#fff;border:0}
+.cm{color:#8fb9b4}
+button,.btn{font:700 16px Nunito,sans-serif;min-height:44px;padding:8px 18px;border-radius:12px;border:2px solid var(--teal);background:var(--bg);color:var(--ink);cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn.main,button.main{background:var(--teal);color:#fff;border-color:var(--teal)}
+input,select{font:16px Nunito,sans-serif;min-height:44px;padding:6px 10px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+table{border-collapse:collapse;width:100%;margin:12px 0;font-size:16px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:Fredoka,sans-serif;font-weight:500;color:var(--deep)}
+.scroll{overflow-x:auto}
+
+header.top{background:var(--band);color:#fff;padding:12px max(3vw,16px);display:flex;gap:14px;align-items:center;position:sticky;top:0;z-index:20}
+header.top .logo{font:600 24px Fredoka,sans-serif;color:#fff;text-decoration:none;display:flex;gap:10px;align-items:center}
+header.top .logo i{width:16px;height:16px;border-radius:50%;background:var(--acc);box-shadow:0 0 12px var(--acc)}
+header.top .bar{flex:1;height:12px;background:rgba(255,255,255,.22);border-radius:8px;overflow:hidden;max-width:420px;margin-left:auto}
+header.top .bar b{display:block;height:100%;width:0;background:var(--acc);transition:width .4s}
+header.top .pct{font-weight:800;font-size:15px;white-space:nowrap;margin-left:auto}
+header.top .bar+.pct{margin-left:0}
+header.top #menu{display:none;background:transparent;color:#fff;border-color:#fff}
+
+.wrap{display:grid;grid-template-columns:290px minmax(0,1fr);max-width:1320px;margin:0 auto}
+nav.toc{border-right:1px solid var(--line);padding:18px 14px 40px;position:sticky;top:68px;height:calc(100vh - 68px);overflow-y:auto}
+nav.toc h4{margin:18px 8px 6px;font-size:15px;color:var(--soft);font-family:Nunito,sans-serif;font-weight:800}
+nav.toc a{display:flex;gap:8px;align-items:flex-start;padding:7px 10px;border-radius:10px;text-decoration:none;color:var(--ink);font-weight:600;font-size:15px;line-height:1.3}
+nav.toc a:hover{background:var(--panel)}
+nav.toc a.on{background:var(--teal);color:#fff}
+nav.toc a .ck{flex:none;width:18px;height:18px;border-radius:50%;border:2px solid var(--line);margin-top:1px;display:grid;place-items:center;font-size:12px}
+nav.toc a.done .ck{background:var(--ok);border-color:var(--ok);color:#fff}
+nav.toc a.done .ck::after{content:"✓"}
+main{padding:28px max(4vw,16px) 60px;max-width:960px}
+
+.lesson{display:none}
+.lesson.show{display:block;animation:in .3s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.lesson.show{animation:none}header.top .bar b{transition:none}}
+.kicker{font-weight:800;color:var(--teal);font-size:15px;margin:0 0 6px}
+.lead{font-size:19px;color:var(--soft);margin-bottom:24px}
+
+.box{background:var(--panel);border-radius:14px;padding:16px 20px;margin:18px 0}
+.box>:first-child{margin-top:0}.box>:last-child{margin-bottom:0}
+.box.idea{border-left:6px solid var(--acc)}
+.box.warn{border-left:6px solid var(--red)}
+.box.wk{border-left:6px solid #7a5cff}
+.box .t{font-family:Fredoka,sans-serif;font-size:19px;display:block;margin-bottom:6px}
+details.think{border:2px dashed var(--teal);border-radius:14px;padding:12px 18px;margin:16px 0}
+details.think summary{cursor:pointer;font-weight:800;min-height:28px}
+details.think summary::before{content:"Gândește-te: ";color:var(--teal)}
+details.think[open] summary{margin-bottom:8px}
+.steps{counter-reset:s;list-style:none;padding:0}
+.steps>li{counter-increment:s;position:relative;padding:4px 0 12px 48px}
+.steps>li::before{content:counter(s);position:absolute;left:0;top:2px;width:34px;height:34px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font:600 17px Fredoka,sans-serif}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin:16px 0}
+.cards>div{background:var(--panel);border-radius:14px;padding:14px 16px}
+.cards>div b{font-family:Fredoka,sans-serif;font-weight:500;font-size:18px;display:block}
+.tag{display:inline-block;font-size:14px;font-weight:800;padding:2px 10px;border-radius:20px;background:var(--acc);color:#3a2a00}
+.proj{background:var(--band);color:#fff;border-radius:18px;padding:22px 24px;margin:34px 0 18px}
+.proj h3{color:#fff;margin:0 0 6px;font-size:28px}
+.proj p{margin:0;color:#e5fbfb}
+.need{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.need span{background:var(--panel);border-radius:20px;padding:4px 12px;font-size:15px;font-weight:700}
+.wire td:first-child,.wire td:nth-child(2){font-weight:700}
+
+.quiz{border:3px solid var(--teal);border-radius:18px;padding:18px 20px;margin:30px 0 10px}
+.quiz>h3{margin:0 0 4px;color:var(--ink)}
+.quiz .score{color:var(--soft);font-weight:700;margin:0 0 10px}
+.q{padding:14px 0;border-top:1px solid var(--line)}
+.q>p{font-weight:700;margin:0 0 10px}
+.q ol{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.q ol li{max-width:none}
+.q ol button{width:100%;text-align:left;font-weight:600;border-color:var(--line)}
+.q ol button:hover:not(:disabled){border-color:var(--teal)}
+.q ol button.right{background:light-dark(#dff5e5,#123d22);border-color:var(--ok)}
+.q ol button.wrong{background:light-dark(#fde5e2,#47201b);border-color:var(--red);text-decoration:line-through}
+.q .why{display:none;margin-top:10px;padding:10px 14px;border-radius:10px;background:var(--panel)}
+.q.solved .why{display:block}
+.q .why::before{content:"Corect! ";font-weight:800;color:var(--ok)}
+.q .hint{display:none;margin-top:8px;color:var(--red);font-weight:700}
+.q.miss:not(.solved) .hint{display:block}
+
+.pager{display:flex;justify-content:space-between;gap:12px;margin-top:40px;flex-wrap:wrap}
+.pager button{flex:1 1 200px}
+
+.hero{background:var(--band);color:#fff;margin:-28px calc(-1*max(4vw,16px)) 30px;padding:34px max(4vw,16px) 30px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:24px;align-items:center}
+.hero p{color:#e5fbfb;font-size:19px}
+.hero h1{color:#fff}
+.hero .btn{background:var(--acc);border-color:var(--acc);color:#2a2000;text-decoration:none;display:inline-flex;align-items:center;margin-top:8px}
+.journey{display:grid;gap:10px;margin:18px 0}
+.journey div{display:grid;grid-template-columns:170px minmax(0,1fr);gap:12px;align-items:center}
+.journey b{font-family:Fredoka,sans-serif;font-weight:500}
+.journey span{display:block;background:var(--teal);color:#fff;border-radius:10px;padding:8px 12px;font-weight:700;font-size:15px}
+@media(max-width:900px){
+ .wrap{grid-template-columns:minmax(0,1fr)}
+ nav.toc{display:none;position:fixed;inset:64px 0 0 0;height:auto;background:var(--bg);z-index:30;border:0}
+ nav.toc.open{display:block}
+ header.top #menu{display:inline-block}
+ .hero{grid-template-columns:minmax(0,1fr)}
+ header.top .bar{display:none}
+}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft);font-weight:700}.stack td:empty{display:none}.journey div{grid-template-columns:minmax(0,1fr)}header.top .logo{font-size:20px}}
+
+.bbwrap{overflow-x:auto;background:var(--panel);border-radius:14px;padding:12px}
+#bb{display:block;min-width:640px;width:100%}
+#bb circle{cursor:pointer}
+.hot{cursor:pointer}
+.hot rect{fill:transparent;stroke:var(--acc);stroke-width:3;stroke-dasharray:6 4}
+.hot:hover rect,.hot.sel rect{fill:rgba(255,194,61,.3)}
+#mapinfo{min-height:120px}
+.resist{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:12px 0}
+.resist label{font-weight:700;font-size:15px;display:grid;gap:4px}
+#rval{font:600 30px Fredoka,sans-serif;color:var(--deep)}
+.kit{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin:16px 0;padding:0;list-style:none}
+.kit li{background:var(--panel);border-radius:12px;padding:10px 14px;display:flex;gap:10px;align-items:flex-start;max-width:none}
+.kit input{min-height:auto;width:22px;height:22px;margin-top:3px;flex:none;accent-color:var(--teal)}
+.kit b{display:block}
+.kit small{color:var(--soft);font-size:14px}
+.diploma{border:6px double var(--teal);border-radius:20px;padding:30px;text-align:center;margin:20px 0}
+.diploma h2{margin:0 0 10px}
+.diploma .who{font:600 34px Fredoka,sans-serif;color:var(--deep);min-height:44px}
+.big{font:600 44px Fredoka,sans-serif;color:var(--deep);line-height:1}
+figure{margin:18px 0}
+figcaption{color:var(--soft);font-size:15px;margin-top:6px}
+.fig{background:var(--panel);border-radius:14px;padding:14px;overflow-x:auto}
+.fig svg{display:block;margin:0 auto}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top">
+ <button id="menu" aria-label="Deschide cuprinsul">Cuprins</button>
+ <a class="logo" href="#acasa"><i></i>Aventura Arduino</a>
+ <div class="bar" title="Progresul tău"><b id="pbar"></b></div>
+ <span class="pct" id="ptxt"></span>
+</header>
+<div class="wrap">
+<nav class="toc" id="toc" aria-label="Cuprins"></nav>
+<main id="main">
+
+<!-- ============ ACASĂ ============ -->
+<section class="lesson" id="acasa" data-t="Bun venit!" data-p="Start" data-noquiz>
+ <div class="hero">
+  <div>
+   <p class="kicker" style="color:#ffe7a8">Tutorial interactiv pentru inventatori începători</p>
+   <h1>Aventura Arduino</h1>
+   <p>Aici înveți să construiești lucruri care se aprind, cântă, simt căldura și lumina și chiar „ascultă” aplauze. Pas cu pas, cu trusa ta adevărată și cu un laborator virtual în browser.</p>
+   <a class="btn" href="#trusa">Începe aventura →</a>
+  </div>
+  <div id="hero-board" aria-label="Desen cu placa Arduino UNO, un breadboard și un LED aprins"></div>
+ </div>
+
+ <h2>Cum folosești tutorialul</h2>
+ <ol class="steps">
+  <li><b>Citește lecțiile în ordine.</b> Fiecare lecție se sprijină pe cea dinainte, ca la Lego: întâi piesele mici, apoi construcțiile mari.</li>
+  <li><b>Răspunde la quiz-ul de la finalul lecției.</b> Când răspunzi corect la toate întrebările, lecția primește o bifă verde în cuprins. Dacă greșești, nu-i nimic: citești explicația și mai încerci.</li>
+  <li><b>Deschide căsuțele „Gândește-te”.</b> Încearcă întâi să răspunzi în minte, apoi dai click ca să vezi răspunsul.</li>
+  <li><b>Construiește proiectele.</b> Întâi în simulatorul Wokwi (unde nu poți strica nimic), apoi cu piesele adevărate din trusă.</li>
+ </ol>
+
+ <h2>Drumul tău</h2>
+ <div class="journey">
+  <div><b>Start</b><span style="width:30%">Ce e în trusa ta</span></div>
+  <div><b>Partea 1</b><span style="width:60%">Piesele de bază: placa, breadboard-ul, LED-ul, rezistorul, butonul</span></div>
+  <div><b>Partea 2</b><span style="width:75%">Programare în Arduino Cloud Editor și simulare în Wokwi + proiectul Semafor</span></div>
+  <div><b>Partea 3</b><span style="width:100%">Senzori și alte componente: 10 capitole, fiecare cu proiectul lui</span></div>
+  <div><b>Partea 4</b><span style="width:45%">Proiectul tău final și diploma</span></div>
+ </div>
+ <div class="box idea"><span class="t">Un sfat de la început</span>Nu te grăbi. O lecție sau două pe zi sunt suficiente. Inventatorii adevărați greșesc des și învață din fiecare greșeală. Dacă ceva nu merge din prima, e normal! Pentru asta există capitolul <a href="#depanare">„Când ceva nu merge”</a>.</div>
+ <p>Progresul tău se salvează în acest browser. Dacă folosești alt calculator, bifele nu vor fi acolo, dar lecțiile sunt aceleași.</p>
+</section>
+
+<!-- ============ TRUSA ============ -->
+<section class="lesson" id="trusa" data-t="Ce e în trusa ta" data-p="Start">
+ <p class="kicker">Start</p>
+ <h2>Ce e în trusa ta</h2>
+ <p class="lead">Înainte de orice, hai să facem inventarul! Scoate piesele pe o masă (pe o suprafață care nu e de metal) și bifează fiecare piesă pe care o găsești.</p>
+ <ul class="kit" id="kitlist"></ul>
+ <div class="box warn"><span class="t">Atenție la fire: ai doar 10!</span>Trusa are doar 10 fire de legătură. Proiectele din tutorial au fost gândite să încapă în 10 fire. Dacă vrei să construiești mai liber, roagă un adult să-ți cumpere un set de fire „Dupont tată-tată” (de obicei 40–65 de bucăți, sunt ieftine).</div>
+ <details class="think"><summary>De ce crezi că rezistorii sunt atât de mulți (30), iar placa Arduino e doar una?</summary><p>Pentru că aproape fiecare LED are nevoie de rezistorul lui ca să nu se ardă, iar senzorii mai au nevoie și ei de rezistori. Placa Arduino e „creierul” și una singură poate controla multe piese deodată.</p></details>
+ <div class="quiz"><h3>Quiz: inventarul</h3>
+  <div class="q" data-a="1"><p>Câte fire de legătură ai în trusă?</p><ol><li>40</li><li>10</li><li>Niciunul</li></ol><div class="why">Ai 10 fire „tată-tată” (cu ac la ambele capete). Le folosim cu grijă.</div></div>
+  <div class="q" data-a="2"><p>Care piesă este „creierul” trusei, cea în care punem programul?</p><ol><li>Breadboard-ul</li><li>Potențiometrul</li><li>Placa Arduino UNO</li></ol><div class="why">Placa Arduino UNO are un mic calculator (microcontroler) care rulează programul tău.</div></div>
+  <div class="q" data-a="0"><p>Care dintre acestea este un senzor (o piesă care „simte” ceva din jur)?</p><ol><li>Fotorezistorul (simte lumina)</li><li>LED-ul roșu</li><li>Cablul USB</li></ol><div class="why">Fotorezistorul își schimbă rezistența după cât de multă lumină cade pe el. LED-ul nu simte nimic: el doar luminează.</div></div>
+ </div>
+</section>
+
+<!-- ============ ELECTRICITATE ============ -->
+<section class="lesson" id="electricitate" data-t="Electricitatea pe înțeles" data-p="Partea 1 · Piesele de bază">
+ <p class="kicker">Partea 1 · Lecția 1</p>
+ <h2>Electricitatea, explicată cu apă</h2>
+ <p class="lead">Electricitatea nu se vede, așa că ne ajutăm de o comparație: ne imaginăm că firele sunt țevi, iar electricitatea este apa care curge prin ele.</p>
+
+ <div class="cards">
+  <div><b>Tensiunea (V, volți)</b>Este „împingerea”, cât de tare e apăsată apa să curgă. Ca presiunea dintr-un furtun. Arduino lucrează cu <b>5 V</b> (și uneori 3,3 V). O baterie de telecomandă are 1,5 V.</div>
+  <div><b>Curentul (A, amperi)</b>Este cantitatea de apă care curge în fiecare secundă. Pentru LED-uri vorbim de miliamperi (mA): 1000 mA = 1 A. Un LED are nevoie de vreo 10–20 mA.</div>
+  <div><b>Rezistența (Ω, ohmi)</b>Este o „îngustare” a țevii care frânează apa. Cu cât rezistența e mai mare, cu atât curge mai puțin curent.</div>
+ </div>
+
+ <h3>Circuitul trebuie să fie un cerc închis</h3>
+ <p>Electricitatea curge doar dacă are un drum complet: pleacă de la <b>+</b> (plus), trece prin piese și se întoarce la <b>−</b> (minus). La Arduino, minusul se numește <b>GND</b> (citim „ghi-en-di”, de la „ground”, adică „pământ”).</p>
+ <figure class="fig"><svg viewBox="0 0 520 230" width="520" role="img" aria-label="Circuit: baterie, rezistor și LED legate într-un cerc">
+  <rect x="20" y="20" width="480" height="180" rx="24" fill="none" stroke="var(--teal)" stroke-width="6"/>
+  <rect x="2" y="80" width="40" height="70" rx="6" fill="#2f3b3c"/><rect x="12" y="70" width="20" height="12" fill="#999"/>
+  <text x="22" y="66" text-anchor="middle" font-size="18" font-weight="800" fill="var(--red)">+</text>
+  <text x="22" y="172" text-anchor="middle" font-size="18" font-weight="800" fill="var(--ink)">−</text>
+  <text x="56" y="120" font-size="15" fill="var(--ink)">5 V</text>
+  <rect x="190" y="8" width="90" height="26" rx="10" fill="#d9c4a0"/><rect x="208" y="8" width="8" height="26" fill="#d93a2b"/><rect x="224" y="8" width="8" height="26" fill="#d93a2b"/><rect x="240" y="8" width="8" height="26" fill="#6b3a1f"/><rect x="262" y="8" width="8" height="26" fill="#c9a227"/>
+  <text x="235" y="58" text-anchor="middle" font-size="15" fill="var(--ink)">rezistor 220 Ω</text>
+  <circle cx="500" cy="110" r="30" fill="#ff4a3d"/><circle cx="500" cy="110" r="44" fill="#ff4a3d" opacity=".25"/>
+  <text x="430" y="114" text-anchor="end" font-size="15" fill="var(--ink)">LED</text>
+  <path d="M120 200 l-18 -10 v20z M330 200 l-18 -10 v20z" fill="var(--teal)" transform="rotate(180 225 200)"/>
+  <text x="260" y="222" text-anchor="middle" font-size="14" fill="var(--soft)">curentul se întoarce la GND (−)</text>
+ </svg><figcaption>Dacă tai cercul oriunde (de exemplu scoți un fir), curentul se oprește și LED-ul se stinge.</figcaption></figure>
+
+ <h3>Scurtcircuitul: dușmanul numărul 1</h3>
+ <p>Un <b>scurtcircuit</b> înseamnă că legi <b>+</b> direct la <b>−</b>, fără nicio piesă care să frâneze curentul. E ca și cum ai deschide un baraj: apa curge toată deodată. Firele se încălzesc, iar placa Arduino sau calculatorul se pot strica.</p>
+ <div class="box warn"><span class="t">Regulă de aur</span>Nu lega niciodată un fir direct de la <b>5V</b> la <b>GND</b>. Și schimbă firele doar când placa este scoasă din USB.</div>
+
+ <h3>Semnale digitale și analogice</h3>
+ <p>Arduino înțelege două feluri de semnale:</p>
+ <div class="cards">
+  <div><b>Digital: doar DA sau NU</b>Ca un întrerupător de lumină: aprins sau stins. În programare le spunem <code>HIGH</code> (5 V, „pornit”) și <code>LOW</code> (0 V, „oprit”).</div>
+  <div><b>Analogic: o mulțime de valori</b>Ca butonul de volum: poate fi puțin, mai mult, foarte mult. Arduino citește un semnal analogic ca pe un număr între <b>0</b> și <b>1023</b>.</div>
+ </div>
+ <details class="think"><summary>Un buton care e fie apăsat, fie neapăsat dă un semnal digital sau analogic?</summary><p>Digital! Are doar două stări: apăsat sau neapăsat. Un senzor de lumină care spune „cât de multă lumină e” dă un semnal analogic.</p></details>
+
+ <div class="quiz"><h3>Quiz: electricitatea</h3>
+  <div class="q" data-a="1"><p>În comparația cu apa, ce reprezintă tensiunea (volții)?</p><ol><li>Cantitatea de apă</li><li>Cât de tare e împinsă apa</li><li>Culoarea apei</li></ol><div class="why">Tensiunea este „presiunea”, forța care împinge curentul prin circuit.</div></div>
+  <div class="q" data-a="2"><p>Ce înseamnă GND la Arduino?</p><ol><li>Un fel de LED</li><li>Plusul (+)</li><li>Minusul, locul unde se întoarce curentul</li></ol><div class="why">GND (ground) este minusul. Fiecare circuit trebuie să se întoarcă la GND.</div></div>
+  <div class="q" data-a="0"><p>Ce se întâmplă dacă circuitul nu este un cerc închis?</p><ol><li>Curentul nu curge și nimic nu funcționează</li><li>Curentul curge mai repede</li><li>LED-ul luminează mai tare</li></ol><div class="why">Fără un drum complet de la + la −, electricitatea nu are pe unde să curgă.</div></div>
+  <div class="q" data-a="1"><p>Ce este un scurtcircuit?</p><ol><li>Un fir foarte scurt</li><li>Plusul legat direct la minus, fără nimic între ele</li><li>Un circuit cu un singur LED</li></ol><div class="why">Fără nicio piesă care să frâneze, curentul devine foarte mare și poate strica placa.</div></div>
+  <div class="q" data-a="2"><p>Între ce numere citește Arduino un semnal analogic?</p><ol><li>0 și 1</li><li>0 și 100</li><li>0 și 1023</li></ol><div class="why">Arduino UNO împarte intervalul 0–5 V în 1024 de trepte: de la 0 la 1023.</div></div>
+ </div>
+</section>
+
+<!-- ============ PLACA ============ -->
+<section class="lesson" id="placa" data-t="Placa Arduino UNO" data-p="Partea 1 · Piesele de bază">
+ <p class="kicker">Partea 1 · Lecția 2</p>
+ <h2>Placa Arduino UNO, creierul trusei</h2>
+ <p class="lead">Placa ta se numește „UNO R3 CH340”. E o copie compatibilă a plăcii Arduino UNO originale și funcționează la fel. Dă click pe zonele marcate cu galben ca să afli ce face fiecare parte.</p>
+ <div class="fig" id="map-board"></div>
+ <div class="box" id="mapinfo"><span class="t">Alege o zonă de pe placă</span>Dă click pe un dreptunghi galben punctat.</div>
+
+ <h3>Cele mai importante lucruri de reținut</h3>
+ <ul>
+  <li><b>Pinii digitali 0–13</b> (sus): pot fi pornit/oprit (HIGH/LOW). Pinii 0 și 1 îi lăsăm liberi, fiindcă îi folosește cablul USB pentru a vorbi cu calculatorul.</li>
+  <li><b>Pinii cu „~”</b> (3, 5, 6, 9, 10, 11) pot face și „jumătate de lumină”. Vom învăța asta mai târziu (se numește PWM).</li>
+  <li><b>Pinii analogici A0–A5</b> (jos, dreapta): citesc valori între 0 și 1023, de la senzori.</li>
+  <li><b>5V, 3.3V și GND</b> (jos, stânga): de aici iei curent pentru piese. Placa are mai mulți pini GND, toți sunt la fel.</li>
+  <li><b>LED-ul „L”</b> este legat de pinul 13. Îl vom aprinde în primul program, fără nicio altă piesă!</li>
+ </ul>
+ <div class="box idea"><span class="t">Ce înseamnă CH340?</span>Este cipul care face legătura între cablul USB și placă. Calculatorul trebuie să-l recunoască. De obicei Windows 11 îl recunoaște singur. Dacă nu, cere ajutorul unui adult (vezi <a href="#parinti">Ghidul pentru părinți</a>).</div>
+ <div class="quiz"><h3>Quiz: placa</h3>
+  <div class="q" data-a="2"><p>De care pin este legat LED-ul „L” de pe placă?</p><ol><li>Pinul 1</li><li>Pinul A0</li><li>Pinul 13</li></ol><div class="why">LED-ul L este legat de pinul 13, numit și <code>LED_BUILTIN</code> în cod.</div></div>
+  <div class="q" data-a="0"><p>Ce pini folosești ca să citești un senzor care dă valori între 0 și 1023?</p><ol><li>A0–A5</li><li>0 și 1</li><li>Pinii GND</li></ol><div class="why">Pinii analogici (cei care încep cu A) citesc valori între 0 și 1023.</div></div>
+  <div class="q" data-a="1"><p>De ce lăsăm liberi pinii digitali 0 și 1?</p><ol><li>Sunt stricați</li><li>Îi folosește placa ca să vorbească prin USB cu calculatorul</li><li>Sunt doar decorativi</li></ol><div class="why">Pinii 0 (RX) și 1 (TX) sunt folosiți pentru comunicarea cu calculatorul.</div></div>
+  <div class="q" data-a="1"><p>Ce face butonul Reset?</p><ol><li>Șterge programul pentru totdeauna</li><li>Pornește programul din nou, de la început</li><li>Oprește curentul din casă</li></ol><div class="why">Reset repornește programul. Programul rămâne salvat pe placă chiar și când o scoți din priză.</div></div>
+ </div>
+</section>
+
+<!-- ============ BREADBOARD ============ -->
+<section class="lesson" id="breadboard" data-t="Breadboard-ul" data-p="Partea 1 · Piesele de bază">
+ <p class="kicker">Partea 1 · Lecția 3</p>
+ <h2>Breadboard-ul, placa cu găurele</h2>
+ <p class="lead">Breadboard-ul te lasă să legi piese fără lipitură: doar le înfigi în găuri. Secretul lui este că unele găuri sunt legate între ele pe dedesubt, prin niște lamele de metal.</p>
+ <p><b>Încearcă:</b> dă click pe orice gaură de mai jos. Se vor colora toate găurile legate cu ea.</p>
+ <div class="bbwrap"><svg id="bb" viewBox="0 0 660 336" role="img" aria-label="Breadboard interactiv"></svg></div>
+ <p id="bbinfo" class="box">Dă click pe o gaură.</p>
+ <h3>Regulile breadboard-ului</h3>
+ <div class="cards">
+  <div><b>Coloanele din mijloc</b>Fiecare coloană de 5 găuri (a–e) este legată pe verticală. La fel și f–j. Coloanele vecine NU sunt legate între ele.</div>
+  <div><b>Șanțul din mijloc</b>Desparte partea de sus (a–e) de cea de jos (f–j). Butoanele și afișajul se pun „călare” peste șanț.</div>
+  <div><b>Șinele de pe margine</b>Rândurile lungi cu <span style="color:var(--red)">roșu (+)</span> și albastru (−) sunt legate pe orizontală, pe toată lungimea. Le folosim pentru 5V și GND.</div>
+ </div>
+ <div class="box idea"><span class="t">Truc</span>Leagă o singură dată pinul GND al plăcii la șina albastră (−). Apoi orice piesă care are nevoie de GND se poate lega la șină. Așa economisești fire!</div>
+ <details class="think"><summary>Pui un LED cu ambele picioare în aceeași coloană (de exemplu a5 și c5). De ce nu se va aprinde niciodată?</summary><p>Pentru că cele două picioare sunt legate între ele prin lamela coloanei. Curentul trece pe lângă LED, prin lamelă, nu prin LED. Picioarele unei piese trebuie puse în coloane diferite.</p></details>
+ <div class="quiz"><h3>Quiz: breadboard-ul</h3>
+  <div class="q" data-a="0"><p>Găurile a7, b7, c7, d7 și e7 sunt:</p><ol><li>Legate între ele</li><li>Separate</li><li>Legate cu f7–j7</li></ol><div class="why">Cele 5 găuri dintr-o coloană (a–e) sunt legate pe dedesubt.</div></div>
+  <div class="q" data-a="1"><p>Gaura c3 și gaura c4 sunt legate între ele?</p><ol><li>Da</li><li>Nu</li></ol><div class="why">Sunt în coloane diferite (3 și 4), deci nu sunt legate.</div></div>
+  <div class="q" data-a="2"><p>La ce folosim șinele lungi de pe margine?</p><ol><li>Ca decor</li><li>Doar pentru LED-uri</li><li>Pentru a duce 5V și GND în toată placa</li></ol><div class="why">Șinele sunt „autostrăzile” pentru plus și minus.</div></div>
+  <div class="q" data-a="1"><p>Unde pui un buton cu 4 picioare?</p><ol><li>Cu toate picioarele în aceeași coloană</li><li>Călare peste șanțul din mijloc</li><li>Pe șina de GND</li></ol><div class="why">Pus peste șanț, butonul are picioarele în coloane separate, deci poate face legătura doar când îl apeși.</div></div>
+ </div>
+</section>
+
+<!-- ============ FIRE ============ -->
+<section class="lesson" id="fire" data-t="Firele de legătură" data-p="Partea 1 · Piesele de bază">
+ <p class="kicker">Partea 1 · Lecția 4</p>
+ <h2>Firele de legătură (Dupont)</h2>
+ <p class="lead">Firele duc electricitatea de la placă la breadboard. Ale tale sunt „tată-tată”: au un ac la ambele capete.</p>
+ <h3>Culorile au un înțeles (le alegi tu, dar păstrează regula)</h3>
+ <table class="stack"><thead><tr><th>Culoare</th><th>Folosește-o pentru</th></tr></thead><tbody>
+  <tr><td>Roșu</td><td>5V (plus)</td></tr>
+  <tr><td>Negru sau maro</td><td>GND (minus)</td></tr>
+  <tr><td>Alte culori (galben, verde, albastru…)</td><td>Semnale: de la un pin al plăcii la o piesă</td></tr>
+ </tbody></table>
+ <p>Electricității nu-i pasă de culoare! Dar dacă folosești mereu roșu pentru 5V și negru pentru GND, găsești mult mai ușor greșelile.</p>
+ <h3>Cum economisești firele</h3>
+ <ul>
+  <li>Folosește șinele + și − de pe breadboard: un fir de la 5V la șina roșie, unul de la GND la șina albastră.</li>
+  <li>Piesele cu picioare lungi (LED-uri, rezistori) pot ajunge singure într-o șină, fără fir.</li>
+  <li>Un rezistor poate face și el o legătură, ca un fir, între două coloane.</li>
+ </ul>
+ <div class="box warn"><span class="t">Cu grijă</span>Trage firele de capătul de plastic, nu de fir. Nu îndoi acele de multe ori, se pot rupe.</div>
+ <div class="quiz"><h3>Quiz: firele</h3>
+  <div class="q" data-a="1"><p>Ce culoare folosim, de obicei, pentru GND?</p><ol><li>Roșu</li><li>Negru</li><li>Galben</li></ol><div class="why">Negru (sau maro) pentru GND, roșu pentru 5V.</div></div>
+  <div class="q" data-a="0"><p>Contează culoarea firului pentru cum funcționează circuitul?</p><ol><li>Nu, e doar ca să ne fie nouă mai ușor</li><li>Da, firul roșu duce mai mult curent</li></ol><div class="why">Toate firele sunt la fel în interior. Culorile ne ajută doar pe noi să ne orientăm.</div></div>
+  <div class="q" data-a="2"><p>Cum poți folosi mai puține fire?</p><ol><li>Legi totul direct la 5V</li><li>Nu poți</li><li>Folosești șinele + și − ale breadboard-ului</li></ol><div class="why">Un singur fir aduce GND în șină, apoi toate piesele se pot lega acolo.</div></div>
+ </div>
+</section>
+
+<!-- ============ LED ============ -->
+<section class="lesson" id="led" data-t="LED-ul" data-p="Partea 1 · Piesele de bază">
+ <p class="kicker">Partea 1 · Lecția 5</p>
+ <h2>LED-ul, beculețul inteligent</h2>
+ <p class="lead">LED înseamnă „diodă care emite lumină”. O diodă este ca o ușă care se deschide doar într-o singură direcție: curentul trece doar dacă LED-ul este pus corect.</p>
+ <figure class="fig"><svg viewBox="0 0 420 260" width="420" role="img" aria-label="LED cu piciorul lung anod plus și piciorul scurt catod minus">
+  <defs><radialGradient id="ledg" cx=".4" cy=".35"><stop offset="0" stop-color="#ffd3cf"/><stop offset="1" stop-color="#e5342a"/></radialGradient></defs>
+  <path d="M150 120 v-50 a50 50 0 0 1 100 0 v50z" fill="url(#ledg)"/>
+  <rect x="140" y="118" width="120" height="14" rx="3" fill="#c42b22"/>
+  <line x1="245" y1="118" x2="245" y2="132" stroke="#fff" stroke-width="3"/>
+  <rect x="172" y="132" width="6" height="118" fill="#9aa3a5"/>
+  <rect x="222" y="132" width="6" height="88" fill="#9aa3a5"/>
+  <text x="165" y="245" text-anchor="end" font-size="16" fill="var(--ink)" font-weight="800">picior lung</text>
+  <text x="165" y="226" text-anchor="end" font-size="15" fill="var(--red)">ANOD (+)</text>
+  <text x="238" y="212" font-size="16" fill="var(--ink)" font-weight="800">picior scurt</text>
+  <text x="238" y="194" font-size="15" fill="var(--ink)">CATOD (−)</text>
+  <text x="268" y="128" font-size="14" fill="var(--soft)">marginea teșită = −</text>
+ </svg><figcaption>Ține minte: <b>piciorul Lung e pLus</b>. Partea dreaptă (teșită) a marginii arată minusul.</figcaption></figure>
+ <h3>LED-urile tale</h3>
+ <p>Ai 5 roșii, 5 galbene, 5 verzi și un LED RGB (cu 4 picioare). LED-ul RGB are trei LED-uri mici înăuntru: roșu (R), verde (G) și albastru (B). Îl folosim în <a href="#cap-rgb">capitolul despre culori</a>.</p>
+ <div class="box warn"><span class="t">Foarte important</span>Un LED legat direct la 5V, fără rezistor, se arde în câteva secunde (și poate strica pinul plăcii). <b>LED-ul are nevoie mereu de un rezistor</b>, de obicei de 220 Ω. Despre rezistor afli în lecția următoare.</div>
+ <details class="think"><summary>Ai pus LED-ul invers (piciorul scurt la +). Se strică?</summary><p>De obicei nu. Doar nu se aprinde, pentru că „ușa” lui e închisă în direcția aia. Îl întorci și gata!</p></details>
+ <div class="quiz"><h3>Quiz: LED-ul</h3>
+  <div class="q" data-a="0"><p>Care picior al LED-ului se leagă spre plus (+)?</p><ol><li>Piciorul lung (anodul)</li><li>Piciorul scurt (catodul)</li><li>Nu contează</li></ol><div class="why">Piciorul lung este anodul (+). Trucul: picior Lung = pLus.</div></div>
+  <div class="q" data-a="2"><p>Ce se întâmplă dacă legi un LED la 5V fără rezistor?</p><ol><li>Luminează frumos pentru totdeauna</li><li>Nu se întâmplă nimic</li><li>Se poate arde</li></ol><div class="why">Fără rezistor, curentul e prea mare. Rezistorul îl „frânează”.</div></div>
+  <div class="q" data-a="1"><p>Câte LED-uri mici sunt ascunse într-un LED RGB?</p><ol><li>Unul</li><li>Trei: roșu, verde, albastru</li><li>Zece</li></ol><div class="why">R = red (roșu), G = green (verde), B = blue (albastru). Amestecându-le, obții orice culoare.</div></div>
+  <div class="q" data-a="1"><p>Ai legat LED-ul invers. Ce se întâmplă?</p><ol><li>Explodează</li><li>Nu se aprinde, dar de obicei nu se strică</li><li>Luminează în altă culoare</li></ol><div class="why">LED-ul lasă curentul să treacă doar într-o direcție. Întoarce-l și va merge.</div></div>
+ </div>
+</section>
+
+<!-- ============ REZISTOR ============ -->
+<section class="lesson" id="rezistor" data-t="Rezistorul" data-p="Partea 1 · Piesele de bază">
+ <p class="kicker">Partea 1 · Lecția 6</p>
+ <h2>Rezistorul, frâna curentului</h2>
+ <p class="lead">Rezistorul este „îngustarea țevii” din comparația cu apa. Frânează curentul, ca LED-ul să primească exact cât îi trebuie.</p>
+ <p>Rezistorul nu are plus și minus: îl poți pune în orice sens. Valoarea lui se măsoară în <b>ohmi (Ω)</b> și se scrie pe el cu <b>dungi colorate</b>.</p>
+ <h3>Rezistorii din trusa ta</h3>
+ <p>Ai 30 de rezistori, de 3 feluri. De obicei, în trusele ca a ta, ei sunt de <b>220 Ω</b>, <b>1 kΩ</b> (1.000 Ω) și <b>10 kΩ</b> (10.000 Ω). Verifică-i cu tabelul de mai jos. Rezistorii albaștri au de obicei 5 dungi, iar cei bej au 4 dungi.</p>
+ <table class="stack"><thead><tr><th>Valoare</th><th>Cu 4 dungi</th><th>Cu 5 dungi</th><th>La ce îl folosim</th></tr></thead><tbody>
+  <tr><td>220 Ω</td><td>roșu, roșu, maro, auriu</td><td>roșu, roșu, negru, negru, maro</td><td>LED-uri</td></tr>
+  <tr><td>1 kΩ</td><td>maro, negru, roșu, auriu</td><td>maro, negru, negru, maro, maro</td><td>LED-uri (lumină mai slabă), semnale</td></tr>
+  <tr><td>10 kΩ</td><td>maro, negru, portocaliu, auriu</td><td>maro, negru, negru, roșu, maro</td><td>senzori de lumină și temperatură</td></tr>
+ </tbody></table>
+ <h3>Calculatorul de culori</h3>
+ <p>Alege culorile dungilor (pentru un rezistor cu 4 dungi) și află valoarea:</p>
+ <svg id="rdraw" viewBox="0 0 360 70" width="360" role="img" aria-label="Desenul rezistorului cu dungile alese"></svg>
+ <div class="resist">
+  <label>Dunga 1<select id="r1"></select></label>
+  <label>Dunga 2<select id="r2"></select></label>
+  <label>Dunga 3 (înmulțitor)<select id="r3"></select></label>
+ </div>
+ <p>Valoarea: <span id="rval"></span></p>
+ <div class="box idea"><span class="t">Cum se citește</span>Primele două dungi sunt cifre. A treia spune câte zerouri adaugi. Roșu (2), roșu (2), maro (1 zero) = 22 + un zero = <b>220 Ω</b>. Dunga aurie de la capăt arată precizia și o ții în partea dreaptă când citești.</div>
+ <h3>De ce 220 Ω pentru un LED? (pentru curioși)</h3>
+ <p>Există o regulă simplă, numită <b>legea lui Ohm</b>: <code>Rezistență = Tensiune ÷ Curent</code>. Placa dă 5 V, LED-ul „consumă” cam 2 V, deci rămân 3 V pentru rezistor. Vrem cam 15 mA (adică 0,015 A). 3 ÷ 0,015 = 200 Ω. Cea mai apropiată valoare din trusă, puțin mai mare (ca să fim în siguranță), este 220 Ω.</p>
+ <details class="think"><summary>Dacă pui un rezistor de 10 kΩ în loc de 220 Ω la un LED, ce crezi că se întâmplă?</summary><p>LED-ul se aprinde foarte slab sau aproape deloc. Rezistența e mult mai mare, deci curentul e mult mai mic. Nu se strică nimic, doar e prea puțină lumină.</p></details>
+ <div class="quiz"><h3>Quiz: rezistorul</h3>
+  <div class="q" data-a="1"><p>Contează în ce sens pui rezistorul?</p><ol><li>Da, are plus și minus</li><li>Nu, merge în orice sens</li></ol><div class="why">Rezistorul nu are polaritate, spre deosebire de LED.</div></div>
+  <div class="q" data-a="0"><p>Roșu, roșu, maro (4 dungi) înseamnă:</p><ol><li>220 Ω</li><li>22 Ω</li><li>2200 Ω</li></ol><div class="why">2, 2 și încă un zero = 220 Ω.</div></div>
+  <div class="q" data-a="2"><p>Ce rezistor folosim de obicei pentru un LED la Arduino?</p><ol><li>10 kΩ</li><li>Niciunul</li><li>220 Ω</li></ol><div class="why">220 Ω lasă să treacă cam 13–15 mA, perfect pentru un LED.</div></div>
+  <div class="q" data-a="1"><p>Cât înseamnă 10 kΩ?</p><ol><li>10 ohmi</li><li>10.000 ohmi</li><li>1.000 ohmi</li></ol><div class="why">„k” înseamnă kilo, adică o mie. 10 k = 10 × 1000 = 10.000.</div></div>
+ </div>
+</section>
+
+<!-- ============ BUTON ============ -->
+<section class="lesson" id="buton" data-t="Butonul" data-p="Partea 1 · Piesele de bază">
+ <p class="kicker">Partea 1 · Lecția 7</p>
+ <h2>Butonul, cum îi spui ceva plăcii</h2>
+ <p class="lead">Butonul este un întrerupător mic: când îl apeși, face legătura între picioarele lui. Când îl eliberezi, legătura se taie.</p>
+ <figure class="fig"><svg viewBox="0 0 440 210" width="440" role="img" aria-label="Butonul cu 4 picioare: perechile de pe aceeași parte sunt mereu legate">
+  <rect x="140" y="40" width="160" height="130" rx="10" fill="#2f3b3c"/>
+  <circle cx="220" cy="105" r="40" fill="#d93a2b"/>
+  <rect x="120" y="50" width="22" height="10" fill="#9aa3a5"/><rect x="298" y="50" width="22" height="10" fill="#9aa3a5"/>
+  <rect x="120" y="150" width="22" height="10" fill="#9aa3a5"/><rect x="298" y="150" width="22" height="10" fill="#9aa3a5"/>
+  <text x="112" y="60" text-anchor="end" font-size="15" fill="var(--ink)">1</text><text x="328" y="60" font-size="15" fill="var(--ink)">2</text>
+  <text x="112" y="160" text-anchor="end" font-size="15" fill="var(--ink)">3</text><text x="328" y="160" font-size="15" fill="var(--ink)">4</text>
+  <path d="M108 66 v80" stroke="var(--teal)" stroke-width="4"/><path d="M332 66 v80" stroke="var(--teal)" stroke-width="4"/>
+  <text x="20" y="112" font-size="14" fill="var(--teal)">mereu legate</text><text x="340" y="112" font-size="14" fill="var(--teal)">mereu legate</text>
+  <text x="220" y="196" text-anchor="middle" font-size="15" fill="var(--ink)">Când apeși: stânga se leagă cu dreapta</text>
+ </svg><figcaption>Butonul are 4 picioare, dar de fapt sunt doar 2 „părți”. Pune-l peste șanțul breadboard-ului.</figcaption></figure>
+ <p>Ai 6 butoane: 2 albe, 2 roșii și 2 albastre. Culoarea e doar căpăcelul; funcționează toate la fel.</p>
+ <h3>Cum află placa dacă butonul e apăsat?</h3>
+ <p>Legăm un picior al butonului la un pin digital (de exemplu pinul 2), iar piciorul din partea cealaltă la GND. În program îi spunem plăcii să folosească <code>INPUT_PULLUP</code>: un rezistor ascuns în placă ține pinul „sus” (HIGH) când butonul nu e apăsat. Când apeși, pinul este tras la GND și devine LOW.</p>
+ <div class="box idea"><span class="t">Pare pe dos, dar ține minte</span>Cu <code>INPUT_PULLUP</code>: <b>apăsat = LOW</b>, <b>neapăsat = HIGH</b>. Vom folosi asta în multe proiecte.</div>
+ <div class="quiz"><h3>Quiz: butonul</h3>
+  <div class="q" data-a="1"><p>Câte „părți” separate are de fapt butonul cu 4 picioare?</p><ol><li>4</li><li>2</li><li>1</li></ol><div class="why">Picioarele sunt legate două câte două. Apăsarea leagă cele două părți.</div></div>
+  <div class="q" data-a="0"><p>Cu <code>INPUT_PULLUP</code>, ce citește placa atunci când butonul este apăsat?</p><ol><li>LOW</li><li>HIGH</li><li>1023</li></ol><div class="why">Butonul apăsat leagă pinul la GND, deci pinul devine LOW.</div></div>
+  <div class="q" data-a="2"><p>Butonul dă un semnal...</p><ol><li>analogic</li><li>colorat</li><li>digital</li></ol><div class="why">Are doar două stări: apăsat sau nu. Deci e digital.</div></div>
+ </div>
+</section>
+
+<!-- ============ POTENTIOMETRU ============ -->
+<section class="lesson" id="potentiometru" data-t="Potențiometrul" data-p="Partea 1 · Piesele de bază">
+ <p class="kicker">Partea 1 · Lecția 8</p>
+ <h2>Potențiometrul, butonul care se rotește</h2>
+ <p class="lead">Potențiometrul este un rezistor pe care îl poți regla rotind butonașul. Este exact ca butonul de volum de la un radio vechi.</p>
+ <p>Are 3 picioare:</p>
+ <table class="stack"><thead><tr><th>Piciorul</th><th>Se leagă la</th></tr></thead><tbody>
+  <tr><td>Stânga</td><td>GND</td></tr>
+  <tr><td>Mijloc (cursorul)</td><td>un pin analogic, de exemplu A0</td></tr>
+  <tr><td>Dreapta</td><td>5V</td></tr>
+ </tbody></table>
+ <p>Când rotești, piciorul din mijloc primește o tensiune între 0 V și 5 V. Placa o citește ca pe un număr între <b>0</b> și <b>1023</b>. Al tău are 10 kΩ (scrie „103” sau „10K” pe el).</p>
+ <div class="box idea"><span class="t">Dacă merge pe dos</span>Dacă vrei ca numărul să crească atunci când rotești spre dreapta și el scade, schimbă între ele firele de la picioarele din margine (GND și 5V).</div>
+ <details class="think"><summary>Potențiometrul dă un semnal digital sau analogic?</summary><p>Analogic, pentru că poate avea multe valori, nu doar două.</p></details>
+ <div class="quiz"><h3>Quiz: potențiometrul</h3>
+  <div class="q" data-a="1"><p>Care picior al potențiometrului merge la pinul A0?</p><ol><li>Cel din stânga</li><li>Cel din mijloc</li><li>Cel din dreapta</li></ol><div class="why">Piciorul din mijloc (cursorul) dă tensiunea care se schimbă când rotești.</div></div>
+  <div class="q" data-a="2"><p>Ce valori poate citi placa de la potențiometru?</p><ol><li>Doar HIGH și LOW</li><li>Între 1 și 10</li><li>Între 0 și 1023</li></ol><div class="why">Fiind analogic, potențiometrul dă orice număr de la 0 la 1023.</div></div>
+  <div class="q" data-a="0"><p>Cu ce seamănă potențiometrul?</p><ol><li>Cu butonul de volum</li><li>Cu un bec</li><li>Cu o baterie</li></ol><div class="why">Rotești și schimbi treptat ceva, exact ca la volum.</div></div>
+ </div>
+</section>
+
+<!-- ============ SIGURANTA ============ -->
+<section class="lesson" id="siguranta" data-t="Regulile de siguranță" data-p="Partea 1 · Piesele de bază">
+ <p class="kicker">Partea 1 · Lecția 9</p>
+ <h2>Cele 8 reguli ale inventatorului</h2>
+ <p class="lead">Arduino folosește tensiuni mici (5 V), deci e sigur pentru tine. Totuși, ca să nu strici piesele, ține cont de aceste reguli.</p>
+ <ol class="steps">
+  <li><b>Schimbi firele doar cu placa scoasă din USB.</b> Faci montajul, verifici, abia apoi conectezi.</li>
+  <li><b>Niciodată 5V direct la GND.</b> Asta e scurtcircuit.</li>
+  <li><b>LED-ul are mereu rezistor.</b> 220 Ω este alegerea standard.</li>
+  <li><b>Verifici de două ori înainte să conectezi.</b> Urmărește fiecare fir cu degetul, de la un capăt la altul.</li>
+  <li><b>Dacă ceva se încălzește sau miroase a ars, scoți imediat cablul USB.</b> Apoi cauți greșeala.</li>
+  <li><b>Lucrezi pe o masă fără obiecte de metal</b> (pixuri metalice, foarfeci, monede pot face scurtcircuit sub placă).</li>
+  <li><b>Apa stă departe de placă.</b> Senzorii de apă și de sol intră în apă, placa NU.</li>
+  <li><b>Niciodată la priza de 230 V.</b> Arduino se alimentează doar prin USB sau cu adaptorul lui. Priza din perete este periculoasă.</li>
+ </ol>
+ <div class="quiz"><h3>Quiz: siguranța</h3>
+  <div class="q" data-a="2"><p>Când e bine să muți firele de pe breadboard?</p><ol><li>Oricând</li><li>Când placa e conectată, ca să vezi imediat rezultatul</li><li>Când placa e scoasă din USB</li></ol><div class="why">Cu placa deconectată, nu poți face din greșeală un scurtcircuit.</div></div>
+  <div class="q" data-a="0"><p>Simți miros de ars. Ce faci primul lucru?</p><ol><li>Scoți cablul USB</li><li>Mai aștepți puțin</li><li>Torni apă peste placă</li></ol><div class="why">Întâi oprești curentul scoțind USB-ul. Niciodată apă pe componente electronice!</div></div>
+  <div class="q" data-a="1"><p>Poți lega Arduino direct la priza din perete?</p><ol><li>Da</li><li>Niciodată</li></ol><div class="why">Priza are 230 V, o tensiune periculoasă. Arduino folosește doar 5 V, prin USB.</div></div>
+ </div>
+</section>
+
+<!-- ============ RECAP 1 ============ -->
+<section class="lesson" id="recap1" data-t="Marele test: Partea 1" data-p="Partea 1 · Piesele de bază">
+ <p class="kicker">Partea 1 · Final</p>
+ <h2>Marele test al Părții 1</h2>
+ <p class="lead">Ai învățat toate piesele de bază! Hai să vedem cât de bine le știi. Dacă nu știi un răspuns, întoarce-te la lecție. Nu e nicio rușine, așa fac și inginerii.</p>
+ <div class="quiz"><h3>Testul mare</h3>
+  <div class="q" data-a="1"><p>Ai un LED, un rezistor de 220 Ω și o placă. Ce ordine e corectă?</p><ol><li>5V → LED → 5V</li><li>Pin → rezistor → LED (picior lung) → LED (picior scurt) → GND</li><li>Pin → LED → pin</li></ol><div class="why">Curentul pleacă din pin, e frânat de rezistor, trece prin LED de la + la − și se întoarce la GND.</div></div>
+  <div class="q" data-a="2"><p>Pe breadboard, ce găuri sunt legate cu a10?</p><ol><li>a9 și a11</li><li>f10–j10</li><li>b10, c10, d10, e10</li></ol><div class="why">Coloana de 5 găuri a–e este legată pe verticală.</div></div>
+  <div class="q" data-a="0"><p>Care piesă NU are plus și minus?</p><ol><li>Rezistorul</li><li>LED-ul</li><li>Buzzerul activ</li></ol><div class="why">Rezistorul merge în orice sens. LED-ul și buzzerul activ au un picior plus.</div></div>
+  <div class="q" data-a="1"><p>Ce pin folosești pentru a citi un potențiometru?</p><ol><li>Pinul 13</li><li>A0</li><li>GND</li></ol><div class="why">Potențiometrul dă un semnal analogic, deci îl citim pe un pin A0–A5.</div></div>
+  <div class="q" data-a="2"><p>Ce înseamnă „k” în 10 kΩ?</p><ol><li>Kilogram</li><li>O sută</li><li>O mie</li></ol><div class="why">kilo = 1000. 10 kΩ = 10.000 Ω.</div></div>
+  <div class="q" data-a="0"><p>Pinii marcați cu „~” (3, 5, 6, 9, 10, 11) pot:</p><ol><li>Face „jumătate de lumină” (PWM)</li><li>Citi temperatura</li><li>Încărca telefonul</li></ol><div class="why">Pinii cu ~ pot porni și opri curentul foarte repede, ca să pară o lumină mai slabă. Asta e PWM.</div></div>
+ </div>
+</section>
+
+<!-- ============ PROGRAM ============ -->
+<section class="lesson" id="program" data-t="Ce este un program" data-p="Partea 2 · Programare și Wokwi">
+ <p class="kicker">Partea 2 · Lecția 1</p>
+ <h2>Ce este un program?</h2>
+ <p class="lead">Un program este o rețetă: o listă de pași pe care placa îi face exact în ordinea în care i-ai scris. Placa nu ghicește nimic. Face doar ce îi spui, cuvânt cu cuvânt.</p>
+ <p>Programele pentru Arduino se numesc <b>sketch-uri</b> („schițe”) și sunt scrise într-un limbaj numit <b>C++</b> (citim „si plas plas”). Nu te speria de nume: folosim doar câteva cuvinte din el.</p>
+ <h3>Orice sketch are două părți</h3>
+ <div class="codebox"><pre><code>void setup() {
+  // Aici scrii ce se face O SINGURĂ DATĂ, la pornire
+}
+
+void loop() {
+  // Aici scrii ce se repetă LA NESFÂRȘIT
+}</code></pre></div>
+ <div class="cards">
+  <div><b>setup()</b>Ca dimineața când te pregătești: te speli pe dinți, îți iei ghiozdanul. Se face o singură dată, când placa pornește.</div>
+  <div><b>loop()</b>Ca o melodie pusă pe „repetă”. Când ajunge la final, o ia de la capăt, la nesfârșit, cât timp placa are curent.</div>
+ </div>
+ <h3>Reguli de scriere (gramatica limbajului)</h3>
+ <ul>
+  <li>Fiecare instrucțiune se termină cu <b>punct și virgulă</b> <code>;</code>, așa cum o propoziție se termină cu punct.</li>
+  <li>Acoladele <code>{ }</code> sunt ca o cutie: tot ce e între ele aparține de <code>setup</code> sau de <code>loop</code>. Fiecare <code>{</code> trebuie închisă cu <code>}</code>.</li>
+  <li>Ce scrii după <code>//</code> este un <b>comentariu</b>: un bilețel pentru oameni. Placa îl ignoră.</li>
+  <li>Literele mari și mici contează! <code>digitalWrite</code> e corect, <code>digitalwrite</code> e greșit.</li>
+ </ul>
+ <details class="think"><summary>Ai scris o instrucțiune în setup() care aprinde un LED. De câte ori se va executa?</summary><p>O singură dată, la pornirea plăcii (sau după ce apeși Reset). Ca să se repete, trebuie pusă în loop().</p></details>
+ <div class="quiz"><h3>Quiz: programul</h3>
+  <div class="q" data-a="1"><p>Ce face partea <code>loop()</code>?</p><ol><li>Se execută o singură dată</li><li>Se repetă la nesfârșit</li><li>Oprește placa</li></ol><div class="why">loop înseamnă „buclă”: ce e acolo se repetă iar și iar.</div></div>
+  <div class="q" data-a="0"><p>Cu ce se termină fiecare instrucțiune?</p><ol><li>Cu punct și virgulă ;</li><li>Cu un punct .</li><li>Cu nimic</li></ol><div class="why">Uitarea lui <code>;</code> este cea mai frecventă greșeală. Editorul îți va spune dacă l-ai uitat.</div></div>
+  <div class="q" data-a="2"><p>Ce face placa cu textul de după <code>//</code>?</p><ol><li>Îl afișează pe un ecran</li><li>Îl execută de două ori</li><li>Îl ignoră, e un comentariu pentru oameni</li></ol><div class="why">Comentariile ne ajută să ne amintim ce face codul.</div></div>
+  <div class="q" data-a="1"><p>Contează dacă scrii <code>DigitalWrite</code> în loc de <code>digitalWrite</code>?</p><ol><li>Nu</li><li>Da, literele mari și mici contează</li></ol><div class="why">Pentru calculator, „d” și „D” sunt litere diferite.</div></div>
+ </div>
+</section>
+
+<!-- ============ CLOUD EDITOR ============ -->
+<section class="lesson" id="cloud-editor" data-t="Arduino Cloud Editor" data-p="Partea 2 · Programare și Wokwi">
+ <p class="kicker">Partea 2 · Lecția 2</p>
+ <h2>Arduino Cloud Editor: scrii codul în browser</h2>
+ <p class="lead">Arduino Cloud Editor este editorul oficial Arduino care merge direct în browser (Chrome sau Edge). Acolo scrii programul, îl verifici și îl trimiți pe placă.</p>
+ <h3>Prima dată (cu ajutorul unui adult)</h3>
+ <ol class="steps">
+  <li>Deschide <a href="https://app.arduino.cc/sketches">app.arduino.cc</a>. Contul (gratuit) îl face un adult, împreună cu tine.</li>
+  <li>Intră la <b>Sketches</b> și apasă <b>Create</b> → <b>Sketch</b>. Se deschide un sketch nou, cu <code>setup()</code> și <code>loop()</code> deja scrise.</li>
+  <li>Dă-i un nume: click pe numele de sus (ceva de genul „sketch_dec26a”) și scrie, de exemplu, <code>primul_meu_program</code>.</li>
+ </ol>
+ <h3>Butoanele importante</h3>
+ <div class="cards">
+  <div><b>Verify (bifa ✓)</b>Verifică dacă programul e scris corect și îl traduce pentru placă. Dacă ai greșeli, apar jos, cu roșu.</div>
+  <div><b>Upload (săgeata →)</b>Trimite programul pe placă. Funcționează doar dacă placa e conectată și aleasă.</div>
+  <div><b>Selectorul de placă</b>Sus, lângă butoane. Aici alegi <b>Arduino UNO</b> și portul (de obicei „COM3”, „COM4”…).</div>
+  <div><b>Serial Monitor</b>O fereastră în care placa îți poate scrie mesaje. O folosim din <a href="#serial">lecția 6</a>.</div>
+ </div>
+ <h3>Cum conectezi placa adevărată</h3>
+ <ol class="steps">
+  <li>Leagă placa la calculator cu cablul USB albastru. Se aprinde LED-ul <b>ON</b>.</li>
+  <li>Prima dată, site-ul îți va cere să instalezi <b>Arduino Cloud Agent</b>. Este un program mic, de la Arduino, care îi dă voie browserului să vorbească cu placa prin USB. Un adult trebuie să-l instaleze o singură dată (detalii în <a href="#parinti">Ghidul pentru părinți</a>).</li>
+  <li>Din selectorul de placă alege portul plăcii. Pentru că placa ta are cipul CH340, s-ar putea să apară ca „placă necunoscută”. Nu e nimic grav: alege manual <b>Arduino UNO</b>.</li>
+  <li>Apasă <b>Upload</b>. LED-urile TX/RX de pe placă clipesc repede, iar jos apare un mesaj de succes („Success” sau „Done”).</li>
+ </ol>
+ <div class="box idea"><span class="t">Strategia noastră</span>Mereu testezi întâi în <b>Wokwi</b> (lecția următoare), unde nu ai nevoie de placă și nu poți strica nimic. Când merge acolo, copiezi codul în Cloud Editor și îl trimiți pe placa adevărată.</div>
+ <div class="quiz"><h3>Quiz: Cloud Editor</h3>
+  <div class="q" data-a="0"><p>Ce face butonul Verify (✓)?</p><ol><li>Verifică dacă programul e scris corect</li><li>Șterge programul</li><li>Aprinde LED-ul</li></ol><div class="why">Verify caută greșeli și pregătește programul pentru placă, fără să-l trimită.</div></div>
+  <div class="q" data-a="2"><p>Ce placă alegi în selector pentru placa ta?</p><ol><li>Arduino Mega</li><li>ESP32</li><li>Arduino UNO</li></ol><div class="why">Placa ta este compatibilă UNO, chiar dacă apare ca „necunoscută” din cauza cipului CH340.</div></div>
+  <div class="q" data-a="1"><p>De ce e nevoie de Arduino Cloud Agent?</p><ol><li>Ca să scrii cod mai repede</li><li>Ca browserul să poată trimite programul pe placă prin USB</li><li>Ca să joci jocuri</li></ol><div class="why">Browserul singur nu are voie să folosească portul USB al plăcii. Agentul face legătura.</div></div>
+ </div>
+</section>
+
+<!-- ============ WOKWI ============ -->
+<section class="lesson" id="wokwi" data-t="Simulatorul Wokwi" data-p="Partea 2 · Programare și Wokwi">
+ <p class="kicker">Partea 2 · Lecția 3</p>
+ <h2>Wokwi, laboratorul tău virtual</h2>
+ <p class="lead">Wokwi este un simulator: o placă Arduino desenată în browser, care rulează exact codul tău. Poți adăuga LED-uri, butoane, senzori și fire virtuale. Dacă greșești, nu se arde nimic!</p>
+ <h3>Cum pornești</h3>
+ <ol class="steps">
+  <li>Mergi la <a href="https://wokwi.com">wokwi.com</a>. La secțiunea „Start from scratch”, alege <b>Arduino Uno</b>. (Sau direct: <a href="https://wokwi.com/projects/new/arduino-uno">wokwi.com/projects/new/arduino-uno</a>.)</li>
+  <li>În stânga vezi codul (fila <b>sketch.ino</b>). În dreapta vezi placa.</li>
+  <li>Ca să-ți salvezi proiectele, ai nevoie de cont (gratuit, cu ajutorul unui adult). Fără cont poți exersa, dar proiectul nu se păstrează.</li>
+ </ol>
+ <h3>Ce poți face în Wokwi</h3>
+ <table class="stack"><thead><tr><th>Vreau să…</th><th>Cum fac</th></tr></thead><tbody>
+  <tr><td>Adaug o piesă</td><td>Butonul albastru <b>+</b> deasupra plăcii. Scrii numele în engleză: „LED”, „Resistor”, „Pushbutton”, „Potentiometer”.</td></tr>
+  <tr><td>Trag un fir</td><td>Click pe capătul unui pin (apare un cerculeț verde), apoi click pe pinul unde vrei să ajungă. Dacă dai click în spațiu gol pe drum, firul face un colț.</td></tr>
+  <tr><td>Schimb culoarea firului</td><td>Click pe fir, apoi alegi culoarea. Folosește regula: roșu = 5V, negru = GND.</td></tr>
+  <tr><td>Rotesc o piesă</td><td>Click pe piesă și apeși tasta <b>R</b>.</td></tr>
+  <tr><td>Șterg ceva</td><td>Click pe el și apeși <b>Delete</b>.</td></tr>
+  <tr><td>Schimb valoarea unui rezistor sau culoarea unui LED</td><td>Click pe piesă: apare o fereastră mică cu proprietăți.</td></tr>
+  <tr><td>Aflu numele unui pin</td><td>Ține mouse-ul deasupra pinului. Apare numele (de exemplu „A” pentru anodul LED-ului).</td></tr>
+  <tr><td>Pornesc simularea</td><td>Butonul verde <b>▶</b>. Oprești cu ■.</td></tr>
+  <tr><td>Apăs un buton sau rotesc potențiometrul</td><td>În timpul simulării, dai click pe buton sau tragi de potențiometru cu mouse-ul.</td></tr>
+ </tbody></table>
+ <div class="box wk"><span class="t">Wokwi vs. realitate</span>În Wokwi nu ai nevoie de breadboard: poți lega firele direct de la placă la piesă. Unele piese din trusa ta nu există în Wokwi (de exemplu senzorul de sol sau cel de sunet). În capitolele lor îți arăt cu ce piesă le „imităm”.</div>
+ <div class="box idea"><span class="t">Exercițiu de încălzire</span>Deschide un proiect nou cu Arduino Uno, adaugă un LED și un rezistor, mută-le prin ecran, rotește-le cu R, trage un fir și schimbă-i culoarea. Nu e nevoie să funcționeze încă, doar te obișnuiești cu butoanele.</div>
+ <div class="quiz"><h3>Quiz: Wokwi</h3>
+  <div class="q" data-a="1"><p>Ce face butonul verde ▶ din Wokwi?</p><ol><li>Salvează proiectul</li><li>Pornește simularea</li><li>Adaugă o piesă</li></ol><div class="why">Cu ▶ pornește placa virtuală, care rulează codul tău.</div></div>
+  <div class="q" data-a="2"><p>Cum rotești o piesă în Wokwi?</p><ol><li>Cu Delete</li><li>Nu se poate</li><li>O selectezi și apeși R</li></ol><div class="why">R vine de la „rotate”, adică „a roti”.</div></div>
+  <div class="q" data-a="0"><p>Care e marele avantaj al simulatorului?</p><ol><li>Poți încerca orice fără să strici piese</li><li>LED-urile sunt mai luminoase</li><li>Nu trebuie să scrii cod</li></ol><div class="why">Greșelile din simulator nu costă nimic. De aceea testăm întâi acolo.</div></div>
+ </div>
+</section>
+
+<!-- ============ BLINK ============ -->
+<section class="lesson" id="blink" data-t="Primul program: Blink" data-p="Partea 2 · Programare și Wokwi">
+ <p class="kicker">Partea 2 · Lecția 4</p>
+ <h2>Primul tău program: LED-ul care clipește</h2>
+ <p class="lead">„Blink” este primul program pe care îl scrie aproape orice inventator Arduino din lume. Aprinde și stinge LED-ul „L” de pe placă. Nu ai nevoie de nicio altă piesă!</p>
+ <div class="codebox"><pre><code>// Programul Blink: LED-ul L clipește
+
+void setup() {
+  pinMode(LED_BUILTIN, OUTPUT);   // pinul LED-ului va TRIMITE curent
+}
+
+void loop() {
+  digitalWrite(LED_BUILTIN, HIGH); // aprinde LED-ul
+  delay(1000);                     // așteaptă 1000 ms = 1 secundă
+  digitalWrite(LED_BUILTIN, LOW);  // stinge LED-ul
+  delay(1000);                     // mai așteaptă o secundă
+}</code></pre></div>
+ <h3>Linie cu linie</h3>
+ <table class="stack"><thead><tr><th>Cod</th><th>Ce înseamnă</th></tr></thead><tbody>
+  <tr><td><code>pinMode(LED_BUILTIN, OUTPUT);</code></td><td>„Pinul LED-ului este o ieșire.” Placa va trimite curent prin el. <code>LED_BUILTIN</code> este un nume pentru pinul 13.</td></tr>
+  <tr><td><code>digitalWrite(LED_BUILTIN, HIGH);</code></td><td>„Pune 5 V pe pin.” LED-ul se aprinde.</td></tr>
+  <tr><td><code>delay(1000);</code></td><td>„Stai și așteaptă 1000 de milisecunde.” 1000 ms = 1 secundă.</td></tr>
+  <tr><td><code>digitalWrite(LED_BUILTIN, LOW);</code></td><td>„Pune 0 V pe pin.” LED-ul se stinge.</td></tr>
+ </tbody></table>
+ <h3>Pasul 1: în Wokwi</h3>
+ <ol class="steps">
+  <li>Deschide <a href="https://wokwi.com/projects/new/arduino-uno">un proiect Arduino Uno nou</a>.</li>
+  <li>Șterge tot ce e în sketch.ino și scrie (sau copiază) codul de mai sus.</li>
+  <li>Apasă ▶. Uită-te la LED-ul mic, galben, de lângă pinul 13 de pe placa desenată: clipește!</li>
+ </ol>
+ <h3>Pasul 2: pe placa adevărată</h3>
+ <ol class="steps">
+  <li>Copiază codul în Arduino Cloud Editor.</li>
+  <li>Conectează placa prin USB și alege Arduino UNO și portul.</li>
+  <li>Apasă Upload. LED-ul L de pe placa ta clipește o dată pe secundă. Felicitări, ești programatoare!</li>
+ </ol>
+ <div class="box idea"><span class="t">Provocări</span>
+  <ol>
+   <li>Fă LED-ul să clipească de două ori mai repede. (Indiciu: ce număr schimbi?)</li>
+   <li>Fă-l să stea aprins mult (2 secunde) și stins puțin (0,2 secunde).</li>
+   <li>Fă-l să clipească atât de repede încât să pară aprins tot timpul. De la ce număr de milisecunde nu mai vezi clipirea?</li>
+  </ol>
+ </div>
+ <details class="think"><summary>Ce s-ar întâmpla dacă ștergi ultimul <code>delay(1000);</code>?</summary><p>LED-ul se stinge și imediat loop() o ia de la capăt și îl aprinde din nou. Stingerea durează atât de puțin încât nu o vezi: LED-ul pare aprins mereu.</p></details>
+ <div class="quiz"><h3>Quiz: Blink</h3>
+  <div class="q" data-a="2"><p>Câte milisecunde înseamnă o jumătate de secundă?</p><ol><li>50</li><li>5</li><li>500</li></ol><div class="why">1 secundă = 1000 ms, deci jumătate = 500 ms.</div></div>
+  <div class="q" data-a="0"><p>Ce face <code>digitalWrite(LED_BUILTIN, HIGH);</code>?</p><ol><li>Aprinde LED-ul</li><li>Stinge LED-ul</li><li>Așteaptă o secundă</li></ol><div class="why">HIGH = 5 V pe pin, deci LED-ul se aprinde.</div></div>
+  <div class="q" data-a="1"><p>De ce scriem <code>pinMode(..., OUTPUT)</code> în setup?</p><ol><li>Ca LED-ul să fie mai luminos</li><li>Ca să-i spunem plăcii că pinul trimite curent (ieșire)</li><li>Nu e nevoie</li></ol><div class="why">Un pin poate fi ieșire (OUTPUT) sau intrare (INPUT). Pentru LED, trebuie să fie ieșire.</div></div>
+  <div class="q" data-a="1"><p>Pe ce pin este LED_BUILTIN la Arduino UNO?</p><ol><li>A0</li><li>13</li><li>2</li></ol><div class="why">LED_BUILTIN este pinul 13.</div></div>
+ </div>
+</section>
+
+<!-- ============ VARIABILE ============ -->
+<section class="lesson" id="variabile" data-t="Variabile și greșeli" data-p="Partea 2 · Programare și Wokwi">
+ <p class="kicker">Partea 2 · Lecția 5</p>
+ <h2>Variabile: cutii cu etichetă</h2>
+ <p class="lead">O variabilă este o cutie în care păstrezi un număr. Pe cutie scrii o etichetă (numele), ca s-o găsești mai târziu.</p>
+ <div class="codebox"><pre><code>int pauza = 500;          // o cutie numită "pauza", în care e 500
+const int LED_ROSU = 12;  // "const" = cutie lipită cu bandă: nu se mai schimbă
+
+void setup() {
+  pinMode(LED_ROSU, OUTPUT);
+}
+
+void loop() {
+  digitalWrite(LED_ROSU, HIGH);
+  delay(pauza);
+  digitalWrite(LED_ROSU, LOW);
+  delay(pauza);
+}</code></pre></div>
+ <p>Acum, ca să schimbi viteza, modifici un singur număr, sus, în loc să-l cauți prin tot programul.</p>
+ <h3>Tipuri de cutii</h3>
+ <table class="stack"><thead><tr><th>Tip</th><th>Ce ține</th><th>Exemplu</th></tr></thead><tbody>
+  <tr><td><code>int</code></td><td>numere întregi</td><td><code>int lumina = 512;</code></td></tr>
+  <tr><td><code>float</code></td><td>numere cu virgulă (în cod se scrie cu punct)</td><td><code>float temp = 22.5;</code></td></tr>
+  <tr><td><code>bool</code></td><td>adevărat sau fals</td><td><code>bool aprins = true;</code></td></tr>
+  <tr><td><code>unsigned long</code></td><td>numere foarte mari (pentru timp)</td><td><code>unsigned long start = millis();</code></td></tr>
+ </tbody></table>
+ <h3>Reguli pentru nume</h3>
+ <ul><li>Fără spații și fără diacritice: <code>ledRosu</code> sau <code>led_rosu</code>, nu <code>led roșu</code>.</li><li>Nu începe cu o cifră: <code>led2</code> e bine, <code>2led</code> nu.</li><li>Alege nume care spun ce e în cutie: <code>pauza</code> e mai clar decât <code>x</code>.</li></ul>
+ <h3>Cum citești o greșeală</h3>
+ <p>Când apeși Verify și ceva e greșit, editorul scrie un mesaj în engleză, cu roșu. Nu te speria! Uite cele mai frecvente:</p>
+ <table class="stack"><thead><tr><th>Mesajul</th><th>Ce înseamnă</th><th>Cum repari</th></tr></thead><tbody>
+  <tr><td><code>expected ';' before ...</code></td><td>Ai uitat un punct și virgulă</td><td>Uită-te la sfârșitul rândului DE DINAINTEA celui arătat</td></tr>
+  <tr><td><code>'xyz' was not declared in this scope</code></td><td>Placa nu cunoaște cuvântul xyz</td><td>Verifică literele mari și mici sau dacă ai creat variabila</td></tr>
+  <tr><td><code>expected '}' at end of input</code></td><td>Ai deschis o acoladă și n-ai închis-o</td><td>Numără acoladele { și }</td></tr>
+ </tbody></table>
+ <div class="box idea"><span class="t">Detectivul de greșeli</span>Mesajul arată și numărul rândului (de exemplu <code>sketch.ino:7</code> = rândul 7). Începe căutarea de acolo.</div>
+ <div class="quiz"><h3>Quiz: variabile</h3>
+  <div class="q" data-a="1"><p>Ce nume de variabilă este corect?</p><ol><li><code>led verde</code></li><li><code>ledVerde</code></li><li><code>3leduri</code></li></ol><div class="why">Fără spații și fără cifră la început. ledVerde e perfect.</div></div>
+  <div class="q" data-a="2"><p>Ce tip folosești pentru temperatura 21.7?</p><ol><li><code>int</code></li><li><code>bool</code></li><li><code>float</code></li></ol><div class="why">float ține numere cu virgulă. int ar păstra doar 21.</div></div>
+  <div class="q" data-a="0"><p>Editorul spune <code>expected ';' before 'delay'</code>. Ce ai greșit?</p><ol><li>Ai uitat ; la rândul dinainte</li><li>delay nu există</li><li>Placa e stricată</li></ol><div class="why">Lipsește ; la finalul rândului de deasupra lui delay.</div></div>
+  <div class="q" data-a="1"><p>Ce înseamnă <code>const</code>?</p><ol><li>Variabila se schimbă des</li><li>Valoarea nu se mai schimbă</li><li>E un comentariu</li></ol><div class="why">const = constantă. Pentru numerele pinilor folosim const, fiindcă un LED nu se mută singur pe alt pin.</div></div>
+ </div>
+</section>
+
+<!-- ============ SERIAL ============ -->
+<section class="lesson" id="serial" data-t="Serial Monitor" data-p="Partea 2 · Programare și Wokwi">
+ <p class="kicker">Partea 2 · Lecția 6</p>
+ <h2>Serial Monitor: placa îți scrie mesaje</h2>
+ <p class="lead">Placa nu are ecran, dar îți poate trimite mesaje pe calculator prin cablul USB. Le vezi în Serial Monitor. E cea mai bună unealtă de detectiv!</p>
+ <div class="codebox"><pre><code>int numar = 0;
+
+void setup() {
+  Serial.begin(9600);            // pornește "telefonul" cu viteza 9600
+  Serial.println("Salut! Sunt placa ta Arduino.");
+}
+
+void loop() {
+  Serial.print("Am numarat pana la: ");
+  Serial.println(numar);         // println = scrie și trece pe rândul următor
+  numar = numar + 1;             // pune în cutie numărul vechi + 1
+  delay(1000);
+}</code></pre></div>
+ <table class="stack"><thead><tr><th>Cod</th><th>Ce face</th></tr></thead><tbody>
+  <tr><td><code>Serial.begin(9600);</code></td><td>Pornește comunicarea. 9600 este viteza. În Serial Monitor trebuie aleasă aceeași viteză.</td></tr>
+  <tr><td><code>Serial.print(...)</code></td><td>Scrie ceva și rămâne pe același rând.</td></tr>
+  <tr><td><code>Serial.println(...)</code></td><td>Scrie ceva și trece la rândul următor („ln” = line).</td></tr>
+ </tbody></table>
+ <ul>
+  <li><b>În Wokwi:</b> Serial Monitor apare singur sub placă când pornești simularea.</li>
+  <li><b>În Cloud Editor:</b> apasă butonul <b>Serial Monitor</b> și alege viteza <b>9600</b>.</li>
+ </ul>
+ <div class="box warn"><span class="t">Fără diacritice în mesaje</span>Scrie „pana” în loc de „până” în textele din <code>Serial.print</code>. Unele monitoare afișează diacriticele ca semne ciudate.</div>
+ <div class="box idea"><span class="t">Provocare</span>Fă placa să numere din 2 în 2. Apoi fă-o să scrie „Pa!” când ajunge la 10. (Pentru a doua parte ai nevoie de lecția următoare.)</div>
+ <div class="quiz"><h3>Quiz: Serial</h3>
+  <div class="q" data-a="0"><p>Ce face <code>Serial.begin(9600);</code>?</p><ol><li>Pornește comunicarea cu calculatorul</li><li>Așteaptă 9600 ms</li><li>Aprinde 9600 de LED-uri</li></ol><div class="why">Deschide „linia telefonică” cu viteza 9600.</div></div>
+  <div class="q" data-a="1"><p>Care e diferența dintre print și println?</p><ol><li>Niciuna</li><li>println trece pe rândul următor după ce scrie</li><li>print scrie mai mare</li></ol><div class="why">„ln” vine de la „line”: după text, sare la un rând nou.</div></div>
+  <div class="q" data-a="2"><p>Ce face <code>numar = numar + 1;</code>?</p><ol><li>Nimic</li><li>Pune 1 în cutie</li><li>Crește numărul din cutie cu 1</li></ol><div class="why">Ia valoarea veche, adaugă 1 și o pune înapoi în cutie.</div></div>
+ </div>
+</section>
+
+<!-- ============ DECIZII ============ -->
+<section class="lesson" id="decizii" data-t="Decizii cu if" data-p="Partea 2 · Programare și Wokwi">
+ <p class="kicker">Partea 2 · Lecția 7</p>
+ <h2>Decizii: dacă… atunci… altfel</h2>
+ <p class="lead">Programele devin inteligente când pot alege. „Dacă plouă, iau umbrela, altfel iau ochelarii de soare.” În cod scriem asta cu <code>if</code> și <code>else</code>.</p>
+ <div class="codebox"><pre><code>int numar = 0;
+
+void setup() {
+  Serial.begin(9600);
+}
+
+void loop() {
+  if (numar &lt; 5) {
+    Serial.println("Mic");
+  } else {
+    Serial.println("Mare");
+  }
+  numar = numar + 1;
+  if (numar == 10) {
+    numar = 0;          // ajunge la 10? o ia de la 0
+  }
+  delay(500);
+}</code></pre></div>
+ <h3>Semnele de comparare</h3>
+ <table class="stack"><thead><tr><th>Semn</th><th>Înseamnă</th><th>Exemplu adevărat</th></tr></thead><tbody>
+  <tr><td><code>==</code></td><td>este egal cu</td><td><code>3 == 3</code></td></tr>
+  <tr><td><code>!=</code></td><td>este diferit de</td><td><code>3 != 4</code></td></tr>
+  <tr><td><code>&lt;</code> și <code>&gt;</code></td><td>mai mic, mai mare</td><td><code>2 &lt; 5</code></td></tr>
+  <tr><td><code>&lt;=</code> și <code>&gt;=</code></td><td>mai mic sau egal, mai mare sau egal</td><td><code>5 &gt;= 5</code></td></tr>
+  <tr><td><code>&amp;&amp;</code></td><td>și (ambele adevărate)</td><td><code>(x &gt; 0) &amp;&amp; (x &lt; 10)</code></td></tr>
+  <tr><td><code>||</code></td><td>sau (măcar una adevărată)</td><td><code>(x &lt; 0) || (x &gt; 100)</code></td></tr>
+ </tbody></table>
+ <div class="box warn"><span class="t">Capcana cea mai mare</span><code>=</code> (un singur egal) <b>pune</b> o valoare în cutie. <code>==</code> (două egaluri) <b>întreabă</b> dacă două lucruri sunt egale. În <code>if</code> folosești aproape mereu <code>==</code>.</div>
+ <details class="think"><summary>Ce scrie programul de mai sus pe primele 6 rânduri?</summary><p>Mic, Mic, Mic, Mic, Mic, Mare. Pentru numerele 0, 1, 2, 3, 4 scrie „Mic”, iar la 5 scrie „Mare”.</p></details>
+ <div class="quiz"><h3>Quiz: decizii</h3>
+  <div class="q" data-a="1"><p>Cum verifici dacă <code>x</code> este egal cu 7?</p><ol><li><code>if (x = 7)</code></li><li><code>if (x == 7)</code></li><li><code>if x 7</code></li></ol><div class="why">Două egaluri înseamnă întrebarea „este egal?”.</div></div>
+  <div class="q" data-a="0"><p>Când se execută partea <code>else</code>?</p><ol><li>Când condiția din if este falsă</li><li>Mereu</li><li>Niciodată</li></ol><div class="why">else = „altfel”: se execută doar dacă if-ul nu s-a îndeplinit.</div></div>
+  <div class="q" data-a="2"><p>Ce înseamnă <code>&amp;&amp;</code>?</p><ol><li>sau</li><li>nu</li><li>și: ambele condiții trebuie să fie adevărate</li></ol><div class="why">(x &gt; 0) &amp;&amp; (x &lt; 10) e adevărat doar dacă x e între 1 și 9.</div></div>
+  <div class="q" data-a="1"><p>Ce afișează <code>if (8 &gt;= 8)</code>, adevărat sau fals?</p><ol><li>Fals</li><li>Adevărat</li></ol><div class="why">„mai mare sau egal”: 8 este egal cu 8, deci e adevărat.</div></div>
+ </div>
+</section>
+
+<!-- ============ REPETITII ============ -->
+<section class="lesson" id="repetitii" data-t="Repetiții și funcții" data-p="Partea 2 · Programare și Wokwi">
+ <p class="kicker">Partea 2 · Lecția 8</p>
+ <h2>Repetiții cu for și funcțiile tale</h2>
+ <p class="lead">Când vrei să faci ceva de un anumit număr de ori, nu scrii codul de 10 ori. Folosești o buclă <code>for</code>.</p>
+ <div class="codebox"><pre><code>void setup() {
+  Serial.begin(9600);
+  for (int i = 1; i &lt;= 5; i++) {
+    Serial.print("Pasul ");
+    Serial.println(i);
+  }
+  Serial.println("Gata!");
+}
+
+void loop() {
+}</code></pre></div>
+ <p>Citim <code>for (int i = 1; i &lt;= 5; i++)</code> așa: „pornește cu i = 1; cât timp i este cel mult 5, fă ce e în acolade; apoi crește i cu 1 (<code>i++</code>)”. Rezultatul: Pasul 1, Pasul 2, Pasul 3, Pasul 4, Pasul 5, Gata!</p>
+ <h3>Funcțiile tale: comenzi noi, inventate de tine</h3>
+ <p>Poți să-ți faci propria comandă. De exemplu, <code>clipeste(3)</code> să clipească LED-ul de 3 ori:</p>
+ <div class="codebox"><pre><code>void clipeste(int deCateOri) {
+  for (int i = 0; i &lt; deCateOri; i++) {
+    digitalWrite(LED_BUILTIN, HIGH);
+    delay(200);
+    digitalWrite(LED_BUILTIN, LOW);
+    delay(200);
+  }
+}
+
+void setup() {
+  pinMode(LED_BUILTIN, OUTPUT);
+}
+
+void loop() {
+  clipeste(3);     // clipește de 3 ori
+  delay(1500);     // pauză
+  clipeste(1);     // clipește o dată
+  delay(1500);
+}</code></pre></div>
+ <div class="box idea"><span class="t">Provocare: SOS</span>Folosind funcția <code>clipeste</code> sau bucle <code>for</code>, fă LED-ul să transmită semnalul SOS în codul Morse: 3 clipiri scurte, 3 lungi, 3 scurte. Încearcă întâi în Wokwi!</div>
+ <div class="quiz"><h3>Quiz: repetiții</h3>
+  <div class="q" data-a="2"><p>De câte ori se repetă <code>for (int i = 0; i &lt; 4; i++)</code>?</p><ol><li>3</li><li>5</li><li>4 (pentru i = 0, 1, 2, 3)</li></ol><div class="why">Pornește de la 0 și se oprește înainte de 4: 0, 1, 2, 3 = 4 ori.</div></div>
+  <div class="q" data-a="0"><p>Ce înseamnă <code>i++</code>?</p><ol><li>Crește i cu 1</li><li>Dublează i</li><li>Șterge i</li></ol><div class="why">i++ este scurtătura pentru i = i + 1.</div></div>
+  <div class="q" data-a="1"><p>La ce e bună o funcție, cum e <code>clipeste()</code>?</p><ol><li>Face placa mai rapidă</li><li>Îți scrii codul o dată și îl folosești de câte ori vrei</li><li>Nu e bună la nimic</li></ol><div class="why">Funcțiile fac programul mai scurt și mai ușor de citit.</div></div>
+ </div>
+</section>
+
+<!-- ============ PROIECT SEMAFOR ============ -->
+<section class="lesson" id="proiect-semafor" data-t="Proiect: Semaforul" data-p="Partea 2 · Programare și Wokwi">
+ <p class="kicker">Partea 2 · Proiect</p>
+ <div class="proj"><h3>Proiectul 1: Semaforul</h3><p>Construiești un semafor adevărat, cu 3 LED-uri, iar apoi îi adaugi un buton pentru pietoni.</p></div>
+ <div class="need"><span>3 LED-uri: roșu, galben, verde</span><span>3 rezistori de 220 Ω</span><span>1 buton (pentru varianta 2)</span><span>Fire: 4 (6 cu butonul)</span></div>
+ <h3>Legăturile</h3>
+ <table class="wire stack"><thead><tr><th>De la (placă)</th><th>La</th><th>Observații</th></tr></thead><tbody>
+  <tr><td>Pin 12</td><td>piciorul lung al LED-ului roșu</td><td>piciorul scurt → rezistor 220 Ω → șina GND</td></tr>
+  <tr><td>Pin 11</td><td>piciorul lung al LED-ului galben</td><td>piciorul scurt → rezistor 220 Ω → șina GND</td></tr>
+  <tr><td>Pin 10</td><td>piciorul lung al LED-ului verde</td><td>piciorul scurt → rezistor 220 Ω → șina GND</td></tr>
+  <tr><td>GND</td><td>șina albastră (−) a breadboard-ului</td><td>un singur fir pentru tot GND-ul</td></tr>
+ </tbody></table>
+ <div class="box idea"><span class="t">Cum pui un LED pe breadboard, fără fire în plus</span>Firul de la pin intră în coloana unde e piciorul lung. Piciorul scurt stă în coloana vecină. Din coloana piciorului scurt, rezistorul „sare” direct în șina GND. Așa ai nevoie de un singur fir pentru fiecare LED.</div>
+ <h3>Pasul 1: construiește în Wokwi</h3>
+ <ol class="steps">
+  <li>Proiect nou Arduino Uno. Adaugă 3 LED-uri. Click pe fiecare și alege culoarea (red, yellow, green).</li>
+  <li>Adaugă 3 rezistori. Click pe fiecare și pune valoarea 220.</li>
+  <li>Trage firele ca în tabel: pin → <b>A</b> (anodul LED-ului), <b>C</b> (catodul) → rezistor → GND.</li>
+ </ol>
+ <h3>Codul, varianta 1</h3>
+ <div class="codebox"><pre><code>const int ROSU = 12;
+const int GALBEN = 11;
+const int VERDE = 10;
+
+void setup() {
+  pinMode(ROSU, OUTPUT);
+  pinMode(GALBEN, OUTPUT);
+  pinMode(VERDE, OUTPUT);
+}
+
+void loop() {
+  // verde: mașinile merg
+  digitalWrite(VERDE, HIGH);
+  delay(5000);
+  digitalWrite(VERDE, LOW);
+
+  // galben: atenție
+  digitalWrite(GALBEN, HIGH);
+  delay(2000);
+  digitalWrite(GALBEN, LOW);
+
+  // roșu: stop
+  digitalWrite(ROSU, HIGH);
+  delay(5000);
+  digitalWrite(ROSU, LOW);
+}</code></pre></div>
+ <h3>Pasul 2: construiește-l de-adevăratelea</h3>
+ <ol class="steps">
+  <li>Cu placa scoasă din USB, pune LED-urile și rezistorii pe breadboard.</li>
+  <li>Pune cele 4 fire. Verifică fiecare fir cu degetul.</li>
+  <li>Conectează placa, copiază codul în Cloud Editor și apasă Upload.</li>
+ </ol>
+ <h3>Varianta 2: butonul pentru pietoni</h3>
+ <p>Adaugă un buton peste șanțul breadboard-ului: un picior la <b>pinul 2</b>, piciorul din partea opusă la <b>GND</b>. Acum, când un pieton apasă butonul, verdele se termină mai repede.</p>
+ <div class="codebox"><pre><code>const int ROSU = 12;
+const int GALBEN = 11;
+const int VERDE = 10;
+const int BUTON = 2;
+
+void setup() {
+  pinMode(ROSU, OUTPUT);
+  pinMode(GALBEN, OUTPUT);
+  pinMode(VERDE, OUTPUT);
+  pinMode(BUTON, INPUT_PULLUP);   // apăsat = LOW
+}
+
+void loop() {
+  digitalWrite(VERDE, HIGH);
+  // stăm pe verde maxim 10 secunde: 1000 de pași x 10 ms
+  for (int t = 0; t &lt; 1000; t++) {
+    if (digitalRead(BUTON) == LOW) {
+      break;                       // butonul a fost apăsat: ieșim din buclă
+    }
+    delay(10);
+  }
+  delay(1000);                     // mașinile mai au o secundă
+  digitalWrite(VERDE, LOW);
+
+  digitalWrite(GALBEN, HIGH);
+  delay(2000);
+  digitalWrite(GALBEN, LOW);
+
+  digitalWrite(ROSU, HIGH);
+  delay(5000);                     // pietonul traversează
+  digitalWrite(ROSU, LOW);
+}</code></pre></div>
+ <p><code>break</code> înseamnă „ieși imediat din bucla for”. Așa, verdele se oprește devreme dacă cineva apasă butonul.</p>
+ <div class="box idea"><span class="t">Provocări</span><ol><li>Adaugă înainte de verde o secundă în care roșul și galbenul sunt aprinse împreună, ca la semafoarele din unele țări.</li><li>Fă galbenul să clipească de 3 ori în loc să stea aprins. (Folosește un for!)</li></ol></div>
+ <div class="quiz"><h3>Quiz: semaforul</h3>
+  <div class="q" data-a="1"><p>De ce fiecare LED are rezistorul lui?</p><ol><li>Ca să arate frumos</li><li>Ca să-l protejeze de curent prea mare</li><li>Nu e nevoie</li></ol><div class="why">Fiecare LED are nevoie de frâna lui. Un singur rezistor pentru toate ar face lumina inegală.</div></div>
+  <div class="q" data-a="0"><p>Ce face <code>break</code> în bucla for?</p><ol><li>Iese imediat din buclă</li><li>Strică placa</li><li>Repornește programul</li></ol><div class="why">break oprește bucla înainte de vreme.</div></div>
+  <div class="q" data-a="2"><p>Câte fire folosește semaforul fără buton?</p><ol><li>10</li><li>7</li><li>4: trei pentru LED-uri și unul pentru GND</li></ol><div class="why">Rezistorii merg direct în șina GND, deci economisim fire.</div></div>
+ </div>
+</section>
+
+<!-- ============ CAP BUTON ============ -->
+<section class="lesson" id="cap-buton" data-t="Cap. 1: Butonul în cod" data-p="Partea 3 · Senzori și componente">
+ <p class="kicker">Partea 3 · Capitolul 1</p>
+ <h2>Butonul în cod: placa te ascultă</h2>
+ <p class="lead">Până acum placa doar „vorbea” (aprindea LED-uri). Acum învață să „asculte”: citește dacă un buton e apăsat, cu <code>digitalRead</code>.</p>
+ <h3>Lampa cu întrerupător</h3>
+ <div class="need"><span>1 LED + rezistor 220 Ω</span><span>1 buton</span><span>4 fire</span></div>
+ <table class="wire stack"><thead><tr><th>De la</th><th>La</th><th>Observații</th></tr></thead><tbody>
+  <tr><td>Pin 12</td><td>LED (piciorul lung)</td><td>piciorul scurt → 220 Ω → șina GND</td></tr>
+  <tr><td>Pin 2</td><td>un picior al butonului</td><td>butonul stă peste șanț</td></tr>
+  <tr><td>Șina GND</td><td>piciorul opus al butonului</td><td>pe diagonală față de cel de la pinul 2</td></tr>
+  <tr><td>GND</td><td>șina GND</td><td></td></tr>
+ </tbody></table>
+ <div class="codebox"><pre><code>const int LED = 12;
+const int BUTON = 2;
+bool aprins = false;          // la început lampa e stinsă
+
+void setup() {
+  pinMode(LED, OUTPUT);
+  pinMode(BUTON, INPUT_PULLUP);
+}
+
+void loop() {
+  if (digitalRead(BUTON) == LOW) {   // butonul a fost apăsat
+    aprins = !aprins;                // "!" întoarce: adevărat devine fals și invers
+    if (aprins) {
+      digitalWrite(LED, HIGH);
+    } else {
+      digitalWrite(LED, LOW);
+    }
+    delay(50);                                // pauză scurtă
+    while (digitalRead(BUTON) == LOW) { }     // așteaptă să ridici degetul
+    delay(50);
+  }
+}</code></pre></div>
+ <h3>Cuvinte noi</h3>
+ <table class="stack"><thead><tr><th>Cod</th><th>Ce face</th></tr></thead><tbody>
+  <tr><td><code>digitalRead(BUTON)</code></td><td>Citește pinul: dă HIGH sau LOW.</td></tr>
+  <tr><td><code>aprins = !aprins;</code></td><td>Semnul <code>!</code> înseamnă „opusul”. Dacă era aprins, devine stins, și invers.</td></tr>
+  <tr><td><code>while (...) { }</code></td><td>„Cât timp e adevărat, stai aici.” Aici: cât timp ții butonul apăsat, placa așteaptă.</td></tr>
+ </tbody></table>
+ <div class="box idea"><span class="t">De ce pauzele de 50 ms?</span>Când apeși un buton, contactele lui metalice „sar” de câteva ori într-o fracțiune de secundă, ca o minge care cade. Placa e atât de rapidă încât ar vedea 5 apăsări în loc de una! Pauza mică îl lasă să se liniștească. Inginerii numesc asta „debounce”.</div>
+ <details class="think"><summary>Ce s-ar întâmpla fără linia cu <code>while</code>?</summary><p>Cât timp ții degetul pe buton, loop() s-ar repeta de multe ori și lampa s-ar aprinde și stinge foarte repede. Când ridici degetul, ar rămâne la întâmplare aprinsă sau stinsă.</p></details>
+
+ <div class="proj"><h3>Proiect: Testul reflexelor</h3><p>LED-ul se aprinde la un moment surpriză. Cât de repede apeși butonul? Placa îți măsoară timpul în milisecunde!</p></div>
+ <p>Folosești exact același montaj ca la lampă (LED pe pinul 12, buton pe pinul 2).</p>
+ <div class="codebox"><pre><code>const int LED = 12;
+const int BUTON = 2;
+
+void setup() {
+  pinMode(LED, OUTPUT);
+  pinMode(BUTON, INPUT_PULLUP);
+  Serial.begin(9600);
+  randomSeed(analogRead(A5));   // amestecă numerele întâmplătoare
+  Serial.println("Testul reflexelor! Apasa butonul cand se aprinde LED-ul.");
+}
+
+void loop() {
+  Serial.println("Atentie...");
+  delay(random(2000, 6000));    // așteaptă între 2 și 6 secunde, la întâmplare
+
+  if (digitalRead(BUTON) == LOW) {
+    Serial.println("Ai apasat prea devreme! Mai incearca.");
+    delay(2000);
+    return;                     // o ia de la începutul lui loop()
+  }
+
+  digitalWrite(LED, HIGH);
+  unsigned long start = millis();            // ce oră e acum, în milisecunde?
+  while (digitalRead(BUTON) == HIGH) { }     // așteaptă apăsarea
+  unsigned long timp = millis() - start;     // cât a durat?
+  digitalWrite(LED, LOW);
+
+  Serial.print("Timpul tau: ");
+  Serial.print(timp);
+  Serial.println(" ms");
+  if (timp &lt; 250) {
+    Serial.println("Fulger! Reflexe de pilot!");
+  } else if (timp &lt; 400) {
+    Serial.println("Foarte bine!");
+  } else {
+    Serial.println("Mai exerseaza!");
+  }
+  delay(3000);
+}</code></pre></div>
+ <table class="stack"><thead><tr><th>Cod</th><th>Ce face</th></tr></thead><tbody>
+  <tr><td><code>random(2000, 6000)</code></td><td>Alege un număr la întâmplare între 2000 și 5999.</td></tr>
+  <tr><td><code>millis()</code></td><td>Câte milisecunde au trecut de când a pornit placa. E ceasul plăcii.</td></tr>
+  <tr><td><code>millis() - start</code></td><td>Ora de acum minus ora de start = cât a trecut.</td></tr>
+  <tr><td><code>return;</code></td><td>Termină loop() acum. Placa o ia de la capăt.</td></tr>
+ </tbody></table>
+ <div class="box wk"><span class="t">În Wokwi</span>Adaugă „Pushbutton”. Leagă un picior la pinul 2 și celălalt la GND. În simulare, dai click pe buton când se aprinde LED-ul. (Timpii din Wokwi pot fi puțin diferiți de cei reali.)</div>
+ <div class="box idea"><span class="t">Provocări</span><ol><li>Organizează un concurs cu familia: cine are cel mai mic timp din 3 încercări?</li><li>Păstrează într-o variabilă cel mai bun timp și afișează „Record nou!” când e bătut.</li></ol></div>
+ <div class="quiz"><h3>Quiz: butonul în cod</h3>
+  <div class="q" data-a="1"><p>Ce face <code>digitalRead</code>?</p><ol><li>Aprinde un pin</li><li>Citește dacă pe pin e HIGH sau LOW</li><li>Citește un număr între 0 și 1023</li></ol><div class="why">digitalRead citește un pin digital: doar HIGH sau LOW.</div></div>
+  <div class="q" data-a="0"><p>Ce dă <code>millis()</code>?</p><ol><li>Milisecundele trecute de la pornirea plăcii</li><li>Data de azi</li><li>Un număr la întâmplare</li></ol><div class="why">millis() e ca un cronometru pornit când placa primește curent.</div></div>
+  <div class="q" data-a="2"><p>Dacă <code>aprins</code> este <code>true</code>, cât devine după <code>aprins = !aprins;</code>?</p><ol><li><code>true</code></li><li>2</li><li><code>false</code></li></ol><div class="why">! întoarce valoarea: true devine false.</div></div>
+  <div class="q" data-a="1"><p>De ce punem o pauză mică după ce citim butonul?</p><ol><li>Ca să se odihnească placa</li><li>Pentru că butonul „sare” și ar număra mai multe apăsări</li><li>Nu e nevoie</li></ol><div class="why">Contactele butonului vibrează puțin. Pauza (debounce) rezolvă asta.</div></div>
+ </div>
+</section>
+
+<!-- ============ CAP POTENTIOMETRU ============ -->
+<section class="lesson" id="cap-potentiometru" data-t="Cap. 2: Potențiometrul și PWM" data-p="Partea 3 · Senzori și componente">
+ <p class="kicker">Partea 3 · Capitolul 2</p>
+ <h2>Potențiometrul și lumina reglabilă</h2>
+ <p class="lead">Aici înveți două lucruri noi: cum citești o valoare analogică (<code>analogRead</code>) și cum faci un LED să lumineze „pe jumătate” (<code>analogWrite</code>).</p>
+ <h3>Pasul 1: citim potențiometrul</h3>
+ <table class="wire stack"><thead><tr><th>Piciorul potențiometrului</th><th>Se leagă la</th></tr></thead><tbody>
+  <tr><td>Stânga</td><td>GND</td></tr><tr><td>Mijloc</td><td>A0</td></tr><tr><td>Dreapta</td><td>5V</td></tr>
+ </tbody></table>
+ <div class="codebox"><pre><code>void setup() {
+  Serial.begin(9600);
+}
+
+void loop() {
+  int valoare = analogRead(A0);   // un număr între 0 și 1023
+  Serial.println(valoare);
+  delay(100);
+}</code></pre></div>
+ <p>Rotește potențiometrul și privește numerele din Serial Monitor. În Wokwi, adaugă „Potentiometer” (pinii lui se numesc GND, SIG, VCC) și trage de el cu mouse-ul în timpul simulării.</p>
+ <h3>Pasul 2: PWM, lumina „pe jumătate”</h3>
+ <p>Un pin digital poate fi doar pornit sau oprit. Dar dacă îl pornești și îl oprești de sute de ori pe secundă, ochiul tău vede o lumină mai slabă! Se numește <b>PWM</b>. Merge doar pe pinii cu <b>~</b>: 3, 5, 6, 9, 10, 11.</p>
+ <figure class="fig"><svg viewBox="0 0 520 170" width="520" role="img" aria-label="Trei semnale PWM: 25, 50 și 90 la sută din timp pornit">
+  <g font-size="14" fill="var(--ink)">
+   <text x="0" y="30">25%</text><text x="0" y="85">50%</text><text x="0" y="140">90%</text>
+  </g>
+  <path d="M50 40 h20 v-25 h0 M50 40" stroke="none"/>
+  <path d="M50 40 v-25 h20 v25 h60 v-25 h20 v25 h60 v-25 h20 v25 h60 v-25 h20 v25 h60" fill="none" stroke="var(--teal)" stroke-width="3"/>
+  <path d="M50 95 v-25 h40 v25 h40 v-25 h40 v25 h40 v-25 h40 v25 h40 v-25 h40 v25 h40" fill="none" stroke="var(--teal)" stroke-width="3"/>
+  <path d="M50 150 v-25 h72 v25 h8 v-25 h72 v25 h8 v-25 h72 v25 h8 v-25 h72 v25 h8" fill="none" stroke="var(--teal)" stroke-width="3"/>
+  <circle cx="480" cy="30" r="14" fill="#ff4a3d" opacity=".3"/><circle cx="480" cy="85" r="14" fill="#ff4a3d" opacity=".6"/><circle cx="480" cy="140" r="14" fill="#ff4a3d"/>
+ </svg><figcaption>Cu cât pinul stă mai mult timp pornit, cu atât LED-ul pare mai luminos.</figcaption></figure>
+ <p><code>analogWrite(pin, valoare)</code> primește o valoare între <b>0</b> (stins) și <b>255</b> (luminos la maxim). Dar potențiometrul dă 0–1023! Ca să „traducem” dintr-o scară în alta, folosim <code>map</code>:</p>
+ <div class="codebox"><pre><code>const int LED = 9;    // pinul 9 are ~, deci știe PWM
+
+void setup() {
+  pinMode(LED, OUTPUT);
+}
+
+void loop() {
+  int valoare = analogRead(A0);                     // 0 ... 1023
+  int luminozitate = map(valoare, 0, 1023, 0, 255); // 0 ... 255
+  analogWrite(LED, luminozitate);
+}</code></pre></div>
+ <div class="box idea"><span class="t">Cum gândește map()</span><code>map(valoare, 0, 1023, 0, 255)</code> înseamnă: „valoarea asta e pe o riglă de la 0 la 1023; unde ar fi pe o riglă de la 0 la 255?” Jumătatea (512) devine tot jumătatea (aproximativ 127).</div>
+
+ <div class="proj"><h3>Proiect: Bara de nivel</h3><p>5 LED-uri în linie arată cât de mult ai rotit potențiometrul, ca indicatorul de volum de la o boxă.</p></div>
+ <div class="need"><span>5 LED-uri (ex. 2 verzi, 2 galbene, 1 roșu)</span><span>5 rezistori 220 Ω</span><span>potențiometrul</span><span>9 fire</span></div>
+ <table class="wire stack"><thead><tr><th>De la</th><th>La</th></tr></thead><tbody>
+  <tr><td>Pinii 8, 9, 10, 11, 12</td><td>piciorul lung al LED-urilor 1–5 (fiecare LED cu rezistorul lui spre șina GND)</td></tr>
+  <tr><td>A0</td><td>piciorul din mijloc al potențiometrului</td></tr>
+  <tr><td>5V</td><td>piciorul din dreapta al potențiometrului</td></tr>
+  <tr><td>Șina GND</td><td>piciorul din stânga al potențiometrului</td></tr>
+  <tr><td>GND</td><td>șina GND</td></tr>
+ </tbody></table>
+ <p>Aici apare ceva nou: o <b>listă</b> (în programare se numește <b>array</b>). În loc de 5 variabile, avem o singură cutie cu 5 compartimente numerotate de la 0.</p>
+ <div class="codebox"><pre><code>const int leduri[5] = {8, 9, 10, 11, 12};   // lista pinilor
+
+void setup() {
+  for (int i = 0; i &lt; 5; i++) {
+    pinMode(leduri[i], OUTPUT);
+  }
+}
+
+void loop() {
+  int valoare = analogRead(A0);   // 0 ... 1023
+  int nivel = valoare / 171;      // 0 ... 5 (câte LED-uri aprindem)
+
+  for (int i = 0; i &lt; 5; i++) {
+    if (i &lt; nivel) {
+      digitalWrite(leduri[i], HIGH);
+    } else {
+      digitalWrite(leduri[i], LOW);
+    }
+  }
+}</code></pre></div>
+ <p><code>leduri[0]</code> este 8, <code>leduri[1]</code> este 9 și tot așa. De ce împărțim la 171? Pentru că 1023 ÷ 6 ≈ 171, deci obținem 6 trepte: 0, 1, 2, 3, 4 sau 5 LED-uri aprinse.</p>
+ <div class="box idea"><span class="t">Provocare</span>Fă ca, atunci când toate cele 5 LED-uri sunt aprinse, LED-ul roșu să clipească, ca un avertisment „volum prea mare!”.</div>
+ <div class="quiz"><h3>Quiz: potențiometru și PWM</h3>
+  <div class="q" data-a="2"><p>Pe ce pini funcționează <code>analogWrite</code>?</p><ol><li>Pe toți</li><li>Doar pe A0–A5</li><li>Doar pe cei cu ~ (3, 5, 6, 9, 10, 11)</li></ol><div class="why">Doar pinii marcați cu ~ știu PWM.</div></div>
+  <div class="q" data-a="0"><p>Ce valori primește <code>analogWrite</code>?</p><ol><li>0–255</li><li>0–1023</li><li>doar HIGH și LOW</li></ol><div class="why">0 = stins, 255 = luminozitate maximă.</div></div>
+  <div class="q" data-a="1"><p>Cât dă <code>map(1023, 0, 1023, 0, 255)</code>?</p><ol><li>1023</li><li>255</li><li>0</li></ol><div class="why">Capătul de sus al primei rigle (1023) devine capătul de sus al celei de-a doua (255).</div></div>
+  <div class="q" data-a="2"><p>Dacă <code>int x[3] = {4, 7, 9};</code>, cât e <code>x[1]</code>?</p><ol><li>4</li><li>9</li><li>7</li></ol><div class="why">Numărătoarea în liste începe de la 0: x[0] = 4, x[1] = 7, x[2] = 9.</div></div>
+ </div>
+</section>
+
+<!-- ============ CAP RGB ============ -->
+<section class="lesson" id="cap-rgb" data-t="Cap. 3: LED-ul RGB" data-p="Partea 3 · Senzori și componente">
+ <p class="kicker">Partea 3 · Capitolul 3</p>
+ <h2>LED-ul RGB: toate culorile curcubeului</h2>
+ <p class="lead">LED-ul RGB are înăuntru un LED roșu, unul verde și unul albastru. Amestecându-le lumina, obții aproape orice culoare, ca pe un ecran de telefon.</p>
+ <div class="cards">
+  <div><b style="color:#d93a2b">Roșu + verde</b>= galben</div>
+  <div><b style="color:#2563eb">Roșu + albastru</b>= mov (magenta)</div>
+  <div><b style="color:var(--teal)">Verde + albastru</b>= turcoaz (cyan)</div>
+  <div><b>Toate trei</b>= alb</div>
+ </div>
+ <h3>Picioarele LED-ului RGB</h3>
+ <p>Are 4 picioare. <b>Cel mai lung este cel comun</b>. Ținând LED-ul cu piciorul lung al doilea din stânga, ordinea este de obicei: <b>R</b> (roșu), <b>comun</b>, <b>G</b> (verde), <b>B</b> (albastru).</p>
+ <table class="wire stack"><thead><tr><th>Piciorul</th><th>Se leagă la</th></tr></thead><tbody>
+  <tr><td>R</td><td>pin 9, printr-un rezistor de 220 Ω</td></tr>
+  <tr><td>Comun (cel mai lung)</td><td>GND</td></tr>
+  <tr><td>G</td><td>pin 10, printr-un rezistor de 220 Ω</td></tr>
+  <tr><td>B</td><td>pin 11, printr-un rezistor de 220 Ω</td></tr>
+ </tbody></table>
+ <div class="codebox"><pre><code>const int R = 9;
+const int G = 10;
+const int B = 11;
+const bool ANOD_COMUN = false;   // vezi caseta de mai jos
+
+void culoare(int rosu, int verde, int albastru) {
+  if (ANOD_COMUN) {
+    rosu = 255 - rosu;
+    verde = 255 - verde;
+    albastru = 255 - albastru;
+  }
+  analogWrite(R, rosu);
+  analogWrite(G, verde);
+  analogWrite(B, albastru);
+}
+
+void setup() {
+  pinMode(R, OUTPUT);
+  pinMode(G, OUTPUT);
+  pinMode(B, OUTPUT);
+}
+
+void loop() {
+  culoare(255, 0, 0);     delay(1000);  // roșu
+  culoare(0, 255, 0);     delay(1000);  // verde
+  culoare(0, 0, 255);     delay(1000);  // albastru
+  culoare(255, 120, 0);   delay(1000);  // portocaliu
+  culoare(150, 0, 255);   delay(1000);  // mov
+  culoare(255, 255, 255); delay(1000);  // alb
+}</code></pre></div>
+ <div class="box warn"><span class="t">Dacă LED-ul nu se aprinde sau culorile sunt pe dos</span>Există două feluri de LED-uri RGB. Dacă al tău nu se aprinde când piciorul lung e la GND, e de tipul „anod comun”: mută piciorul lung la <b>5V</b> și scrie <code>ANOD_COMUN = true</code> în cod. Același lucru și în Wokwi, dacă vezi culorile inversate.</div>
+ <div class="box wk"><span class="t">În Wokwi</span>Adaugă „RGB LED”. Pinii lui se numesc R, COM, G și B. Pune câte un rezistor de 220 Ω pe R, G și B.</div>
+
+ <div class="proj"><h3>Proiect: Lampa curcubeu</h3><p>Rotești potențiometrul și lampa trece prin toate culorile curcubeului: roșu, galben, verde, turcoaz, albastru, mov și înapoi la roșu.</p></div>
+ <div class="need"><span>LED RGB + 3 rezistori 220 Ω</span><span>potențiometrul</span><span>8 fire</span></div>
+ <p>Leagă LED-ul RGB ca mai sus și potențiometrul ca în capitolul 2 (mijlocul la A0).</p>
+ <div class="codebox"><pre><code>const int R = 9;
+const int G = 10;
+const int B = 11;
+const bool ANOD_COMUN = false;
+
+void culoare(int rosu, int verde, int albastru) {
+  if (ANOD_COMUN) {
+    rosu = 255 - rosu;
+    verde = 255 - verde;
+    albastru = 255 - albastru;
+  }
+  analogWrite(R, rosu);
+  analogWrite(G, verde);
+  analogWrite(B, albastru);
+}
+
+void setup() {
+  pinMode(R, OUTPUT);
+  pinMode(G, OUTPUT);
+  pinMode(B, OUTPUT);
+}
+
+void loop() {
+  int v = analogRead(A0);    // 0 ... 1023
+  if (v &lt; 341) {
+    // de la roșu spre verde
+    culoare(map(v, 0, 340, 255, 0), map(v, 0, 340, 0, 255), 0);
+  } else if (v &lt; 682) {
+    // de la verde spre albastru
+    culoare(0, map(v, 341, 681, 255, 0), map(v, 341, 681, 0, 255));
+  } else {
+    // de la albastru înapoi spre roșu
+    culoare(map(v, 682, 1023, 0, 255), 0, map(v, 682, 1023, 255, 0));
+  }
+  delay(20);
+}</code></pre></div>
+ <p>Am împărțit drumul potențiometrului în 3 bucăți. În fiecare bucată, o culoare se stinge treptat în timp ce următoarea se aprinde.</p>
+ <div class="box idea"><span class="t">Provocări</span><ol><li>Pune lampa sub un pahar de plastic mat sau o bucată de hârtie. Lumina se amestecă mai frumos!</li><li>Fă un „mod petrecere”: dacă potențiometrul e rotit la maxim (peste 1000), culorile se schimbă singure, la întâmplare, cu <code>random(0, 256)</code>.</li></ol></div>
+ <div class="quiz"><h3>Quiz: RGB</h3>
+  <div class="q" data-a="1"><p>Ce culoare dă <code>culoare(255, 255, 0)</code>?</p><ol><li>Mov</li><li>Galben</li><li>Alb</li></ol><div class="why">Roșu + verde = galben, pentru că amestecăm lumină, nu vopsea.</div></div>
+  <div class="q" data-a="0"><p>De ce folosim pinii 9, 10 și 11 pentru LED-ul RGB?</p><ol><li>Pentru că au ~ (PWM) și putem regla fiecare culoare</li><li>Pentru că sunt aproape de USB</li><li>E o întâmplare</li></ol><div class="why">Cu PWM putem amesteca culorile în orice proporție.</div></div>
+  <div class="q" data-a="2"><p>Care picior al LED-ului RGB este cel comun?</p><ol><li>Cel mai scurt</li><li>Cel din margine</li><li>Cel mai lung</li></ol><div class="why">Piciorul cel mai lung este comun pentru cele trei LED-uri mici.</div></div>
+ </div>
+</section>
+
+<!-- ============ CAP BUZZER ============ -->
+<section class="lesson" id="cap-buzzer" data-t="Cap. 4: Buzzerele și muzica" data-p="Partea 3 · Senzori și componente">
+ <p class="kicker">Partea 3 · Capitolul 4</p>
+ <h2>Buzzerele: placa ta cântă</h2>
+ <p class="lead">Un buzzer transformă electricitatea în sunet. Trusa ta are două, care arată aproape la fel, dar funcționează diferit.</p>
+ <div class="cards">
+  <div><b>Buzzerul activ</b>Are dedesubt un capac închis (uneori cu un abțibild pe care scrie să-l scoți după spălare). Are „generatorul de sunet” înăuntru: îi dai curent și piuie, mereu pe aceeași notă. Bun pentru alarme.</div>
+  <div><b>Buzzerul pasiv</b>Dedesubt se vede o plăcuță verde. Nu știe singur să cânte: placa trebuie să-i trimită vibrația, cu <code>tone()</code>. În schimb, poate cânta orice notă! Bun pentru muzică.</div>
+ </div>
+ <p>Ambele au un picior plus (cel mai lung, sau marcat cu +). Plusul merge la un pin al plăcii, celălalt picior la GND.</p>
+ <h3>Comenzile pentru sunet</h3>
+ <table class="stack"><thead><tr><th>Cod</th><th>Ce face</th></tr></thead><tbody>
+  <tr><td><code>tone(8, 440);</code></td><td>Cântă pe pinul 8 nota cu frecvența 440 (nota LA), până o oprești.</td></tr>
+  <tr><td><code>tone(8, 440, 300);</code></td><td>Cântă nota LA timp de 300 ms.</td></tr>
+  <tr><td><code>noTone(8);</code></td><td>Liniște.</td></tr>
+ </tbody></table>
+ <p>Frecvența arată de câte ori pe secundă vibrează buzzerul. Cu cât e mai mare, cu atât sunetul e mai subțire (mai înalt).</p>
+ <table class="stack"><thead><tr><th>Nota</th><th>DO</th><th>RE</th><th>MI</th><th>FA</th><th>SOL</th><th>LA</th><th>SI</th><th>DO (sus)</th></tr></thead><tbody>
+  <tr><td>Frecvența</td><td>262</td><td>294</td><td>330</td><td>349</td><td>392</td><td>440</td><td>494</td><td>523</td></tr>
+ </tbody></table>
+ <h3>Prima melodie: „Sclipește, sclipește, steluță”</h3>
+ <p>Leagă buzzerul <b>pasiv</b>: plus la pinul 8, minus la GND (2 fire).</p>
+ <div class="codebox"><pre><code>const int BUZZER = 8;
+
+// DO DO SOL SOL LA LA SOL | FA FA MI MI RE RE DO
+int note[]   = {262, 262, 392, 392, 440, 440, 392, 349, 349, 330, 330, 294, 294, 262};
+int durate[] = {400, 400, 400, 400, 400, 400, 800, 400, 400, 400, 400, 400, 400, 800};
+
+void setup() {
+  for (int i = 0; i &lt; 14; i++) {
+    tone(BUZZER, note[i], durate[i]);
+    delay(durate[i] + 50);   // așteptăm să se termine nota + o mică pauză
+  }
+}
+
+void loop() {
+}</code></pre></div>
+ <p>Melodia se cântă o dată, la pornire. Apasă Reset ca s-o mai auzi.</p>
+ <div class="box wk"><span class="t">În Wokwi</span>Adaugă „Buzzer”. Pinul 2 (plus) merge la pinul 8, pinul 1 (minus) la GND. Pornește sunetul calculatorului! Buzzerul din Wokwi este pasiv, așa că folosește mereu <code>tone()</code>.</div>
+
+ <div class="proj"><h3>Proiect: Mini-pianul</h3><p>Trei butoane, trei note. Compune-ți propria melodie!</p></div>
+ <div class="need"><span>3 butoane</span><span>buzzerul pasiv</span><span>9 fire</span></div>
+ <table class="wire stack"><thead><tr><th>De la</th><th>La</th></tr></thead><tbody>
+  <tr><td>Pinii 2, 3, 4</td><td>câte un picior al fiecărui buton</td></tr>
+  <tr><td>Șina GND</td><td>piciorul opus al fiecărui buton (3 fire)</td></tr>
+  <tr><td>Pinul 8</td><td>plusul buzzerului</td></tr>
+  <tr><td>Șina GND</td><td>minusul buzzerului</td></tr>
+  <tr><td>GND</td><td>șina GND</td></tr>
+ </tbody></table>
+ <div class="codebox"><pre><code>const int BUZZER = 8;
+const int butoane[3] = {2, 3, 4};
+const int note[3]    = {262, 330, 392};   // DO, MI, SOL
+
+void setup() {
+  for (int i = 0; i &lt; 3; i++) {
+    pinMode(butoane[i], INPUT_PULLUP);
+  }
+}
+
+void loop() {
+  bool cantaCeva = false;
+  for (int i = 0; i &lt; 3; i++) {
+    if (digitalRead(butoane[i]) == LOW) {
+      tone(BUZZER, note[i]);
+      cantaCeva = true;
+    }
+  }
+  if (!cantaCeva) {
+    noTone(BUZZER);    // niciun buton apăsat: liniște
+  }
+}</code></pre></div>
+ <div class="box idea"><span class="t">Provocări</span><ol><li>Schimbă notele în DO, RE, MI și cântă începutul de la „Do-Re-Mi”.</li><li>Ai 6 butoane în trusă. Câte note ai putea avea? (Ai grijă la fire: fiecare buton mai cere 2.)</li><li>Fă ca butonul 1 + butonul 3 apăsate împreună să cânte o notă secretă.</li></ol></div>
+ <div class="quiz"><h3>Quiz: buzzere</h3>
+  <div class="q" data-a="1"><p>Care buzzer poate cânta orice notă cu <code>tone()</code>?</p><ol><li>Cel activ</li><li>Cel pasiv</li></ol><div class="why">Buzzerul pasiv vibrează exact cum îi spune placa, deci poate cânta orice notă.</div></div>
+  <div class="q" data-a="2"><p>Ce face <code>noTone(8);</code>?</p><ol><li>Cântă mai tare</li><li>Cântă nota DO</li><li>Oprește sunetul de pe pinul 8</li></ol><div class="why">noTone = fără ton, adică liniște.</div></div>
+  <div class="q" data-a="0"><p>Care sunet e mai înalt (mai subțire)?</p><ol><li>523</li><li>262</li></ol><div class="why">Cu cât frecvența e mai mare, cu atât sunetul e mai înalt. 523 este DO-ul de sus.</div></div>
+ </div>
+</section>
+
+<!-- ============ CAP LUMINA ============ -->
+<section class="lesson" id="cap-lumina" data-t="Cap. 5: Senzorul de lumină" data-p="Partea 3 · Senzori și componente">
+ <p class="kicker">Partea 3 · Capitolul 5</p>
+ <h2>Fotorezistorul: ochiul plăcii</h2>
+ <p class="lead">Fotorezistorul (îi mai spunem LDR) este un rezistor care își schimbă rezistența după lumină: <b>multă lumină = rezistență mică</b>, <b>întuneric = rezistență mare</b>.</p>
+ <h3>Divizorul de tensiune (trucul cu doi rezistori)</h3>
+ <p>Placa nu poate măsura direct rezistența, dar poate măsura tensiunea. Așa că punem fotorezistorul împreună cu un rezistor de <b>10 kΩ</b>, unul după altul, între 5V și GND. Pinul A0 „ascultă” la mijloc, între ei.</p>
+ <figure class="fig"><svg viewBox="0 0 360 250" width="360" role="img" aria-label="Divizor de tensiune: 5V, rezistor 10 kiloohmi, punctul A0, fotorezistor, GND">
+  <line x1="120" y1="20" x2="120" y2="230" stroke="var(--ink)" stroke-width="3"/>
+  <text x="140" y="26" font-size="16" fill="var(--red)" font-weight="800">5V</text>
+  <rect x="104" y="45" width="32" height="60" rx="6" fill="#d9c4a0" stroke="var(--ink)"/><text x="150" y="80" font-size="15" fill="var(--ink)">rezistor 10 kΩ</text>
+  <circle cx="120" cy="125" r="7" fill="var(--teal)"/><line x1="120" y1="125" x2="230" y2="125" stroke="var(--teal)" stroke-width="3"/><text x="240" y="130" font-size="16" fill="var(--teal)" font-weight="800">A0</text>
+  <rect x="100" y="145" width="40" height="60" rx="18" fill="#f0e2b0" stroke="var(--ink)"/><path d="M108 160 q12 8 0 16 q12 8 0 16 M132 160 q-12 8 0 16 q-12 8 0 16" stroke="#b5452c" fill="none" stroke-width="2"/><text x="150" y="180" font-size="15" fill="var(--ink)">fotorezistor</text>
+  <text x="140" y="240" font-size="16" fill="var(--ink)" font-weight="800">GND</text>
+ </svg><figcaption>Întuneric: fotorezistorul „frânează” mult, deci la A0 ajunge mai multă tensiune = număr mare.</figcaption></figure>
+ <table class="wire stack"><thead><tr><th>De la</th><th>La</th></tr></thead><tbody>
+  <tr><td>5V</td><td>un capăt al rezistorului de 10 kΩ</td></tr>
+  <tr><td>A0</td><td>celălalt capăt al rezistorului + un picior al fotorezistorului (aceeași coloană)</td></tr>
+  <tr><td>Șina GND</td><td>celălalt picior al fotorezistorului (îl poți înfige direct în șină)</td></tr>
+ </tbody></table>
+ <div class="codebox"><pre><code>void setup() {
+  Serial.begin(9600);
+}
+
+void loop() {
+  int intuneric = analogRead(A0);   // cu cât e mai întuneric, cu atât numărul e mai mare
+  Serial.println(intuneric);
+  delay(200);
+}</code></pre></div>
+ <p>Pune mâna peste fotorezistor, apoi luminează-l cu lanterna telefonului. Notează numerele:</p>
+ <div class="box"><label for="lumina-zi"><b>Numărul la lumină:</b></label> <input id="lumina-zi" inputmode="numeric" data-save style="width:120px"> &nbsp; <label for="lumina-noapte"><b>Numărul cu mâna peste el:</b></label> <input id="lumina-noapte" inputmode="numeric" data-save style="width:120px"><p id="prag-sugerat" style="margin:10px 0 0"></p></div>
+ <div class="box wk"><span class="t">În Wokwi</span>Adaugă „Photoresistor (LDR) sensor”. Leagă VCC la 5V, GND la GND și <b>AO</b> la A0. În timpul simulării dai click pe senzor și muți cursorul de lumină. Și aici, mai multă lumină dă un număr mai mic.</div>
+
+ <div class="proj"><h3>Proiect: Lampa de noapte automată</h3><p>Când se face întuneric, LED-ul se aprinde singur. Cu cât e mai întuneric, cu atât luminează mai tare!</p></div>
+ <div class="need"><span>fotorezistor + rezistor 10 kΩ</span><span>1 LED + rezistor 220 Ω</span><span>4 fire</span></div>
+ <p>Păstrează montajul de mai sus și adaugă un LED pe <b>pinul 9</b> (are ~), cu rezistorul lui spre șina GND. Nu uita firul de la GND-ul plăcii la șina GND.</p>
+ <div class="codebox"><pre><code>const int LED = 9;
+int prag = 600;          // schimbă cu numărul TĂU dintre "lumină" și "întuneric"
+
+void setup() {
+  pinMode(LED, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  int intuneric = analogRead(A0);
+  Serial.println(intuneric);
+
+  if (intuneric &gt; prag) {
+    // e întuneric: cu cât mai întuneric, cu atât mai luminos
+    int putere = map(intuneric, prag, 1023, 40, 255);
+    analogWrite(LED, putere);
+  } else {
+    analogWrite(LED, 0);   // e lumină: stingem
+  }
+  delay(100);
+}</code></pre></div>
+ <div class="box idea"><span class="t">Cum alegi pragul</span>Pragul este numărul de la jumătatea drumului dintre „lumină” și „întuneric”. Dacă la lumină ai 300 și cu mâna peste ai 800, un prag bun este 550. Completează căsuțele de mai sus și îți calculez eu pragul.</div>
+ <div class="box idea"><span class="t">Provocări</span><ol><li>Folosește LED-ul RGB în loc de LED-ul simplu și fă lumina de noapte albastru-deschis.</li><li>Fă o „alarmă de dimineață”: când se face lumină (numărul scade sub prag), buzzerul cântă o melodie.</li></ol></div>
+ <div class="quiz"><h3>Quiz: senzorul de lumină</h3>
+  <div class="q" data-a="0"><p>Ce se întâmplă cu rezistența fotorezistorului când e multă lumină?</p><ol><li>Scade</li><li>Crește</li><li>Rămâne la fel</li></ol><div class="why">Lumina îl face să lase curentul să treacă mai ușor, deci rezistența scade.</div></div>
+  <div class="q" data-a="2"><p>De ce punem un rezistor de 10 kΩ lângă fotorezistor?</p><ol><li>Ca să-l încălzim</li><li>Ca să arate frumos</li><li>Ca să facem un divizor de tensiune pe care placa îl poate măsura</li></ol><div class="why">Placa măsoară tensiuni. Cei doi rezistori împart tensiunea, iar A0 citește mijlocul.</div></div>
+  <div class="q" data-a="1"><p>La lumină citești 250, cu mâna peste citești 750. Ce prag alegi?</p><ol><li>100</li><li>500</li><li>1000</li></ol><div class="why">Jumătatea drumului: (250 + 750) ÷ 2 = 500.</div></div>
+ </div>
+</section>
+
+<!-- ============ CAP TEMPERATURA ============ -->
+<section class="lesson" id="cap-temperatura" data-t="Cap. 6: Temperatură și umiditate" data-p="Partea 3 · Senzori și componente">
+ <p class="kicker">Partea 3 · Capitolul 6</p>
+ <h2>Termometre: termistorul și DHT11</h2>
+ <p class="lead">Ai două feluri de termometre în trusă: un <b>termistor</b> (o piesă mică, neagră, cu două picioare) și modulul <b>DHT11</b> (cutiuța albastră cu găurele), care măsoară și umiditatea aerului.</p>
+
+ <h3>1. Termistorul</h3>
+ <p>Termistorul este un rezistor care simte căldura. Al tău este de tip NTC: <b>când se încălzește, rezistența lui scade</b>. Îl legăm exact ca pe fotorezistor, într-un divizor de tensiune cu un rezistor de 10 kΩ.</p>
+ <table class="wire stack"><thead><tr><th>De la</th><th>La</th></tr></thead><tbody>
+  <tr><td>5V</td><td>rezistorul de 10 kΩ</td></tr>
+  <tr><td>A0</td><td>între rezistor și termistor</td></tr>
+  <tr><td>GND</td><td>celălalt picior al termistorului</td></tr>
+ </tbody></table>
+ <div class="codebox"><pre><code>const float BETA = 3950;   // o "caracteristică" a termistorului
+
+void setup() {
+  Serial.begin(9600);
+}
+
+void loop() {
+  int citire = analogRead(A0);
+  // formula de transformare în grade Celsius (n-o învăța pe de rost!)
+  float celsius = 1 / (log(1 / (1023.0 / citire - 1)) / BETA + 1.0 / 298.15) - 273.15;
+  Serial.print("Citire: ");
+  Serial.print(citire);
+  Serial.print("   Temperatura: ");
+  Serial.print(celsius);
+  Serial.println(" C");
+  delay(1000);
+}</code></pre></div>
+ <p>Ține termistorul între degete. Citirea scade și temperatura crește! Formula e pentru matematicieni de liceu: tu trebuie doar să știi că ea transformă citirea în grade. Termistorul tău s-ar putea să arate cu 1–3 grade diferit de un termometru adevărat. E normal pentru o piesă atât de simplă.</p>
+ <div class="box wk"><span class="t">În Wokwi</span>Adaugă „Analog Temperature Sensor (NTC)”. VCC la 5V, GND la GND, OUT la A0. În simulare dai click pe el și alegi temperatura. Codul de mai sus merge și acolo.</div>
+
+ <h3>2. DHT11: temperatură și umiditate</h3>
+ <p>DHT11 are un mic calculator înăuntru care trimite plăcii direct gradele și umiditatea. Pentru el folosim o <b>bibliotecă</b>: cod scris deja de alți programatori, pe care îl împrumutăm.</p>
+ <table class="wire stack"><thead><tr><th>Pinul modulului (citește etichetele de pe el!)</th><th>Se leagă la</th></tr></thead><tbody>
+  <tr><td>S, DATA sau OUT</td><td>pinul 2</td></tr>
+  <tr><td>+ sau VCC</td><td>5V</td></tr>
+  <tr><td>− sau GND</td><td>GND</td></tr>
+ </tbody></table>
+ <h4>Cum adaugi biblioteca</h4>
+ <ul>
+  <li><b>Arduino Cloud Editor:</b> din meniul din stânga deschizi <b>Libraries</b>, cauți „DHT sensor library” (de la Adafruit) și apeși <b>Include</b>. Editorul adaugă singur rândul <code>#include</code>.</li>
+  <li><b>Wokwi:</b> deschizi fila <b>Library Manager</b> (lângă sketch.ino), apeși <b>+</b> și cauți „DHT sensor library”.</li>
+ </ul>
+ <div class="codebox"><pre><code>#include &lt;DHT.h&gt;
+
+DHT dht(2, DHT11);      // senzorul e pe pinul 2 și e de tip DHT11
+
+void setup() {
+  Serial.begin(9600);
+  dht.begin();
+}
+
+void loop() {
+  delay(2000);                            // DHT11 e lent: o citire la 2 secunde
+  float temp = dht.readTemperature();     // grade Celsius
+  float umid = dht.readHumidity();        // procente
+
+  if (isnan(temp) || isnan(umid)) {       // isnan = "nu e un număr"
+    Serial.println("Nu pot citi senzorul! Verifica firele.");
+    return;
+  }
+  Serial.print("Temperatura: ");
+  Serial.print(temp);
+  Serial.print(" C   Umiditate: ");
+  Serial.print(umid);
+  Serial.println(" %");
+}</code></pre></div>
+ <div class="box wk"><span class="t">În Wokwi nu există DHT11, dar există fratele lui mai mare: DHT22</span>Adaugă „DHT22” și leagă VCC la 5V, SDA la pinul 2, GND la GND (pinul NC rămâne liber). În cod schimbi un singur cuvânt: <code>DHT dht(2, DHT22);</code>. Când treci pe placa reală, îl pui înapoi pe <code>DHT11</code>.</div>
+ <details class="think"><summary>Suflă ușor peste DHT11. Ce crezi că se întâmplă cu umiditatea?</summary><p>Crește, pentru că respirația ta conține vapori de apă. Temperatura poate crește și ea puțin.</p></details>
+
+ <div class="proj"><h3>Proiect: Stația meteo de birou</h3><p>Trei LED-uri îți spun dintr-o privire cum e în cameră: verde = plăcut, galben = cald, roșu = prea cald. Serial Monitor afișează și cifrele exacte.</p></div>
+ <div class="need"><span>DHT11</span><span>LED verde, galben, roșu + 3 rezistori 220 Ω</span><span>7 fire</span></div>
+ <table class="wire stack"><thead><tr><th>De la</th><th>La</th></tr></thead><tbody>
+  <tr><td>Pin 2</td><td>DATA de la DHT11</td></tr><tr><td>5V</td><td>VCC de la DHT11</td></tr><tr><td>Șina GND</td><td>GND de la DHT11</td></tr>
+  <tr><td>Pinii 10, 11, 12</td><td>LED verde, galben, roșu (fiecare cu rezistor spre șina GND)</td></tr><tr><td>GND</td><td>șina GND</td></tr>
+ </tbody></table>
+ <div class="codebox"><pre><code>#include &lt;DHT.h&gt;
+
+DHT dht(2, DHT11);      // în Wokwi: DHT22
+const int VERDE = 10;
+const int GALBEN = 11;
+const int ROSU = 12;
+
+void aprindeDoar(int pin) {
+  digitalWrite(VERDE, LOW);
+  digitalWrite(GALBEN, LOW);
+  digitalWrite(ROSU, LOW);
+  digitalWrite(pin, HIGH);
+}
+
+void setup() {
+  Serial.begin(9600);
+  dht.begin();
+  pinMode(VERDE, OUTPUT);
+  pinMode(GALBEN, OUTPUT);
+  pinMode(ROSU, OUTPUT);
+}
+
+void loop() {
+  delay(2000);
+  float temp = dht.readTemperature();
+  float umid = dht.readHumidity();
+  if (isnan(temp)) {
+    Serial.println("Eroare la senzor");
+    return;
+  }
+
+  if (temp &lt; 24) {
+    aprindeDoar(VERDE);
+  } else if (temp &lt; 27) {
+    aprindeDoar(GALBEN);
+  } else {
+    aprindeDoar(ROSU);
+  }
+
+  Serial.print(temp);
+  Serial.print(" C, ");
+  Serial.print(umid);
+  Serial.println(" %");
+}</code></pre></div>
+ <div class="box idea"><span class="t">Provocări</span><ol><li>Adaugă buzzerul: dacă umiditatea trece de 70%, piuie scurt („Deschide geamul!”).</li><li>Încălzește senzorul ținându-l în palmă și urmărește cum trece din verde în galben. Schimbă pragurile ca să se întâmple mai repede.</li><li>Pune pe breadboard și termistorul (la A0) și compară cele două termometre în Serial Monitor.</li></ol></div>
+ <div class="quiz"><h3>Quiz: temperatură</h3>
+  <div class="q" data-a="1"><p>Ce se întâmplă cu rezistența unui termistor NTC când îl încălzești?</p><ol><li>Crește</li><li>Scade</li><li>Rămâne la fel</li></ol><div class="why">NTC înseamnă că rezistența scade când temperatura crește.</div></div>
+  <div class="q" data-a="0"><p>Ce este o bibliotecă în programare?</p><ol><li>Cod gata scris de alții, pe care îl putem folosi</li><li>Un loc cu cărți despre Arduino</li><li>O piesă din trusă</li></ol><div class="why">Bibliotecile ne scutesc să scriem singuri cod complicat.</div></div>
+  <div class="q" data-a="2"><p>Ce schimbi în cod când treci din Wokwi (DHT22) pe placa reală?</p><ol><li>Tot codul</li><li>Nimic</li><li>DHT22 devine DHT11</li></ol><div class="why">Biblioteca știe să vorbească cu amândouă, trebuie doar să-i spui ce senzor ai.</div></div>
+  <div class="q" data-a="1"><p>Cât de des putem citi DHT11?</p><ol><li>De 1000 de ori pe secundă</li><li>Cam o dată la 1–2 secunde</li><li>O dată pe zi</li></ol><div class="why">DHT11 e un senzor lent. De aceea punem delay(2000).</div></div>
+ </div>
+</section>
+
+<!-- ============ CAP AFISAJ ============ -->
+<section class="lesson" id="cap-afisaj" data-t="Cap. 7: Afișajul cu 7 segmente" data-p="Partea 3 · Senzori și componente">
+ <p class="kicker">Partea 3 · Capitolul 7</p>
+ <h2>Afișajul cu 7 segmente: placa scrie cifre</h2>
+ <p class="lead">Afișajul are 7 LED-uri lungi (segmente), numite cu literele de la <b>a</b> la <b>g</b>, plus un punct (DP). Aprinzând anumite segmente, desenezi orice cifră.</p>
+ <figure class="fig"><svg id="seg-svg" viewBox="0 0 520 250" width="520" role="img" aria-label="Afișaj cu 7 segmente, segmentele a-g și pinii 1-10"></svg><figcaption>Dă click pe o cifră ca să vezi ce segmente se aprind: <span id="segbtns"></span></figcaption></figure>
+ <h3>Pinii afișajului</h3>
+ <p>Afișajul are 10 pini: 5 sus și 5 jos. Ținându-l cu punctul (DP) în dreapta jos, pinii de jos sunt numerotați 1–5 de la stânga la dreapta, iar cei de sus 6–10 de la dreapta la stânga.</p>
+ <table class="stack"><thead><tr><th>Pin afișaj</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th></tr></thead><tbody>
+  <tr><td>Segment</td><td>e</td><td>d</td><td>comun</td><td>c</td><td>DP</td><td>b</td><td>a</td><td>comun</td><td>f</td><td>g</td></tr>
+ </tbody></table>
+ <div class="box warn"><span class="t">Catod comun sau anod comun?</span>Uită-te pe partea laterală a afișajului. Dacă scrie ceva care se termină în <b>AS</b> (de exemplu 5161AS), este <b>catod comun</b>: pinul comun merge la GND. Dacă se termină în <b>BS</b>, este <b>anod comun</b>: pinul comun merge la 5V și schimbi <code>ANOD_COMUN = true</code> în cod.</div>
+ <h3>Legăturile</h3>
+ <p>Pune afișajul peste șanțul breadboard-ului (pinii de sus într-o parte, cei de jos în cealaltă).</p>
+ <table class="wire stack"><thead><tr><th>Segment</th><th>a</th><th>b</th><th>c</th><th>d</th><th>e</th><th>f</th><th>g</th></tr></thead><tbody>
+  <tr><td>Pin Arduino</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>8</td></tr>
+ </tbody></table>
+ <p>Pinul comun (3 sau 8 al afișajului) → rezistor 220 Ω → șina GND. Firul GND al plăcii → șina GND. Total: 8 fire.</p>
+ <div class="box idea"><span class="t">De ce un singur rezistor?</span>Ca să economisim fire și rezistori, punem rezistorul pe pinul comun. Merge, dar cifrele cu multe segmente (ca 8) vor fi puțin mai slabe decât cele cu puține (ca 1). E în regulă pentru învățat.</div>
+ <h3>Codul: o listă de liste</h3>
+ <div class="codebox"><pre><code>const int segmente[7] = {2, 3, 4, 5, 6, 7, 8};   // a, b, c, d, e, f, g
+const bool ANOD_COMUN = false;
+
+// 1 = segment aprins, 0 = stins.  Ordinea: a b c d e f g
+const byte cifre[10][7] = {
+  {1,1,1,1,1,1,0},  // 0
+  {0,1,1,0,0,0,0},  // 1
+  {1,1,0,1,1,0,1},  // 2
+  {1,1,1,1,0,0,1},  // 3
+  {0,1,1,0,0,1,1},  // 4
+  {1,0,1,1,0,1,1},  // 5
+  {1,0,1,1,1,1,1},  // 6
+  {1,1,1,0,0,0,0},  // 7
+  {1,1,1,1,1,1,1},  // 8
+  {1,1,1,1,0,1,1}   // 9
+};
+
+void afiseaza(int n) {
+  for (int i = 0; i &lt; 7; i++) {
+    bool aprins = cifre[n][i];
+    if (ANOD_COMUN) {
+      aprins = !aprins;
+    }
+    digitalWrite(segmente[i], aprins);
+  }
+}
+
+void setup() {
+  for (int i = 0; i &lt; 7; i++) {
+    pinMode(segmente[i], OUTPUT);
+  }
+}
+
+void loop() {
+  for (int n = 0; n &lt;= 9; n++) {   // numărătoare de la 0 la 9
+    afiseaza(n);
+    delay(1000);
+  }
+}</code></pre></div>
+ <p><code>cifre[3]</code> este rândul pentru cifra 3, iar <code>cifre[3][0]</code> spune dacă segmentul <b>a</b> e aprins la cifra 3. E ca la un tabel cu rânduri și coloane.</p>
+ <div class="box wk"><span class="t">În Wokwi</span>Adaugă „7 Segment Display”. Pinii A–G merg la 2–8, iar COM merge la GND printr-un rezistor de 220 Ω. Dacă vezi segmentele „pe dos” sau nu se aprinde nimic, afișajul din Wokwi e cu anod comun: leagă COM la 5V și pune <code>ANOD_COMUN = true</code>.</div>
+
+ <div class="proj"><h3>Proiect: Zarul electronic</h3><p>Apeși butonul, cifrele se rostogolesc tot mai încet și se opresc pe un număr de la 1 la 6. Perfect pentru jocurile de societate!</p></div>
+ <div class="need"><span>afișajul + rezistor 220 Ω</span><span>1 buton</span><span>exact 10 fire</span></div>
+ <p>Montajul de mai sus plus un buton: un picior la <b>pinul 9</b>, piciorul opus la șina GND.</p>
+ <div class="codebox"><pre><code>const int segmente[7] = {2, 3, 4, 5, 6, 7, 8};
+const bool ANOD_COMUN = false;
+const int BUTON = 9;
+
+const byte cifre[10][7] = {
+  {1,1,1,1,1,1,0}, {0,1,1,0,0,0,0}, {1,1,0,1,1,0,1}, {1,1,1,1,0,0,1}, {0,1,1,0,0,1,1},
+  {1,0,1,1,0,1,1}, {1,0,1,1,1,1,1}, {1,1,1,0,0,0,0}, {1,1,1,1,1,1,1}, {1,1,1,1,0,1,1}
+};
+
+void afiseaza(int n) {
+  for (int i = 0; i &lt; 7; i++) {
+    bool aprins = cifre[n][i];
+    if (ANOD_COMUN) {
+      aprins = !aprins;
+    }
+    digitalWrite(segmente[i], aprins);
+  }
+}
+
+void setup() {
+  for (int i = 0; i &lt; 7; i++) {
+    pinMode(segmente[i], OUTPUT);
+  }
+  pinMode(BUTON, INPUT_PULLUP);
+  randomSeed(analogRead(A0));
+  afiseaza(0);
+}
+
+void loop() {
+  if (digitalRead(BUTON) == LOW) {
+    int pauza = 30;
+    for (int i = 0; i &lt; 15; i++) {     // rostogolirea
+      afiseaza(random(1, 7));          // un număr între 1 și 6
+      delay(pauza);
+      pauza = pauza + 15;              // tot mai încet...
+    }
+    afiseaza(random(1, 7));            // rezultatul final
+    while (digitalRead(BUTON) == LOW) { }
+    delay(50);
+  }
+}</code></pre></div>
+ <div class="box idea"><span class="t">Dacă afișajul tău e cu anod comun</span>Atunci pinul comun trebuie legat la 5V și ai nevoie de 11 fire. Un truc: renunță la buton și mută codul de aruncare în <code>setup()</code>. Apoi „arunci zarul” apăsând butonul <b>Reset</b> de pe placă!</div>
+ <div class="box idea"><span class="t">Provocări</span><ol><li>Fă o numărătoare inversă de la 9 la 0, iar la final să clipească 0.</li><li>Adaugă literele A, b, C, d, E, F în lista de cifre (sunt 16 cu totul).</li></ol></div>
+ <div class="quiz"><h3>Quiz: afișajul</h3>
+  <div class="q" data-a="2"><p>Câte segmente (fără punct) are afișajul?</p><ol><li>8</li><li>10</li><li>7</li></ol><div class="why">7 segmente, de la a la g. De aici vine și numele.</div></div>
+  <div class="q" data-a="1"><p>Ce cifră arată segmentele b și c aprinse, restul stinse?</p><ol><li>7</li><li>1</li><li>4</li></ol><div class="why">b și c sunt cele două segmente din dreapta. Împreună desenează cifra 1.</div></div>
+  <div class="q" data-a="0"><p>Ce face <code>random(1, 7)</code>?</p><ol><li>Alege un număr între 1 și 6</li><li>Alege un număr între 1 și 7</li><li>Dă mereu 7</li></ol><div class="why">Al doilea număr nu e inclus: random(1, 7) poate da 1, 2, 3, 4, 5 sau 6.</div></div>
+  <div class="q" data-a="1"><p>Afișajul tău scrie 5161BS. Unde legi pinul comun?</p><ol><li>La GND</li><li>La 5V (anod comun)</li></ol><div class="why">BS = anod comun, deci comunul merge la 5V, iar în cod ANOD_COMUN = true.</div></div>
+ </div>
+</section>
+
+<!-- ============ CAP INCLINARE ============ -->
+<section class="lesson" id="cap-inclinare" data-t="Cap. 8: Senzorul de înclinare" data-p="Partea 3 · Senzori și componente">
+ <p class="kicker">Partea 3 · Capitolul 8</p>
+ <h2>Senzorul de înclinare: placa simte mișcarea</h2>
+ <p class="lead">Senzorul de înclinare este un tub mic, negru, cu o bilă de metal înăuntru. Când stă drept, bila atinge contactele și face legătura. Când îl înclini, bila se rostogolește și legătura se întrerupe.</p>
+ <p>Se comportă exact ca un buton, doar că îl „apasă” gravitația! Îl legăm la fel: un picior la un pin digital cu <code>INPUT_PULLUP</code>, celălalt la GND.</p>
+ <table class="stack"><thead><tr><th>Poziția</th><th>Bila</th><th>Ce citește placa</th></tr></thead><tbody>
+  <tr><td>Drept (picioarele în jos)</td><td>atinge contactele</td><td>LOW</td></tr>
+  <tr><td>Înclinat sau răsturnat</td><td>s-a rostogolit</td><td>HIGH</td></tr>
+ </tbody></table>
+ <div class="box wk"><span class="t">În Wokwi</span>Wokwi nu are senzor de înclinare, așa că îl imităm cu un „Slide Switch” (un comutator glisant): pinul din mijloc la pinul 2 al plăcii, un pin din margine la GND. Când muți comutatorul, e ca și cum ai înclina senzorul.</div>
+
+ <div class="proj"><h3>Proiect: Cutia secretă cu alarmă</h3><p>Pune montajul într-o cutie cu lucrurile tale secrete. Dacă cineva o mișcă sau o înclină, alarma pornește!</p></div>
+ <div class="need"><span>senzorul de înclinare</span><span>un buzzer</span><span>LED verde și roșu + 2 rezistori 220 Ω</span><span>6 fire</span></div>
+ <table class="wire stack"><thead><tr><th>De la</th><th>La</th></tr></thead><tbody>
+  <tr><td>Pin 2</td><td>un picior al senzorului de înclinare (celălalt picior direct în șina GND)</td></tr>
+  <tr><td>Pin 8</td><td>plusul buzzerului (minusul la șina GND, cu un fir)</td></tr>
+  <tr><td>Pin 11, Pin 12</td><td>LED verde, LED roșu (cu rezistori spre șina GND)</td></tr>
+  <tr><td>GND</td><td>șina GND</td></tr>
+ </tbody></table>
+ <div class="codebox"><pre><code>const int SENZOR = 2;
+const int BUZZER = 8;
+const int VERDE = 11;
+const int ROSU = 12;
+
+void setup() {
+  pinMode(SENZOR, INPUT_PULLUP);
+  pinMode(VERDE, OUTPUT);
+  pinMode(ROSU, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  if (digitalRead(SENZOR) == HIGH) {     // înclinat!
+    delay(30);                           // verificăm din nou, să fim siguri
+    if (digitalRead(SENZOR) == HIGH) {
+      Serial.println("ALARMA! Cineva a miscat cutia!");
+      digitalWrite(VERDE, LOW);
+      for (int i = 0; i &lt; 5; i++) {      // sirena: 5 tonuri sus-jos
+        digitalWrite(ROSU, HIGH);
+        tone(BUZZER, 1200);
+        delay(150);
+        digitalWrite(ROSU, LOW);
+        tone(BUZZER, 800);
+        delay(150);
+      }
+      noTone(BUZZER);
+    }
+  } else {
+    digitalWrite(VERDE, HIGH);           // totul e liniștit
+  }
+}</code></pre></div>
+ <p>Codul merge cu oricare buzzer. Cu cel activ, sunetul e mai „hârâit”, dar tot e o alarmă bună.</p>
+ <div class="box idea"><span class="t">Provocări</span><ol><li>Adaugă un „cod secret”: alarma nu sună dacă ții apăsat un buton ascuns în timp ce deschizi cutia.</li><li>Fă ca alarma să numere de câte ori a fost mișcată cutia și să afișeze în Serial Monitor.</li></ol></div>
+ <div class="quiz"><h3>Quiz: înclinarea</h3>
+  <div class="q" data-a="0"><p>Ce se află în interiorul senzorului de înclinare?</p><ol><li>O bilă de metal</li><li>Un LED</li><li>Apă</li></ol><div class="why">Bila face sau desface legătura, după cum e înclinat senzorul.</div></div>
+  <div class="q" data-a="1"><p>Cu ce piesă seamănă cel mai mult, ca mod de legare?</p><ol><li>Cu potențiometrul</li><li>Cu butonul</li><li>Cu LED-ul</li></ol><div class="why">Are două stări și se leagă ca un buton, cu INPUT_PULLUP.</div></div>
+  <div class="q" data-a="2"><p>De ce citim senzorul de două ori, cu 30 ms între citiri?</p><ol><li>Ca să consumăm curent</li><li>Din greșeală</li><li>Ca să fim siguri că nu a fost doar o vibrație scurtă</li></ol><div class="why">Bila poate sări puțin la o lovitură mică. A doua citire confirmă înclinarea.</div></div>
+ </div>
+</section>
+
+<!-- ============ CAP APA SOL ============ -->
+<section class="lesson" id="cap-apa-sol" data-t="Cap. 9: Senzorii de apă și sol" data-p="Partea 3 · Senzori și componente">
+ <p class="kicker">Partea 3 · Capitolul 9</p>
+ <h2>Senzorul de umiditate a solului și senzorul de apă</h2>
+ <p class="lead">Apa conduce electricitatea. Acești doi senzori se folosesc de asta: cu cât e mai multă apă între pistele lor metalice, cu atât trece mai ușor curentul.</p>
+ <div class="cards">
+  <div><b>Senzorul de sol</b>Cele două „picioare” aurii se înfig în pământul unei flori. Sunt legate la o plăcuță albastră cu pinii VCC, GND, AO (analog) și DO (digital). Folosim AO. <br><b>Pământ uscat = număr mare</b>, pământ ud = număr mic.</div>
+  <div><b>Senzorul de nivel al apei</b>Plăcuța roșie cu dungi. Are pinii S (semnal), + și −. Cu cât îl bagi mai adânc în apă, cu atât <b>numărul crește</b>.</div>
+ </div>
+ <div class="box warn"><span class="t">Apa și electronica</span>Doar partea cu dungi (sau picioarele aurii) intră în apă sau în pământ. Plăcuța cu pinii și firele rămân uscate. Ține paharul cu apă departe de placa Arduino și de calculator. Pune-l într-o tavă, ca să nu se verse pe masă.</div>
+ <h3>Trucul inginerilor: senzorul primește curent doar când îl citim</h3>
+ <p>Dacă stau mereu sub curent în apă sau pământ ud, pistele metalice se corodează (ruginesc) în câteva zile. De aceea alimentăm senzorul de la un pin digital și îl pornim doar pentru o clipă, când citim.</p>
+ <table class="wire stack"><thead><tr><th>Pinul senzorului</th><th>Se leagă la</th></tr></thead><tbody>
+  <tr><td>VCC sau +</td><td>pinul 7 (nu 5V!)</td></tr>
+  <tr><td>GND sau −</td><td>GND</td></tr>
+  <tr><td>AO sau S</td><td>A0</td></tr>
+ </tbody></table>
+ <div class="codebox"><pre><code>const int ALIMENTARE = 7;
+
+int citesteSenzorul() {
+  digitalWrite(ALIMENTARE, HIGH);   // pornim senzorul
+  delay(20);                        // îl lăsăm să se trezească
+  int valoare = analogRead(A0);
+  digitalWrite(ALIMENTARE, LOW);    // îl oprim, ca să nu se corodeze
+  return valoare;                   // trimitem valoarea înapoi
+}
+
+void setup() {
+  pinMode(ALIMENTARE, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  Serial.println(citesteSenzorul());
+  delay(1000);
+}</code></pre></div>
+ <p>Funcția <code>citesteSenzorul()</code> începe cu <code>int</code> în loc de <code>void</code> pentru că ne <b>dă înapoi</b> un număr, cu <code>return</code>.</p>
+ <h3>Calibrarea: află numerele TALE</h3>
+ <div class="box"><label for="sol-uscat"><b>Senzorul în aer (uscat):</b></label> <input id="sol-uscat" inputmode="numeric" data-save style="width:110px"> &nbsp; <label for="sol-ud"><b>Senzorul în pământ proaspăt udat:</b></label> <input id="sol-ud" inputmode="numeric" data-save style="width:110px"><p id="sol-prag" style="margin:10px 0 0"></p></div>
+ <div class="box wk"><span class="t">În Wokwi</span>Nu există senzor de sol sau de apă, dar există ceva care dă tot un număr între 0 și 1023: <b>potențiometrul</b>! Leagă-l la A0 (mijlocul) și „udă” sau „usucă” floarea rotindu-l. În Wokwi, leagă piciorul VCC al potențiometrului la pinul 7, ca să imite exact montajul real.</div>
+
+ <div class="proj"><h3>Proiect: Paznicul plantei</h3><p>Planta ta îți spune când îi e sete: LED-ul verde înseamnă „sunt bine”, iar LED-ul roșu și un bip scurt înseamnă „udă-mă!”.</p></div>
+ <div class="need"><span>senzorul de sol</span><span>LED verde și roșu + 2 rezistori 220 Ω</span><span>un buzzer</span><span>8 fire</span></div>
+ <table class="wire stack"><thead><tr><th>De la</th><th>La</th></tr></thead><tbody>
+  <tr><td>Pin 7</td><td>VCC senzor sol</td></tr><tr><td>A0</td><td>AO senzor sol</td></tr><tr><td>Șina GND</td><td>GND senzor sol</td></tr>
+  <tr><td>Pin 11, Pin 12</td><td>LED verde, LED roșu (cu rezistori spre șina GND)</td></tr>
+  <tr><td>Pin 8</td><td>plusul buzzerului (minusul la șina GND)</td></tr><tr><td>GND</td><td>șina GND</td></tr>
+ </tbody></table>
+ <div class="codebox"><pre><code>const int ALIMENTARE = 7;
+const int VERDE = 11;
+const int ROSU = 12;
+const int BUZZER = 8;
+int pragUscat = 700;   // pune aici numărul TĂU (vezi calibrarea)
+
+int citesteSenzorul() {
+  digitalWrite(ALIMENTARE, HIGH);
+  delay(20);
+  int valoare = analogRead(A0);
+  digitalWrite(ALIMENTARE, LOW);
+  return valoare;
+}
+
+void setup() {
+  pinMode(ALIMENTARE, OUTPUT);
+  pinMode(VERDE, OUTPUT);
+  pinMode(ROSU, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop() {
+  int sol = citesteSenzorul();
+  Serial.print("Umiditate sol: ");
+  Serial.println(sol);
+
+  if (sol &gt; pragUscat) {          // număr mare = pământ uscat
+    digitalWrite(VERDE, LOW);
+    digitalWrite(ROSU, HIGH);
+    tone(BUZZER, 1500, 100);       // un bip scurt
+    Serial.println("Uda-ma, te rog!");
+  } else {
+    digitalWrite(ROSU, LOW);
+    digitalWrite(VERDE, HIGH);
+  }
+  delay(5000);                     // verificăm la 5 secunde
+}</code></pre></div>
+ <h3>Bonus: alarma „paharul e plin”</h3>
+ <p>Folosește senzorul de apă în loc de cel de sol (S la A0, + la pinul 7, − la GND). Ține-l vertical într-un pahar gol și toarnă apă încet. Când numărul trece de un prag (află-l în Serial Monitor), buzzerul cântă: „Gata, ajunge!”. Nu uita că aici <b>mai multă apă = număr mai mare</b>, deci condiția devine <code>if (apa &gt; prag)</code>.</p>
+ <div class="quiz"><h3>Quiz: apă și sol</h3>
+  <div class="q" data-a="1"><p>De ce alimentăm senzorul de la pinul 7 și nu de la 5V?</p><ol><li>Pentru că 5V e stricat</li><li>Ca să-l pornim doar când citim, ca să nu se corodeze</li><li>Ca să meargă mai repede</li></ol><div class="why">Curentul continuu prin apă „mănâncă” pistele metalice. Îl pornim doar o clipă.</div></div>
+  <div class="q" data-a="0"><p>Ce face <code>return valoare;</code> într-o funcție?</p><ol><li>Trimite numărul înapoi celui care a chemat funcția</li><li>Repornește placa</li><li>Șterge valoarea</li></ol><div class="why">Funcția „răspunde” cu un număr, pe care îl putem pune într-o variabilă.</div></div>
+  <div class="q" data-a="2"><p>Cu ce piesă din Wokwi imităm senzorul de sol?</p><ol><li>Cu un LED</li><li>Cu un buton</li><li>Cu un potențiometru</li></ol><div class="why">Amândoi dau un număr între 0 și 1023 pe un pin analogic.</div></div>
+  <div class="q" data-a="1"><p>Ce parte a senzorului are voie să intre în apă?</p><ol><li>Tot senzorul, inclusiv pinii</li><li>Doar partea cu piste metalice</li><li>Placa Arduino</li></ol><div class="why">Pinii și firele trebuie să rămână uscate, ca să nu facă scurtcircuit.</div></div>
+ </div>
+</section>
+
+<!-- ============ CAP SUNET ============ -->
+<section class="lesson" id="cap-sunet" data-t="Cap. 10: Senzorul de sunet" data-p="Partea 3 · Senzori și componente">
+ <p class="kicker">Partea 3 · Capitolul 10</p>
+ <h2>Senzorul de sunet: placa aude</h2>
+ <p class="lead">Modulul roșu cu un microfon mic, argintiu, „aude” zgomotele. Nu înțelege cuvinte, dar știe când e liniște și când e zgomot, de exemplu când bați din palme.</p>
+ <p>Are pinii: <b>AO</b> (cât de tare e sunetul, 0–1023), <b>G</b> (GND), <b>+</b> (5V) și <b>DO</b> (digital: „a fost un sunet tare” sau „nu”). Noi folosim <b>DO</b>.</p>
+ <h3>Reglajul: șurubelul albastru</h3>
+ <p>Pe modul e un cub albastru cu un șurubel (un potențiometru mic). El alege cât de tare trebuie să fie un sunet ca să fie „auzit”.</p>
+ <ol class="steps">
+  <li>Conectează modulul (+ la 5V, G la GND, DO la pinul 2) și placa la USB. Pe modul se aprinde un LED de alimentare.</li>
+  <li>Cu o șurubelniță mică, rotește încet șurubelul până când al doilea LED de pe modul <b>abia se stinge</b> în liniște.</li>
+  <li>Bate din palme lângă microfon: LED-ul ar trebui să clipească. Dacă nu, mai rotește puțin.</li>
+ </ol>
+ <h3>Ce citește placa? Află singură!</h3>
+ <p>La unele module, un sunet face pinul DO să fie HIGH, la altele LOW. Cu programul ăsta afli cum e al tău:</p>
+ <div class="codebox"><pre><code>void setup() {
+  pinMode(2, INPUT_PULLUP);
+  Serial.begin(9600);
+}
+
+void loop() {
+  Serial.println(digitalRead(2));   // 1 = HIGH, 0 = LOW
+  delay(20);
+}</code></pre></div>
+ <p>Dacă în liniște vezi 0 și la aplauze apare 1, atunci „sunet = HIGH”. Dacă e invers, „sunet = LOW”. Scrie răspunsul în codul proiectului.</p>
+ <div class="box wk"><span class="t">În Wokwi</span>Nu există senzor de sunet, așa că „aplauzele” sunt un buton (Pushbutton) între pinul 2 și GND. Un buton apăsat dă LOW, deci în Wokwi pui <code>SUNET = LOW</code>.</div>
+
+ <div class="proj"><h3>Proiect: Lampa care aude aplauzele</h3><p>Bați o dată din palme: se aprind luminile. Mai bați o dată: se sting. Ca într-o casă inteligentă!</p></div>
+ <div class="need"><span>senzorul de sunet</span><span>3 LED-uri + 3 rezistori 220 Ω</span><span>7 fire</span></div>
+ <table class="wire stack"><thead><tr><th>De la</th><th>La</th></tr></thead><tbody>
+  <tr><td>5V</td><td>+ de la senzor</td></tr><tr><td>Șina GND</td><td>G de la senzor</td></tr><tr><td>Pin 2</td><td>DO de la senzor</td></tr>
+  <tr><td>Pinii 10, 11, 12</td><td>cele 3 LED-uri (cu rezistori spre șina GND)</td></tr><tr><td>GND</td><td>șina GND</td></tr>
+ </tbody></table>
+ <div class="codebox"><pre><code>const int SENZOR = 2;
+const int SUNET = HIGH;      // schimbă în LOW dacă așa e modulul tău (sau în Wokwi)
+const int leduri[3] = {10, 11, 12};
+bool aprins = false;
+
+void setup() {
+  pinMode(SENZOR, INPUT_PULLUP);
+  for (int i = 0; i &lt; 3; i++) {
+    pinMode(leduri[i], OUTPUT);
+  }
+}
+
+void loop() {
+  if (digitalRead(SENZOR) == SUNET) {   // am auzit ceva!
+    aprins = !aprins;
+    for (int i = 0; i &lt; 3; i++) {
+      digitalWrite(leduri[i], aprins);
+    }
+    delay(400);   // ignorăm ecoul aplauzei, ca să nu se stingă imediat la loc
+  }
+}</code></pre></div>
+ <div class="box idea"><span class="t">Provocări</span><ol><li>Fă ca LED-urile să se aprindă pe rând (unul, apoi altul, apoi al treilea) la fiecare aplauză.</li><li>Pentru experți: lampa se aprinde doar la <b>două</b> aplauze rapide (în mai puțin de o secundă). Indiciu: ține minte cu <code>millis()</code> când a fost prima aplauză.</li></ol></div>
+ <div class="quiz"><h3>Quiz: sunetul</h3>
+  <div class="q" data-a="2"><p>La ce folosește șurubelul albastru de pe modul?</p><ol><li>Schimbă culoarea LED-ului</li><li>Pornește modulul</li><li>Alege cât de tare trebuie să fie sunetul ca să fie „auzit”</li></ol><div class="why">Este un potențiometru mic care reglează pragul de sensibilitate.</div></div>
+  <div class="q" data-a="0"><p>De ce punem <code>delay(400)</code> după o aplauză?</p><ol><li>Ca o singură aplauză să nu fie numărată de mai multe ori</li><li>Ca să se încălzească LED-urile</li><li>Nu are niciun rol</li></ol><div class="why">Sunetul unei aplauze durează puțin și are ecou. Fără pauză, lampa s-ar aprinde și stinge de mai multe ori.</div></div>
+  <div class="q" data-a="1"><p>Pinul DO dă un semnal...</p><ol><li>analogic, de la 0 la 1023</li><li>digital: sunet tare sau nu</li></ol><div class="why">D vine de la „digital”. Pinul AO (A = analog) dă cât de tare e sunetul.</div></div>
+ </div>
+</section>
+
+<!-- ============ CAP OBSTACOL ============ -->
+<section class="lesson" id="cap-obstacol" data-t="Cap. 11: Senzorul de obstacole" data-p="Partea 3 · Senzori și componente">
+ <p class="kicker">Partea 3 · Capitolul 11</p>
+ <h2>Senzorul de obstacole cu infraroșu</h2>
+ <p class="lead">Modulul albastru are două „ochișoare”: unul trimite lumină infraroșie (pe care ochii noștri nu o văd), iar celălalt o primește înapoi când se reflectă de un obiect apropiat. Așa „vede” un obstacol la câțiva centimetri.</p>
+ <div class="box idea"><span class="t">Experiment: vezi lumina invizibilă!</span>Pornește camera telefonului și îndreapt-o spre ledul transparent al senzorului (cu placa conectată). Pe ecran s-ar putea să vezi o luminiță mov! Camerele de la unele telefoane văd infraroșul. (Funcționează mai bine cu camera din față.)</div>
+ <table class="wire stack"><thead><tr><th>Pinul senzorului</th><th>Se leagă la</th></tr></thead><tbody>
+  <tr><td>VCC</td><td>5V</td></tr><tr><td>GND</td><td>GND</td></tr><tr><td>OUT</td><td>pinul 2</td></tr>
+ </tbody></table>
+ <ul>
+  <li>Când vede un obstacol, pinul OUT devine <b>LOW</b> și se aprinde LED-ul verde de pe modul.</li>
+  <li>Șurubelul albastru reglează distanța (cam 2–30 cm). Rotește-l până când senzorul vede mâna ta de la vreo 10 cm.</li>
+  <li>Lumina puternică de soare îl poate păcăli. Testează-l în cameră.</li>
+  <li>Obiectele negre reflectă puțină lumină, așa că le vede mai greu decât pe cele albe.</li>
+ </ul>
+ <div class="box wk"><span class="t">În Wokwi</span>Obstacolul este un buton între pinul 2 și GND: apăsat = LOW = „am văzut ceva”, exact ca senzorul real. Codul rămâne neschimbat!</div>
+
+ <div class="proj"><h3>Proiect: Paznicul borcanului cu bomboane</h3><p>Pune senzorul lângă borcanul cu bomboane. Când se apropie o mână, LED-ul se face roșu, buzzerul piuie, iar Serial Monitor numără câte „atacuri” au fost.</p></div>
+ <div class="need"><span>senzorul de obstacole</span><span>un buzzer</span><span>LED roșu + rezistor 220 Ω</span><span>7 fire</span></div>
+ <table class="wire stack"><thead><tr><th>De la</th><th>La</th></tr></thead><tbody>
+  <tr><td>5V</td><td>VCC senzor</td></tr><tr><td>Șina GND</td><td>GND senzor</td></tr><tr><td>Pin 2</td><td>OUT senzor</td></tr>
+  <tr><td>Pin 12</td><td>LED roșu (cu rezistor spre șina GND)</td></tr><tr><td>Pin 8</td><td>plusul buzzerului (minusul la șina GND)</td></tr><tr><td>GND</td><td>șina GND</td></tr>
+ </tbody></table>
+ <div class="codebox"><pre><code>const int SENZOR = 2;
+const int LED = 12;
+const int BUZZER = 8;
+int atacuri = 0;
+
+void setup() {
+  pinMode(SENZOR, INPUT_PULLUP);
+  pinMode(LED, OUTPUT);
+  Serial.begin(9600);
+  Serial.println("Paznicul bomboanelor e de serviciu!");
+}
+
+void loop() {
+  if (digitalRead(SENZOR) == LOW) {     // o mână s-a apropiat!
+    atacuri = atacuri + 1;
+    Serial.print("Mana detectata! Numar de atacuri: ");
+    Serial.println(atacuri);
+
+    digitalWrite(LED, HIGH);
+    tone(BUZZER, 2000, 200);
+    delay(250);
+    tone(BUZZER, 1500, 200);
+
+    while (digitalRead(SENZOR) == LOW) { }   // așteptăm să plece mâna
+    digitalWrite(LED, LOW);
+    delay(300);
+  }
+}</code></pre></div>
+ <div class="box idea"><span class="t">Provocări</span><ol><li>Transformă-l în numărător de vizitatori pentru ușa camerei tale.</li><li>După 5 atacuri, buzzerul cântă melodia din capitolul 4 ca „alarmă supremă”.</li><li>Pentru experți: adaugă afișajul cu 7 segmente ca să arate numărul de atacuri (ai nevoie de mai multe fire).</li></ol></div>
+ <div class="quiz"><h3>Quiz: obstacole</h3>
+  <div class="q" data-a="1"><p>Ce fel de lumină folosește senzorul?</p><ol><li>Lumină roșie</li><li>Lumină infraroșie, invizibilă pentru ochi</li><li>Lumina soarelui</li></ol><div class="why">Infraroșul nu se vede cu ochiul liber, dar unele camere de telefon îl văd.</div></div>
+  <div class="q" data-a="0"><p>Ce citește placa pe OUT când senzorul vede un obstacol?</p><ol><li>LOW</li><li>HIGH</li><li>1023</li></ol><div class="why">La acest modul, obstacol = LOW. De aceea în Wokwi îl imităm cu un buton la GND.</div></div>
+  <div class="q" data-a="2"><p>Ce obiect e cel mai greu de văzut pentru senzor?</p><ol><li>O foaie albă</li><li>Mâna ta</li><li>Un obiect negru mat</li></ol><div class="why">Negrul absoarbe lumina, deci se întoarce prea puțină la senzor.</div></div>
+ </div>
+</section>
+
+<!-- ============ PROIECT FINAL ============ -->
+<section class="lesson" id="proiect-final" data-t="Proiectul final: Camera inteligentă" data-p="Partea 4 · Marele final">
+ <p class="kicker">Partea 4 · Proiectul final</p>
+ <div class="proj"><h3>Camera mea inteligentă</h3><p>Acum combini tot ce ai învățat într-un singur dispozitiv: o lampă de noapte automată, un termometru cu alarmă de căldură și un raport în Serial Monitor. Și toate acestea cu doar 10 fire!</p></div>
+ <h3>Ce face</h3>
+ <ul>
+  <li><b>Lampa de noapte:</b> când se întunecă, LED-ul (galben) se aprinde treptat.</li>
+  <li><b>Paznicul temperaturii:</b> dacă în cameră sunt peste 27 °C, LED-ul roșu clipește și buzzerul dă un bip scurt.</li>
+  <li><b>Raportul:</b> la fiecare 2 secunde, Serial Monitor afișează temperatura, umiditatea și lumina.</li>
+ </ul>
+ <div class="need"><span>DHT11</span><span>fotorezistor + 10 kΩ</span><span>LED galben + LED roșu + 2 × 220 Ω</span><span>buzzer</span><span>10 fire</span></div>
+ <h3>Planul legăturilor</h3>
+ <table class="wire stack"><thead><tr><th>Nr.</th><th>De la</th><th>La</th></tr></thead><tbody>
+  <tr><td>1</td><td>5V</td><td>șina roșie (+)</td></tr>
+  <tr><td>2</td><td>GND</td><td>șina albastră (−)</td></tr>
+  <tr><td>3</td><td>Pin 2</td><td>DATA DHT11</td></tr>
+  <tr><td>4</td><td>Șina roșie</td><td>VCC DHT11</td></tr>
+  <tr><td>5</td><td>Șina albastră</td><td>GND DHT11</td></tr>
+  <tr><td>6</td><td>A0</td><td>coloana unde se întâlnesc rezistorul de 10 kΩ (celălalt capăt direct în șina roșie) și fotorezistorul (celălalt picior direct în șina albastră)</td></tr>
+  <tr><td>7</td><td>Pin 9</td><td>LED galben (rezistor 220 Ω spre șina albastră)</td></tr>
+  <tr><td>8</td><td>Pin 12</td><td>LED roșu (rezistor 220 Ω spre șina albastră)</td></tr>
+  <tr><td>9</td><td>Pin 8</td><td>plusul buzzerului</td></tr>
+  <tr><td>10</td><td>Șina albastră</td><td>minusul buzzerului</td></tr>
+ </tbody></table>
+ <h3>Metoda inginerului: pas cu pas</h3>
+ <p>Inginerii nu construiesc totul deodată. Construiesc o bucată, o testează, apoi adaugă următoarea. Așa, dacă ceva nu merge, știu exact unde să caute.</p>
+ <ol class="steps">
+  <li><b>Wokwi, bucata 1:</b> doar DHT22 + Serial Monitor. Merge? Treci mai departe.</li>
+  <li><b>Wokwi, bucata 2:</b> adaugă senzorul de lumină și LED-ul galben.</li>
+  <li><b>Wokwi, bucata 3:</b> adaugă LED-ul roșu și buzzerul. Pune temperatura senzorului peste 27 °C și verifică alarma.</li>
+  <li><b>Pe masă:</b> construiește montajul real după tabel, bucată cu bucată, testând la fiecare pas.</li>
+ </ol>
+ <div class="codebox"><pre><code>#include &lt;DHT.h&gt;
+
+DHT dht(2, DHT11);          // în Wokwi: DHT22
+const int LAMPA = 9;        // LED galben (pin cu ~)
+const int ALARMA = 12;      // LED roșu
+const int BUZZER = 8;
+int pragIntuneric = 600;    // pune pragul TĂU din capitolul 5
+float tempMaxima = 27.0;
+
+void setup() {
+  Serial.begin(9600);
+  dht.begin();
+  pinMode(LAMPA, OUTPUT);
+  pinMode(ALARMA, OUTPUT);
+  Serial.println("Camera inteligenta porneste...");
+}
+
+void loop() {
+  // 1. Lampa de noapte
+  int intuneric = analogRead(A0);
+  if (intuneric &gt; pragIntuneric) {
+    analogWrite(LAMPA, map(intuneric, pragIntuneric, 1023, 40, 255));
+  } else {
+    analogWrite(LAMPA, 0);
+  }
+
+  // 2. Temperatura și umiditatea
+  float temp = dht.readTemperature();
+  float umid = dht.readHumidity();
+
+  // 3. Raportul
+  Serial.print("Lumina (intuneric): ");
+  Serial.print(intuneric);
+  if (isnan(temp)) {
+    Serial.println("  |  Senzorul DHT nu raspunde!");
+  } else {
+    Serial.print("  |  Temperatura: ");
+    Serial.print(temp);
+    Serial.print(" C  |  Umiditate: ");
+    Serial.print(umid);
+    Serial.println(" %");
+
+    // 4. Alarma de căldură
+    if (temp &gt; tempMaxima) {
+      digitalWrite(ALARMA, HIGH);
+      tone(BUZZER, 1800, 150);
+      delay(300);
+      digitalWrite(ALARMA, LOW);
+    } else {
+      digitalWrite(ALARMA, LOW);
+    }
+  }
+  delay(2000);
+}</code></pre></div>
+ <h3>Acum e rândul tău: fă-l al tău!</h3>
+ <p>Un inventator adevărat nu se oprește la ce i s-a dat. Alege măcar o îmbunătățire, sau inventează una:</p>
+ <ul>
+  <li>Folosește LED-ul RGB pentru lampă, într-o culoare preferată.</li>
+  <li>Alarma cântă o melodie în loc de un bip.</li>
+  <li>Adaugă un buton care oprește alarma („am înțeles, deschid geamul”).</li>
+  <li>Construiește o carcasă din carton, cu găuri pentru LED-uri și senzori, și decoreaz-o.</li>
+ </ul>
+ <h3>Fișa proiectului tău</h3>
+ <div class="box">
+  <p><label for="pf-nume"><b>Numele invenției mele:</b></label><br><input id="pf-nume" data-save style="width:100%"></p>
+  <p><label for="pf-ce"><b>Ce problemă rezolvă / ce face:</b></label><br><input id="pf-ce" data-save style="width:100%"></p>
+  <p><label for="pf-piese"><b>Piesele pe care le folosesc:</b></label><br><input id="pf-piese" data-save style="width:100%"></p>
+  <p><label for="pf-imbunatatire"><b>Îmbunătățirea mea:</b></label><br><input id="pf-imbunatatire" data-save style="width:100%"></p>
+  <p style="margin:0"><label for="pf-greu"><b>Cel mai greu a fost… și am rezolvat așa:</b></label><br><input id="pf-greu" data-save style="width:100%"></p>
+ </div>
+ <div class="quiz"><h3>Quiz: proiectul final</h3>
+  <div class="q" data-a="1"><p>De ce construim proiectul bucată cu bucată?</p><ol><li>Ca să dureze mai mult</li><li>Ca să știm exact unde e problema, dacă apare una</li><li>Pentru că așa cere placa</li></ol><div class="why">Dacă totul mergea înainte să adaugi ultima bucată, greșeala e aproape sigur în ultima bucată.</div></div>
+  <div class="q" data-a="2"><p>De ce lampa e pe pinul 9 și nu pe pinul 7?</p><ol><li>E o întâmplare</li><li>Pinul 7 e stricat</li><li>Pinul 9 are ~ (PWM), deci putem regla luminozitatea</li></ol><div class="why">analogWrite merge doar pe pinii cu ~.</div></div>
+  <div class="q" data-a="0"><p>Ce face <code>isnan(temp)</code>?</p><ol><li>Verifică dacă senzorul a dat o valoare greșită (nu un număr)</li><li>Măsoară temperatura</li><li>Aprinde alarma</li></ol><div class="why">Dacă DHT nu răspunde, temperatura este „NaN” (Not a Number) și afișăm un mesaj de eroare.</div></div>
+ </div>
+</section>
+
+<!-- ============ DIPLOMA ============ -->
+<section class="lesson" id="diploma" data-t="Diploma ta" data-p="Partea 4 · Marele final" data-noquiz>
+ <p class="kicker">Partea 4 · Final</p>
+ <h2>Diploma ta de inventator</h2>
+ <p><label for="dip-nume"><b>Scrie-ți numele pentru diplomă:</b></label><br><input id="dip-nume" data-save style="width:min(100%,360px)"></p>
+ <div class="diploma">
+  <p class="kicker">Aventura Arduino</p>
+  <h2>Diplomă de Inventator Arduino</h2>
+  <p>Se acordă cu mândrie lui / ei</p>
+  <div class="who" id="dip-who"></div>
+  <p>pentru că a învățat electronica, programarea și simularea, și a construit proiecte adevărate cu propriile mâini.</p>
+  <div class="cards" style="text-align:left">
+   <div><span class="big" id="dip-lectii">0</span><br>lecții terminate</div>
+   <div><span class="big" id="dip-quiz">0</span><br>răspunsuri corecte din prima încercare</div>
+   <div><span class="big" id="dip-proiecte">0</span><br>capitole cu proiecte terminate</div>
+  </div>
+  <p id="dip-data" style="color:var(--soft)"></p>
+ </div>
+ <p>Fă o captură de ecran a diplomei și arat-o familiei! Iar dacă unele lecții nu au încă bifa verde, te poți întoarce oricând la ele.</p>
+ <h3>Ce poți învăța mai departe</h3>
+ <div class="cards">
+  <div><b>Servomotorul</b>Un motoraș care se rotește exact la unghiul dorit. Bun pentru brațe robotice.</div>
+  <div><b>Senzorul ultrasonic HC-SR04</b>Măsoară distanța ca un liliac, cu sunete pe care nu le auzim. Există și în Wokwi!</div>
+  <div><b>Ecranul LCD 16×2</b>Placa scrie mesaje întregi, nu doar cifre.</div>
+  <div><b>ESP32</b>Fratele Arduino care știe Wi-Fi: proiectele tale pot trimite date pe internet.</div>
+ </div>
+</section>
+
+<!-- ============ FISA COD ============ -->
+<section class="lesson" id="fisa-cod" data-t="Fișa de cod" data-p="Anexe" data-noquiz>
+ <p class="kicker">Anexe</p>
+ <h2>Fișa de cod: toate comenzile pe o pagină</h2>
+ <div class="scroll"><table class="stack"><thead><tr><th>Comanda</th><th>Ce face</th><th>Exemplu</th></tr></thead><tbody>
+  <tr><td><code>pinMode(pin, mod)</code></td><td>Spune ce face un pin: OUTPUT, INPUT sau INPUT_PULLUP</td><td><code>pinMode(13, OUTPUT);</code></td></tr>
+  <tr><td><code>digitalWrite(pin, val)</code></td><td>Pornește (HIGH) sau oprește (LOW) un pin</td><td><code>digitalWrite(13, HIGH);</code></td></tr>
+  <tr><td><code>digitalRead(pin)</code></td><td>Citește HIGH sau LOW</td><td><code>if (digitalRead(2) == LOW)</code></td></tr>
+  <tr><td><code>analogRead(pin)</code></td><td>Citește 0–1023 de pe A0–A5</td><td><code>int v = analogRead(A0);</code></td></tr>
+  <tr><td><code>analogWrite(pin, val)</code></td><td>Lumină sau viteză 0–255 (doar pinii cu ~)</td><td><code>analogWrite(9, 128);</code></td></tr>
+  <tr><td><code>delay(ms)</code></td><td>Așteaptă un număr de milisecunde</td><td><code>delay(500);</code></td></tr>
+  <tr><td><code>millis()</code></td><td>Milisecunde de la pornire</td><td><code>unsigned long t = millis();</code></td></tr>
+  <tr><td><code>map(v, a, b, c, d)</code></td><td>Mută v de pe scara a–b pe scara c–d</td><td><code>map(v, 0, 1023, 0, 255)</code></td></tr>
+  <tr><td><code>random(a, b)</code></td><td>Număr la întâmplare de la a la b−1</td><td><code>random(1, 7)</code></td></tr>
+  <tr><td><code>tone(pin, frecv, ms)</code></td><td>Cântă o notă</td><td><code>tone(8, 440, 300);</code></td></tr>
+  <tr><td><code>noTone(pin)</code></td><td>Oprește sunetul</td><td><code>noTone(8);</code></td></tr>
+  <tr><td><code>Serial.begin(9600)</code></td><td>Pornește comunicarea cu calculatorul</td><td>în <code>setup()</code></td></tr>
+  <tr><td><code>Serial.println(x)</code></td><td>Scrie în Serial Monitor și trece la rând nou</td><td><code>Serial.println("Salut");</code></td></tr>
+  <tr><td><code>if / else</code></td><td>Decizii</td><td><code>if (x &gt; 5) { ... } else { ... }</code></td></tr>
+  <tr><td><code>for</code></td><td>Repetă de un număr de ori</td><td><code>for (int i = 0; i &lt; 3; i++) { ... }</code></td></tr>
+  <tr><td><code>while</code></td><td>Repetă cât timp ceva e adevărat</td><td><code>while (digitalRead(2) == LOW) { }</code></td></tr>
+ </tbody></table></div>
+ <h3>Șablonul de pornire</h3>
+ <div class="codebox"><pre><code>// Numele proiectului:
+// Ce face:
+
+const int LED = 12;      // pinii, cu nume clare
+
+void setup() {
+  Serial.begin(9600);
+  pinMode(LED, OUTPUT);
+}
+
+void loop() {
+
+}</code></pre></div>
+</section>
+
+<!-- ============ DEPANARE ============ -->
+<section class="lesson" id="depanare" data-t="Când ceva nu merge" data-p="Anexe" data-noquiz>
+ <p class="kicker">Anexe</p>
+ <h2>Când ceva nu merge: ghidul detectivului</h2>
+ <p class="lead">Fiecare inventator are probleme. Diferența o face cum le cauți. Ia-o pe rând, de sus în jos.</p>
+ <div class="scroll"><table class="stack"><thead><tr><th>Problema</th><th>Ce verifici</th></tr></thead><tbody>
+  <tr><td>LED-ul nu se aprinde</td><td>E pus invers? (piciorul lung spre pin) · Are rezistorul de 220 Ω (nu de 10 kΩ)? · Picioarele lui sunt în coloane diferite? · Pinul din cod e același cu pinul unde ai pus firul? · Ai scris <code>pinMode(..., OUTPUT)</code>?</td></tr>
+  <tr><td>Butonul nu face nimic</td><td>E pus peste șanț? · Firele sunt pe picioare opuse (pe diagonală)? · Ai scris <code>INPUT_PULLUP</code>? · Verifici <code>== LOW</code> pentru apăsat?</td></tr>
+  <tr><td>Butonul face ce vrea el</td><td>Lipsește <code>INPUT_PULLUP</code>: pinul „plutește” și citește la întâmplare.</td></tr>
+  <tr><td>Serial Monitor arată semne ciudate</td><td>Viteza din monitor trebuie să fie aceeași cu cea din <code>Serial.begin()</code>: 9600.</td></tr>
+  <tr><td>Serial Monitor nu arată nimic</td><td>Ai scris <code>Serial.begin(9600);</code> în setup? · Monitorul e deschis pe portul corect?</td></tr>
+  <tr><td>Upload nu merge</td><td>Placa e conectată (LED-ul ON aprins)? · Ai ales Arduino UNO și portul COM? · Arduino Cloud Agent rulează (iconița lângă ceas)? · Încearcă alt port USB sau alt cablu. · Scoate firul de pe pinii 0 și 1, dacă ai pus ceva acolo.</td></tr>
+  <tr><td>Senzorul analogic dă mereu 0 sau mereu 1023</td><td>Lipsește un fir: 5V sau GND. · Firul de semnal e pe alt pin A decât cel din cod?</td></tr>
+  <tr><td>DHT11 spune „nu pot citi”</td><td>Pinul DATA e la pinul din cod? · VCC și GND sunt corecte (nu inversate)? · Ai pus DHT11 (nu DHT22) în cod?</td></tr>
+  <tr><td>Merge în Wokwi, dar nu pe placa reală</td><td>Compară fir cu fir montajul real cu cel din Wokwi. · Ai schimbat DHT22 înapoi în DHT11? · Ai recalibrat pragurile pentru senzorii reali?</td></tr>
+  <tr><td>Placa se încălzește / se stinge LED-ul ON</td><td><b>Scoate imediat USB-ul!</b> Cauți un scurtcircuit: un fir de la 5V direct la GND sau două fire care se ating.</td></tr>
+ </tbody></table></div>
+ <div class="box idea"><span class="t">Trucul cu rața de cauciuc</span>Programatorii adevărați explică codul, rând cu rând, unei rățuște de jucărie (sau unui animal de pluș). De multe ori, în timp ce explici, găsești singură greșeala!</div>
+</section>
+
+<!-- ============ GLOSAR ============ -->
+<section class="lesson" id="glosar" data-t="Dicționarul inventatorului" data-p="Anexe" data-noquiz>
+ <p class="kicker">Anexe</p>
+ <h2>Dicționarul inventatorului</h2>
+ <p><label for="glos-caut"><b>Caută un cuvânt:</b></label><br><input id="glos-caut" type="search" style="width:min(100%,360px)" placeholder="ex. PWM"></p>
+ <div class="scroll"><table class="stack" id="glos"><thead><tr><th>Cuvânt</th><th>Ce înseamnă</th></tr></thead><tbody></tbody></table></div>
+</section>
+
+<!-- ============ PARINTI ============ -->
+<section class="lesson" id="parinti" data-t="Ghid pentru părinți" data-p="Anexe" data-noquiz>
+ <p class="kicker">Anexe</p>
+ <h2>Ghid pentru părinți</h2>
+ <p class="lead">Câteva lucruri practice, ca pe drum să nu apară blocaje.</p>
+ <h3>Ce e bine să știți despre trusă</h3>
+ <ul>
+  <li><b>Doar 10 fire.</b> Toate proiectele încap în 10 fire, dar un set de fire Dupont tată-tată (40–65 de bucăți) costă puțin și face lucrul mult mai comod. Un set cu fire tată-mamă ajută și el, pentru că se pot lega direct de pinii modulelor.</li>
+  <li><b>Placa folosește cipul CH340.</b> Pe Windows 10/11, driverul se instalează de obicei automat. Dacă placa nu apare ca port COM, driverul CH340 se ia de pe site-ul producătorului cipului, WCH (wch-ic.com).</li>
+  <li><b>Rezistorii:</b> trusa are 3 valori. Tutorialul presupune 220 Ω, 1 kΩ și 10 kΩ, cele obișnuite. Lecția despre rezistor arată cum se verifică după culori.</li>
+ </ul>
+ <h3>Programarea „fără instalare”: ce merge și ce nu</h3>
+ <ul>
+  <li><b>Wokwi</b> funcționează complet în browser: scris de cod, compilare și simulare. Nu trebuie instalat nimic. Contul gratuit este necesar doar pentru salvarea proiectelor.</li>
+  <li><b>Arduino Cloud Editor</b> (app.arduino.cc) merge în browser pentru scris și verificat cod. <b>Pentru a trimite programul pe placa reală pe Windows, este nevoie o singură dată de Arduino Cloud Agent</b>, un program mic, oficial, de la Arduino. Din motive de securitate, browserul nu are voie singur să programeze placa prin USB. Site-ul vă cere și vă ghidează instalarea la prima conectare. (Excepția: pe Chromebook nu e nevoie de agent, dar acolo sunt acceptate doar anumite plăci.)</li>
+  <li><b>Contul Arduino:</b> pentru copii, contul e bine să fie creat de un părinte (Arduino cere acordul părinților pentru minori). Planul gratuit poate avea limite zilnice de compilare. De aceea tutorialul o învață să testeze întâi în Wokwi.</li>
+ </ul>
+ <h3>Cum ajutați fără să faceți în locul ei</h3>
+ <ul>
+  <li>O lecție sau două pe zi sunt suficiente. Capitolele din Partea 3 se pot face câte unul pe săptămână.</li>
+  <li>Când se blochează, întrebați-o „ce ai verificat până acum?” și trimiteți-o la capitolul <a href="#depanare">„Când ceva nu merge”</a>.</li>
+  <li>Fiți prin preajmă la proiectele cu apă (capitolul 9) și la prima conectare a plăcii.</li>
+  <li>Lăudați încercările, nu doar rezultatele. Depanarea este o abilitate la fel de valoroasă ca programarea.</li>
+ </ul>
+ <h3>Progresul</h3>
+ <p>Bifele și răspunsurile se păstrează în browserul de pe acest dispozitiv. Pe alt calculator, progresul pornește de la zero.</p>
+ <p><button id="reset-progres">Șterge tot progresul</button> <span id="reset-msg" style="margin-left:10px;color:var(--soft)"></span></p>
+</section>
+
+</main>
+</div>
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const KEY = 'aventura-arduino-v1';
+let S = {q:{}, kit:{}, f:{}, seen:{}};
+const lessons = [...document.querySelectorAll('section.lesson')];
+const quizLessons = lessons.filter(l => !l.hasAttribute('data-noquiz'));
+const PROJ = ['proiect-semafor','cap-buton','cap-potentiometru','cap-rgb','cap-buzzer','cap-lumina','cap-temperatura','cap-afisaj','cap-inclinare','cap-apa-sol','cap-sunet','cap-obstacol','proiect-final'];
+
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+}
+function loadLS() {
+  try { const t = localStorage.getItem(KEY); if (t) return JSON.parse(t); } catch (e) {}
+  return null;
+}
+
+/* ---------- desenul plăcii ---------- */
+function boardSVG(hot) {
+  let pinsTop = '', pinsBot = '', legs = '';
+  for (let i = 0; i < 10; i++) pinsTop += `<rect x="${166 + i * 13}" y="33" width="8" height="8" fill="#c9a227"/>`;
+  for (let i = 0; i < 8; i++) pinsTop += `<rect x="${310 + i * 13}" y="33" width="8" height="8" fill="#c9a227"/>`;
+  for (let i = 0; i < 8; i++) pinsBot += `<rect x="${158 + i * 15}" y="289" width="8" height="8" fill="#c9a227"/>`;
+  for (let i = 0; i < 6; i++) pinsBot += `<rect x="${306 + i * 15}" y="289" width="8" height="8" fill="#c9a227"/>`;
+  for (let i = 0; i < 14; i++) legs += `<rect x="${240 + i * 12}" y="186" width="6" height="6" fill="#aab2b6"/><rect x="${240 + i * 12}" y="236" width="6" height="6" fill="#aab2b6"/>`;
+  const hs = hot ? HOTS.map(h => `<g class="hot" data-k="${h.k}" tabindex="0" role="button" aria-label="${esc(h.t)}"><rect x="${h.x}" y="${h.y}" width="${h.w}" height="${h.h}" rx="6"/></g>`).join('') : '';
+  return `<svg viewBox="0 0 460 330" width="560" role="img" aria-label="Placa Arduino UNO">
+  <ellipse cx="235" cy="318" rx="200" ry="10" fill="#000" opacity=".18"/>
+  <rect x="30" y="18" width="400" height="290" rx="14" fill="#00878f" stroke="#00666c" stroke-width="3"/>
+  <rect x="34" y="22" width="392" height="10" rx="5" fill="#20a3aa" opacity=".6"/>
+  <circle cx="48" cy="36" r="6" fill="#d8e7e8"/><circle cx="412" cy="36" r="6" fill="#d8e7e8"/><circle cx="48" cy="290" r="6" fill="#d8e7e8"/><circle cx="412" cy="290" r="6" fill="#d8e7e8"/>
+  <rect x="8" y="44" width="84" height="64" rx="4" fill="#c4cbd0" stroke="#8b959b" stroke-width="2"/><rect x="8" y="56" width="70" height="40" fill="#e4e8ea"/><rect x="8" y="66" width="56" height="20" fill="#8b959b"/>
+  <rect x="12" y="222" width="76" height="62" rx="6" fill="#1f2324"/><circle cx="40" cy="253" r="12" fill="#3a4142"/><circle cx="40" cy="253" r="4" fill="#9aa3a5"/>
+  <circle cx="112" cy="246" r="12" fill="#b9c0c4" stroke="#7d878c"/><circle cx="140" cy="246" r="12" fill="#b9c0c4" stroke="#7d878c"/>
+  <rect x="100" y="30" width="26" height="26" rx="3" fill="#e9ecee"/><circle cx="113" cy="43" r="8" fill="#d93a2b"/>
+  <rect x="160" y="28" width="134" height="18" rx="2" fill="#1b1f20"/><rect x="304" y="28" width="108" height="18" rx="2" fill="#1b1f20"/>${pinsTop}
+  <text x="290" y="66" font-size="13" fill="#e6fbfb" font-family="Nunito,sans-serif" font-weight="700" text-anchor="middle">DIGITAL (PWM ~)  13 … 0</text>
+  <rect x="152" y="284" width="124" height="18" rx="2" fill="#1b1f20"/><rect x="300" y="284" width="94" height="18" rx="2" fill="#1b1f20"/>${pinsBot}
+  <text x="214" y="276" font-size="13" fill="#e6fbfb" font-family="Nunito,sans-serif" font-weight="700" text-anchor="middle">POWER  5V GND</text>
+  <text x="347" y="276" font-size="13" fill="#e6fbfb" font-family="Nunito,sans-serif" font-weight="700" text-anchor="middle">ANALOG A0–A5</text>
+  <rect x="110" y="122" width="36" height="36" rx="3" fill="#1e2223"/><text x="128" y="144" font-size="9" fill="#9aa3a5" text-anchor="middle" font-family="sans-serif">CH340</text>
+  <rect x="166" y="150" width="40" height="16" rx="8" fill="#cfd5d8" stroke="#8b959b"/>
+  <rect x="234" y="190" width="176" height="48" rx="3" fill="#1e2223"/>${legs}
+  <text x="322" y="219" font-size="13" fill="#9aa3a5" text-anchor="middle" font-family="sans-serif" letter-spacing="1">ATMEGA328P</text>
+  <text x="300" y="150" font-size="44" fill="#fff" text-anchor="middle" font-family="Fredoka,sans-serif" font-weight="600" opacity=".95">UNO</text>
+  <circle class="ledL" cx="158" cy="84" r="11" fill="#ffc23d" opacity=".35"/>
+  <rect x="150" y="78" width="16" height="11" rx="2" fill="#ffc23d" class="ledLcore"/>
+  <text x="174" y="88" font-size="13" fill="#e6fbfb" font-family="Nunito,sans-serif" font-weight="800">L</text>
+  <rect x="150" y="98" width="16" height="9" rx="2" fill="#f7e6a6"/><rect x="150" y="112" width="16" height="9" rx="2" fill="#f7e6a6"/>
+  <text x="174" y="107" font-size="11" fill="#e6fbfb" font-family="sans-serif">TX</text><text x="174" y="121" font-size="11" fill="#e6fbfb" font-family="sans-serif">RX</text>
+  <rect x="392" y="148" width="16" height="10" rx="2" fill="#7dff8a"/><circle cx="400" cy="153" r="10" fill="#7dff8a" opacity=".3"/>
+  <text x="400" y="176" font-size="12" fill="#e6fbfb" text-anchor="middle" font-family="sans-serif" font-weight="700">ON</text>
+  ${hs}</svg>`;
+}
+const HOTS = [
+  {k:'usb', x:4, y:40, w:92, h:72, t:'Mufa USB', d:'Pe aici placa primește curent (5 V) de la calculator și tot pe aici primește programele tale. Cablul albastru din trusă se pune aici.'},
+  {k:'dc', x:8, y:218, w:84, h:70, t:'Mufa de alimentare', d:'Pentru un adaptor sau o baterie de 9 V, când vrei ca placa să meargă fără calculator. În tutorial nu o folosim: ne ajunge USB-ul.'},
+  {k:'reset', x:96, y:26, w:34, h:34, t:'Butonul Reset', d:'Repornește programul de la început (adică rulează din nou setup()). Programul NU se șterge.'},
+  {k:'dig', x:156, y:24, w:260, h:48, t:'Pinii digitali 0–13', d:'Pot fi ieșiri (aprind LED-uri, cântă buzzere) sau intrări (citesc butoane). Cei cu ~ (3, 5, 6, 9, 10, 11) știu și PWM: lumină „pe jumătate”. Pinii 0 și 1 îi lăsăm liberi pentru USB.'},
+  {k:'ledl', x:144, y:72, w:46, h:54, t:'LED-urile L, TX și RX', d:'L este legat de pinul 13: îl aprinzi în primul tău program. TX și RX clipesc când placa vorbește cu calculatorul, de exemplu când încarci un program.'},
+  {k:'ch340', x:104, y:116, w:48, h:48, t:'Cipul CH340', d:'„Traducătorul” dintre USB și placă. Datorită lui, calculatorul vede placa ca pe un port COM.'},
+  {k:'chip', x:228, y:182, w:188, h:64, t:'Microcontrolerul ATmega328P', d:'Creierul plăcii! Este un calculator mic, care face 16 milioane de pași pe secundă. Aici se păstrează programul tău, chiar și când scoți placa din USB.'},
+  {k:'power', x:148, y:262, w:132, h:44, t:'Pinii de alimentare', d:'5V și 3.3V dau curent pieselor. GND este minusul (sunt mai mulți pini GND, toți la fel). VIN primește curent de la o baterie. Atenție: nu lega niciodată 5V direct la GND!'},
+  {k:'analog', x:296, y:262, w:102, h:44, t:'Pinii analogici A0–A5', d:'Citesc tensiuni între 0 și 5 V ca numere între 0 și 1023. Aici legi potențiometrul și senzorii de lumină, temperatură, sol și apă.'},
+  {k:'on', x:384, y:140, w:32, h:42, t:'LED-ul ON', d:'Se aprinde când placa are curent. Dacă se stinge brusc când pui o piesă, scoate imediat USB-ul și caută un scurtcircuit.'}
+];
+$('hero-board').innerHTML = boardSVG(false);
+$('map-board').innerHTML = boardSVG(true);
+const blinkCss = document.createElement('style');
+blinkCss.textContent = '@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:.15}}#hero-board .ledL,#hero-board .ledLcore{animation:blink 2s steps(1) infinite}@media (prefers-reduced-motion:reduce){#hero-board .ledL,#hero-board .ledLcore{animation:none}}';
+document.head.appendChild(blinkCss);
+function pickHot(g) {
+  const h = HOTS.find(x => x.k === g.dataset.k);
+  document.querySelectorAll('#map-board .hot').forEach(e => e.classList.toggle('sel', e === g));
+  $('mapinfo').innerHTML = `<span class="t">${esc(h.t)}</span>${esc(h.d)}`;
+}
+document.querySelectorAll('#map-board .hot').forEach(g => {
+  g.addEventListener('click', () => pickHot(g));
+  g.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pickHot(g); } });
+});
+
+/* ---------- breadboard ---------- */
+{
+  const bb = $('bb'), COLS = 30, X0 = 52, DX = 19;
+  const rowsTop = ['a','b','c','d','e'], rowsBot = ['f','g','h','i','j'];
+  const holes = [];
+  const rail = (name, y) => { for (let c = 1; c <= COLS; c++) holes.push({x: X0 + (c - 1) * DX + Math.floor((c - 1) / 5) * 2, y, g: 'rail-' + name, n: name}); };
+  rail('sus-plus', 22); rail('sus-minus', 42);
+  rowsTop.forEach((r, i) => { for (let c = 1; c <= COLS; c++) holes.push({x: X0 + (c - 1) * DX, y: 82 + i * 19, g: 'top-' + c, n: r + c}); });
+  rowsBot.forEach((r, i) => { for (let c = 1; c <= COLS; c++) holes.push({x: X0 + (c - 1) * DX, y: 188 + i * 19, g: 'bot-' + c, n: r + c}); });
+  rail('jos-plus', 292); rail('jos-minus', 312);
+  let s = `<rect x="20" y="6" width="${X0 + COLS * DX + 2}" height="322" rx="10" style="fill:light-dark(#f4f1ea,#dcd8cf)" stroke="#bdb6a8"/>
+   <line x1="40" y1="12" x2="${X0 + COLS * DX}" y2="12" stroke="#d93a2b" stroke-width="2"/><line x1="40" y1="52" x2="${X0 + COLS * DX}" y2="52" stroke="#2563eb" stroke-width="2"/>
+   <line x1="40" y1="282" x2="${X0 + COLS * DX}" y2="282" stroke="#d93a2b" stroke-width="2"/><line x1="40" y1="322" x2="${X0 + COLS * DX}" y2="322" stroke="#2563eb" stroke-width="2"/>
+   <rect x="40" y="168" width="${COLS * DX + 10}" height="8" rx="4" fill="#cfc8b8"/>
+   <text x="30" y="27" font-size="14" fill="#d93a2b" font-weight="800">+</text><text x="30" y="47" font-size="14" fill="#2563eb" font-weight="800">−</text>
+   <text x="30" y="297" font-size="14" fill="#d93a2b" font-weight="800">+</text><text x="30" y="317" font-size="14" fill="#2563eb" font-weight="800">−</text>`;
+  rowsTop.forEach((r, i) => s += `<text x="32" y="${86 + i * 19}" font-size="13" fill="#555">${r}</text>`);
+  rowsBot.forEach((r, i) => s += `<text x="32" y="${192 + i * 19}" font-size="13" fill="#555">${r}</text>`);
+  for (let c = 1; c <= COLS; c += (c === 1 ? 4 : 5)) s += `<text x="${X0 + (c - 1) * DX}" y="70" font-size="13" fill="#555" text-anchor="middle">${c}</text>`;
+  s += holes.map((h, i) => `<circle data-i="${i}" cx="${h.x}" cy="${h.y}" r="6" fill="#3d3a35"/>`).join('');
+  bb.innerHTML = s;
+  const circles = [...bb.querySelectorAll('circle')];
+  bb.addEventListener('click', e => {
+    const c = e.target.closest('circle'); if (!c) return;
+    const h = holes[+c.dataset.i];
+    circles.forEach((el, i) => { const on = holes[i].g === h.g; el.setAttribute('fill', on ? '#ffc23d' : '#3d3a35'); el.setAttribute('r', on ? 7.5 : 6); });
+    c.setAttribute('fill', '#00878f');
+    let msg;
+    if (h.g.startsWith('rail')) {
+      const plus = h.g.includes('plus');
+      msg = `Ai ales o gaură de pe șina ${plus ? 'roșie (+)' : 'albastră (−)'}. Toate cele ${COLS} de găuri de pe acest rând lung sunt legate între ele. Aici pui de obicei ${plus ? '5V' : 'GND'}.`;
+    } else {
+      const same = holes.filter(x => x.g === h.g && x !== h).map(x => x.n).join(', ');
+      msg = `Gaura ${h.n} este legată cu: ${same}. Adică toată coloana ${h.n.slice(1)} din partea ${h.g.startsWith('top') ? 'de sus (a–e)' : 'de jos (f–j)'}. Coloana vecină nu e legată cu ea.`;
+    }
+    $('bbinfo').textContent = msg;
+  });
+}
+
+/* ---------- calculator rezistori ---------- */
+{
+  const C = [['negru','#1b1b1b'],['maro','#7a4a24'],['roșu','#d93a2b'],['portocaliu','#f08a24'],['galben','#f5d327'],['verde','#2e9e4a'],['albastru','#2563eb'],['violet','#8a4bd6'],['gri','#8d8d8d'],['alb','#f4f4f4']];
+  const M = C.map((c, i) => [c[0], c[1], 10 ** i]).slice(0, 7).concat([['auriu','#c9a227',0.1]]);
+  const opt = (arr, sel) => arr.map((c, i) => `<option value="${i}"${i === sel ? ' selected' : ''}>${c[0]}</option>`).join('');
+  $('r1').innerHTML = opt(C, 2); $('r2').innerHTML = opt(C, 2); $('r3').innerHTML = opt(M, 1);
+  const fmt = v => v >= 1e6 ? (v / 1e6).toLocaleString('ro-RO') + ' MΩ' : v >= 1000 ? (v / 1000).toLocaleString('ro-RO') + ' kΩ' : v.toLocaleString('ro-RO', {maximumFractionDigits: 1}) + ' Ω';
+  function upd() {
+    const a = +$('r1').value, b = +$('r2').value, m = +$('r3').value;
+    const v = (a * 10 + b) * M[m][2];
+    let note = '';
+    if (Math.abs(v - 220) < 1) note = ' — acesta e rezistorul pentru LED-uri!';
+    else if (Math.abs(v - 1000) < 1) note = ' — 1 kΩ, bun și pentru LED-uri (lumină mai slabă).';
+    else if (Math.abs(v - 10000) < 1) note = ' — 10 kΩ, pentru senzori.';
+    $('rval').textContent = fmt(v) + note;
+    const bands = [C[a][1], C[b][1], M[m][1], '#c9a227'];
+    $('rdraw').innerHTML = `<line x1="0" y1="35" x2="360" y2="35" stroke="#9aa3a5" stroke-width="5"/><rect x="80" y="12" width="200" height="46" rx="20" fill="#d9c4a0" stroke="#b49c75"/>` +
+      bands.map((c, i) => `<rect x="${108 + i * 36 + (i === 3 ? 22 : 0)}" y="12" width="16" height="46" fill="${c}"/>`).join('');
+  }
+  ['r1','r2','r3'].forEach(id => $(id).addEventListener('change', upd));
+  upd();
+}
+
+/* ---------- afișajul 7 segmente ---------- */
+{
+  const SEG = {a:[78,40,74,12], b:[152,52,12,70], c:[152,134,12,70], d:[78,204,74,12], e:[66,134,12,70], f:[66,52,12,70], g:[78,122,74,12]};
+  const D = ['abcdef','bc','abdeg','abcdg','bcfg','acdfg','acdefg','abc','abcdefg','abcdfg'];
+  const top = [['10','g'],['9','f'],['8','COM'],['7','a'],['6','b']], bot = [['1','e'],['2','d'],['3','COM'],['4','c'],['5','DP']];
+  const pinRow = (arr, y, up) => arr.map((p, i) => { const x = 262 + i * 52; return `<rect x="${x - 4}" y="${up ? y - 26 : y}" width="8" height="26" fill="#9aa3a5"/><text x="${x}" y="${up ? y - 32 : y + 44}" font-size="14" text-anchor="middle" fill="var(--ink)" font-weight="800">${p[1]}</text><text x="${x}" y="${up ? y + 18 : y - 8}" font-size="13" text-anchor="middle" fill="#e6f2f2">${p[0]}</text>`; }).join('');
+  let s = `<rect x="40" y="20" width="150" height="210" rx="8" fill="#1e2223"/>` +
+    Object.entries(SEG).map(([k, r]) => `<rect id="sg-${k}" x="${r[0]}" y="${r[1]}" width="${r[2]}" height="${r[3]}" rx="5" fill="#4a2320"/><text x="${r[0] + r[2] / 2}" y="${r[1] + r[3] / 2 + 5}" font-size="14" text-anchor="middle" fill="#fff" font-weight="800">${k}</text>`).join('') +
+    `<circle cx="176" cy="212" r="6" fill="#4a2320"/>` +
+    `<rect x="236" y="70" width="260" height="110" rx="8" fill="#1e2223"/><text x="366" y="130" font-size="14" text-anchor="middle" fill="#9aa3a5">pinii, văzuți din față</text>` +
+    pinRow(top, 70, true) + pinRow(bot, 180, false);
+  $('seg-svg').innerHTML = s;
+  function show(n) {
+    Object.keys(SEG).forEach(k => $('sg-' + k).setAttribute('fill', D[n].includes(k) ? '#ff4a3d' : '#4a2320'));
+    document.querySelectorAll('#segbtns button').forEach(b => b.classList.toggle('main', +b.dataset.n === n));
+  }
+  $('segbtns').innerHTML = D.map((_, i) => `<button data-n="${i}" style="min-width:44px;padding:6px 10px;margin:2px">${i}</button>`).join('');
+  $('segbtns').addEventListener('click', e => { const b = e.target.closest('button'); if (b) show(+b.dataset.n); });
+  show(8);
+}
+
+/* ---------- glosar ---------- */
+{
+  const G = [
+    ['Analogic','Un semnal care poate avea multe valori, ca volumul. Arduino îl citește ca 0–1023.'],
+    ['Anod','Piciorul plus (+) al unui LED. Este piciorul mai lung.'],
+    ['Array (listă)','O variabilă cu mai multe compartimente numerotate de la 0, de exemplu leduri[0], leduri[1].'],
+    ['Bibliotecă','Cod scris de alții, pe care îl folosim cu #include, de exemplu pentru DHT11.'],
+    ['Breadboard','Placa cu găurele pe care legi piesele fără lipitură.'],
+    ['Buclă','O parte de cod care se repetă: loop(), for, while.'],
+    ['Calibrare','Aflarea numerelor reale ale senzorului tău, ca să alegi pragurile corecte.'],
+    ['Catod','Piciorul minus (−) al unui LED. Este piciorul mai scurt.'],
+    ['Circuit','Drumul închis pe care curge electricitatea, de la + la −.'],
+    ['Cloud Editor','Editorul Arduino care rulează în browser, la app.arduino.cc.'],
+    ['Curent','Câtă electricitate curge. Se măsoară în amperi (A) sau miliamperi (mA).'],
+    ['Debounce','Pauza mică ce ignoră „săriturile” contactelor unui buton.'],
+    ['Digital','Un semnal cu doar două stări: HIGH (5 V) sau LOW (0 V).'],
+    ['Divizor de tensiune','Doi rezistori legați unul după altul. Între ei avem o tensiune pe care o citește placa.'],
+    ['Funcție','O comandă inventată de tine, cu un nume, de exemplu clipeste(3).'],
+    ['GND','Minusul circuitului (ground, „pământ”). Toate piesele se întorc aici.'],
+    ['HIGH / LOW','Pornit (5 V) / oprit (0 V).'],
+    ['INPUT_PULLUP','Mod de pin pentru butoane: neapăsat = HIGH, apăsat = LOW.'],
+    ['LED','Diodă care emite lumină. Are nevoie mereu de un rezistor.'],
+    ['Microcontroler','Calculatorul mic de pe placă (ATmega328P) care rulează programul.'],
+    ['Pin','Un „picioruș” al plăcii unde legi fire.'],
+    ['Prag','Numărul de la care programul ia o decizie (de exemplu „peste 600 = întuneric”).'],
+    ['PWM','Pornit-oprit foarte rapid, ca să pară lumină „pe jumătate”. Doar pe pinii cu ~.'],
+    ['Rezistență','Cât de tare frânează o piesă curentul. Se măsoară în ohmi (Ω).'],
+    ['Scurtcircuit','Plusul legat direct la minus. Periculos pentru placă!'],
+    ['Senzor','O piesă care simte ceva din jur: lumină, căldură, apă, sunet, obstacole.'],
+    ['Serial Monitor','Fereastra în care placa îți scrie mesaje.'],
+    ['Simulator','Program care imită o placă reală, ca Wokwi.'],
+    ['Sketch','Un program Arduino.'],
+    ['Tensiune','„Împingerea” electricității. Se măsoară în volți (V). Arduino folosește 5 V.'],
+    ['Upload','Trimiterea programului pe placă.'],
+    ['Variabilă','O cutie cu etichetă în care păstrezi un număr.'],
+    ['Wokwi','Simulatorul online în care testăm proiectele fără piese reale.']
+  ];
+  const tb = document.querySelector('#glos tbody');
+  const draw = f => { const q = f.trim().toLowerCase(); tb.innerHTML = G.filter(g => !q || (g[0] + ' ' + g[1]).toLowerCase().includes(q)).map(g => `<tr><td><b>${esc(g[0])}</b></td><td>${esc(g[1])}</td></tr>`).join('') || '<tr><td colspan="2">Niciun cuvânt găsit.</td></tr>'; };
+  $('glos-caut').addEventListener('input', e => draw(e.target.value));
+  draw('');
+}
+
+/* ---------- trusa ---------- */
+const KIT = [
+  ['Placa UNO R3 (CH340)', '1 bucată + o baretă de pini', 'placa'],
+  ['Cablu USB', '1 bucată, albastru', 'cloud-editor'],
+  ['Breadboard', '1 bucată', 'breadboard'],
+  ['Fire Dupont tată-tată', '10 bucăți', 'fire'],
+  ['LED-uri roșii, galbene, verzi', 'câte 5 din fiecare', 'led'],
+  ['LED RGB', '1 bucată, cu 4 picioare', 'cap-rgb'],
+  ['Rezistori', '30 de bucăți, 3 valori', 'rezistor'],
+  ['Butoane', '6 bucăți (alb, roșu, albastru)', 'buton'],
+  ['Potențiometru 10 kΩ', '1 bucată', 'potentiometru'],
+  ['Buzzer activ', '1 bucată (închis dedesubt)', 'cap-buzzer'],
+  ['Buzzer pasiv', '1 bucată (plăcuță verde dedesubt)', 'cap-buzzer'],
+  ['Fotorezistori', '2 bucăți', 'cap-lumina'],
+  ['Termistor', '1 bucată, mică și neagră', 'cap-temperatura'],
+  ['Senzor DHT11', '1 bucată, albastru', 'cap-temperatura'],
+  ['Afișaj cu 7 segmente', '1 bucată', 'cap-afisaj'],
+  ['Senzor de înclinare', '1 bucată, tub negru', 'cap-inclinare'],
+  ['Senzor de umiditate a solului', '1 bucată, cu 2 „picioare” aurii', 'cap-apa-sol'],
+  ['Senzor de nivel al apei', '1 bucată, roșu cu dungi', 'cap-apa-sol'],
+  ['Senzor de sunet', '1 bucată, roșu, cu microfon', 'cap-sunet'],
+  ['Senzor de obstacole IR', '1 bucată, albastru, cu 2 „ochi”', 'cap-obstacol']
+];
+$('kitlist').innerHTML = KIT.map((k, i) => `<li><input type="checkbox" id="kit-${i}" data-kit="${i}"><label for="kit-${i}"><b>${esc(k[0])}</b><small>${esc(k[1])} · <a href="#${k[2]}">lecția</a></small></label></li>`).join('');
+$('kitlist').addEventListener('change', e => { const c = e.target.closest('[data-kit]'); if (!c) return; S.kit[c.dataset.kit] = c.checked; save(); });
+
+/* ---------- cod: copiere + comentarii ---------- */
+document.querySelectorAll('pre').forEach(pre => {
+  let box = pre.parentElement;
+  if (!box.classList.contains('codebox')) { box = document.createElement('div'); box.className = 'codebox'; pre.before(box); box.appendChild(pre); }
+  const code = pre.querySelector('code');
+  code.innerHTML = code.innerHTML.replace(/(\/\/[^\n]*)/g, '<span class="cm">$1</span>');
+  const b = document.createElement('button');
+  b.className = 'copy'; b.type = 'button'; b.textContent = 'Copiază';
+  b.addEventListener('click', async () => {
+    try { await navigator.clipboard.writeText(code.textContent); b.textContent = 'Copiat!'; }
+    catch (e) { const r = document.createRange(); r.selectNodeContents(code); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); b.textContent = 'Apasă Ctrl+C'; }
+    setTimeout(() => b.textContent = 'Copiază', 2000);
+  });
+  box.appendChild(b);
+});
+
+/* ---------- quiz ---------- */
+function qid(lesson, i) { return lesson.id + ':' + i; }
+lessons.forEach(l => {
+  const qs = [...l.querySelectorAll('.q')];
+  const quiz = l.querySelector('.quiz');
+  if (quiz) { const p = document.createElement('p'); p.className = 'score'; quiz.querySelector('h3').after(p); }
+  qs.forEach((q, i) => {
+    q.dataset.id = qid(l, i);
+    [...q.querySelectorAll('ol li')].forEach((li, j) => {
+      const b = document.createElement('button'); b.type = 'button'; b.dataset.j = j; b.innerHTML = li.innerHTML;
+      li.innerHTML = ''; li.appendChild(b);
+    });
+    const h = document.createElement('div'); h.className = 'hint'; h.textContent = 'Nu chiar. Mai gândește-te și încearcă din nou!';
+    q.querySelector('ol').after(h);
+  });
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('.q ol button'); if (!b) return;
+  const q = b.closest('.q'); if (q.classList.contains('solved')) return;
+  const id = q.dataset.id, ok = +b.dataset.j === +q.dataset.a;
+  const st = S.q[id] || (S.q[id] = {});
+  if (ok) { st.s = 1; if (!st.w) st.f = 1; }
+  else { st.w = (st.w || 0) + 1; (st.x = st.x || []).push(+b.dataset.j); }
+  save(); paintQ(q); refresh();
+});
+function paintQ(q) {
+  const st = S.q[q.dataset.id] || {};
+  q.classList.toggle('solved', !!st.s);
+  q.classList.toggle('miss', !!st.w && !st.s);
+  q.querySelectorAll('ol button').forEach(b => {
+    const j = +b.dataset.j;
+    b.classList.toggle('right', !!st.s && j === +q.dataset.a);
+    b.classList.toggle('wrong', !!(st.x && st.x.includes(j)) && !st.s);
+    b.disabled = !!st.s || !!(st.x && st.x.includes(j));
+  });
+}
+function lessonDone(l) {
+  if (l.hasAttribute('data-noquiz')) return !!S.seen[l.id];
+  const qs = l.querySelectorAll('.q');
+  return qs.length > 0 && [...qs].every(q => S.q[q.dataset.id] && S.q[q.dataset.id].s);
+}
+
+/* ---------- cuprins + navigare ---------- */
+function buildToc() {
+  let html = '', part = '';
+  lessons.forEach(l => {
+    if (l.dataset.p !== part) { part = l.dataset.p; html += `<h4>${esc(part)}</h4>`; }
+    html += `<a href="#${l.id}" data-l="${l.id}"><span class="ck"></span><span>${esc(l.dataset.t)}</span></a>`;
+  });
+  $('toc').innerHTML = html;
+}
+lessons.forEach((l, i) => {
+  const pg = document.createElement('div'); pg.className = 'pager';
+  const prev = lessons[i - 1], next = lessons[i + 1];
+  pg.innerHTML = (prev ? `<button type="button" data-go="${prev.id}">← ${esc(prev.dataset.t)}</button>` : '<span></span>') +
+                 (next ? `<button type="button" class="main" data-go="${next.id}">Următoarea: ${esc(next.dataset.t)} →</button>` : '');
+  l.appendChild(pg);
+});
+document.addEventListener('click', e => { const b = e.target.closest('[data-go]'); if (b) location.hash = b.dataset.go; });
+function route() {
+  const id = location.hash.slice(1);
+  const l = lessons.find(x => x.id === id) || lessons[0];
+  lessons.forEach(x => x.classList.toggle('show', x === l));
+  document.querySelectorAll('#toc a').forEach(a => a.classList.toggle('on', a.dataset.l === l.id));
+  if (!S.seen[l.id]) { S.seen[l.id] = 1; save(); }
+  $('toc').classList.remove('open');
+  window.scrollTo(0, 0);
+  refresh();
+}
+$('menu').addEventListener('click', () => $('toc').classList.toggle('open'));
+
+function refresh() {
+  document.querySelectorAll('#toc a').forEach(a => a.classList.toggle('done', lessonDone($(a.dataset.l))));
+  const n = quizLessons.filter(lessonDone).length;
+  $('pbar').style.width = (100 * n / quizLessons.length) + '%';
+  $('ptxt').textContent = `${n} din ${quizLessons.length} lecții`;
+  lessons.forEach(l => {
+    const sc = l.querySelector('.quiz .score'); if (!sc) return;
+    const qs = [...l.querySelectorAll('.q')];
+    const solved = qs.filter(q => S.q[q.dataset.id] && S.q[q.dataset.id].s).length;
+    sc.textContent = solved === qs.length ? `Bravo! Ai rezolvat toate cele ${qs.length} întrebări. Lecția e bifată în cuprins.` : `Ai rezolvat ${solved} din ${qs.length} întrebări.`;
+  });
+  // diploma
+  const allQ = Object.values(S.q);
+  $('dip-lectii').textContent = `${n}/${quizLessons.length}`;
+  $('dip-quiz').textContent = allQ.filter(x => x.f).length;
+  $('dip-proiecte').textContent = PROJ.filter(id => $(id) && lessonDone($(id))).length + '/' + PROJ.length;
+  $('dip-who').textContent = (S.f['dip-nume'] || '').trim() || 'Numele tău aici';
+  const d = new Date();
+  $('dip-data').textContent = 'Data: ' + d.toLocaleDateString('ro-RO', {day: 'numeric', month: 'long', year: 'numeric'});
+  // calibrări
+  const a = parseInt(S.f['lumina-zi'], 10), b = parseInt(S.f['lumina-noapte'], 10);
+  $('prag-sugerat').textContent = (a >= 0 && b >= 0 && a !== b) ? `Pragul tău: ${Math.round((a + b) / 2)}. Scrie în cod: int prag = ${Math.round((a + b) / 2)};` : 'Completează ambele numere și îți calculez pragul.';
+  const u = parseInt(S.f['sol-uscat'], 10), w = parseInt(S.f['sol-ud'], 10);
+  $('sol-prag').textContent = (u >= 0 && w >= 0 && u !== w) ? `Pragul tău: ${Math.round((u + w) / 2)}. Scrie în cod: int pragUscat = ${Math.round((u + w) / 2)};` : 'Completează ambele numere și îți calculez pragul.';
+}
+
+/* ---------- câmpuri salvate ---------- */
+document.querySelectorAll('[data-save]').forEach(inp => inp.addEventListener('input', () => { S.f[inp.id] = inp.value; save(); refresh(); }));
+
+/* ---------- resetare ---------- */
+let armed = false;
+$('reset-progres').addEventListener('click', () => {
+  if (!armed) { armed = true; $('reset-msg').textContent = 'Sigur? Apasă încă o dată ca să ștergi tot.'; setTimeout(() => { armed = false; $('reset-msg').textContent = ''; }, 4000); return; }
+  S = {q:{}, kit:{}, f:{}, seen:{}}; save(); applyState(); $('reset-msg').textContent = 'Progresul a fost șters.'; armed = false;
+});
+
+function applyState() {
+  S.q = S.q || {}; S.kit = S.kit || {}; S.f = S.f || {}; S.seen = S.seen || {};
+  document.querySelectorAll('[data-kit]').forEach(c => c.checked = !!S.kit[c.dataset.kit]);
+  document.querySelectorAll('[data-save]').forEach(inp => inp.value = S.f[inp.id] || '');
+  document.querySelectorAll('.q').forEach(paintQ);
+  refresh();
+}
+
+let started = false;
+function start(d) {
+  if (started) return; started = true;
+  S = (d && d.q) ? d : (loadLS() || S);
+  buildToc();
+  applyState();
+  route();
+  addEventListener('hashchange', route);
+  window.claude?.hot?.snapshot?.(() => S);
+}
+const hot = window.claude?.hot;
+if (hot && hot.ready) { hot.ready(start); setTimeout(() => start(null), 1500); }
+else start(hot?.data ?? null);
+}
+</script>
+</body>
+</html>
