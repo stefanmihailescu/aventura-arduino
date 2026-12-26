@@ -980,6 +980,15 @@ figure.fig{margin:18px 0}
  <p class="kicker">Partea 2 · Lecția 1</p>
  <h2>Ce este un program?</h2>
  <p class="lead">Un program este o rețetă: o listă de pași pe care placa îi face exact în ordinea în care i-ai scris. Placa nu ghicește nimic. Face doar ce îi spui, cuvânt cu cuvânt.</p>
+ <div class="box idea"><span class="t">Harta Părții 2</span><ol style="margin:6px 0 0;padding-left:22px">
+  <li><b>Ce este un program</b> (lecția asta): cuvintele de bază.</li>
+  <li><b>Trucurile programatorului</b>: tastatura, copierea și lipirea codului.</li>
+  <li><b>Wokwi</b>: butoanele simulatorului, pas cu pas.</li>
+  <li><b>Blink</b>: primul program, întâi în Wokwi.</li>
+  <li><b>Placa adevărată</b>: același program, trimis pe placa ta cu Arduino Cloud Editor.</li>
+  <li><b>Variabile, Serial Monitor, decizii, repetiții</b>: fiecare cu exerciții „Fă și tu, pas cu pas”.</li>
+  <li><b>Proiectul Semafor</b>: le pui pe toate cap la cap.</li>
+ </ol></div>
  <p>Programele pentru Arduino se numesc <b>sketch-uri</b> („schițe”) și sunt scrise într-un limbaj numit <b>C++</b> (citim „si plas plas”). Nu te speria de nume: folosim doar câteva cuvinte din el.</p>
  <h3>Orice sketch are două părți</h3>
  <div class="codebox"><pre><code>void setup() {
@@ -997,7 +1006,7 @@ void loop() {
  <h3>Ce înseamnă <code>void</code>, parantezele și acoladele</h3>
  <p><code>setup</code> și <code>loop</code> sunt <b>funcții</b>. O funcție este o rețetă cu nume: un grup de instrucțiuni pe care placa le face atunci când este „chemat” numele acela. Placa cheamă singură <code>setup()</code> o dată, la pornire, apoi cheamă <code>loop()</code> din nou și din nou.</p>
  <table class="stack"><thead><tr><th>Bucata</th><th>Ce înseamnă</th></tr></thead><tbody>
-  <tr><td><code>void</code></td><td>„gol” în engleză: funcția face ceva, dar nu dă înapoi niciun rezultat. (Vei întâlni și funcții care dau înapoi un număr, în <a href="#repetitii">lecția 8</a>.)</td></tr>
+  <tr><td><code>void</code></td><td>„gol” în engleză: funcția face ceva, dar nu dă înapoi niciun rezultat. (Vei întâlni și funcții care dau înapoi un număr, în lecția <a href="#repetitii">Repetiții și funcții</a>.)</td></tr>
   <tr><td><code>setup</code></td><td>numele funcției</td></tr>
   <tr><td><code>()</code></td><td>parantezele: aici se pun „ingredientele” funcției. <code>setup</code> nu are nevoie de niciunul, de aceea sunt goale.</td></tr>
   <tr><td><code>{ … }</code></td><td>acoladele: „corpul” funcției, adică pașii rețetei</td></tr>
@@ -1028,38 +1037,92 @@ void loop() {
  </div>
 </section>
 
-<!-- ============ CLOUD EDITOR ============ -->
-<section class="lesson" id="cloud-editor" data-t="Arduino Cloud Editor" data-p="Partea 2 · Programare și Wokwi">
+<!-- ============ TASTATURA ============ -->
+<section class="lesson" id="tastatura" data-t="Calculatorul pentru programatori" data-p="Partea 2 · Programare și Wokwi">
  <p class="kicker">Partea 2 · Lecția 2</p>
- <h2>Arduino Cloud Editor: scrii codul în browser</h2>
- <p class="lead">Arduino Cloud Editor este editorul oficial Arduino care merge direct în browser (Chrome sau Edge). Acolo scrii programul, îl verifici și îl trimiți pe placă.</p>
- <h3>Prima dată (cu ajutorul unui adult)</h3>
- <ol class="steps">
-  <li>Deschide <a href="https://app.arduino.cc/sketches">app.arduino.cc</a>. Contul (gratuit) îl face un adult, împreună cu tine.</li>
-  <li>Intră la <b>Sketches</b> și apasă <b>Create</b> → <b>Sketch</b>. Se deschide un sketch nou, cu <code>setup()</code> și <code>loop()</code> deja scrise.</li>
-  <li>Dă-i un nume: click pe numele de sus (ceva de genul „sketch_dec26a”) și scrie, de exemplu, <code>primul_meu_program</code>.</li>
- </ol>
- <h3>Butoanele importante</h3>
- <div class="cards">
-  <div><b>Verify (bifa ✓)</b>Verifică dacă programul e scris corect și îl traduce pentru placă. Dacă ai greșeli, apar jos, cu roșu.</div>
-  <div><b>Upload (săgeata →)</b>Trimite programul pe placă. Funcționează doar dacă placa e conectată și aleasă.</div>
-  <div><b>Selectorul de placă</b>Sus, lângă butoane. Aici alegi <b>Arduino UNO</b> și portul (de obicei „COM3”, „COM4”…).</div>
-  <div><b>Serial Monitor</b>O fereastră în care placa îți poate scrie mesaje. O folosim din <a href="#serial">lecția 6</a>.</div>
- </div>
+ <h2>Calculatorul pentru programatori: trucurile de bază</h2>
+ <div class="goals"><b>În lecția asta afli:</b><ul><li>cum ții tutorialul și simulatorul deschise în același timp</li><li>cum copiezi codul din tutorial și îl lipești în editor</li><li>cum scrii semnele speciale din cod: <code>{ } ; ( ) &lt; &gt;</code></li><li>ce faci când ceva nu merge</li></ul></div>
+ <p>Programatorii folosesc mereu câteva scurtături de tastatură. Dacă le înveți acum, toate lecțiile următoare vor merge mult mai ușor. Nu trebuie să le știi pe de rost: lecția asta rămâne aici și te poți întoarce oricând la ea.</p>
 
- <div class="box idea"><span class="t">Ce înseamnă „COM3”?</span>Calculatorul dă un nume fiecărui aparat care „vorbește” cu el prin USB, cum face placa ta: COM3, COM4 și așa mai departe. Numărul nu contează. Contează să-l alegi pe cel care apare când conectezi placa (și dispare când o scoți); așa îl recunoști.</div>
- <h3>Cum conectezi placa adevărată</h3>
+ <h3>1. Tutorialul și simulatorul, unul lângă altul</h3>
+ <p>Vei lucra cu două pagini deodată: tutorialul (pagina asta) și simulatorul Wokwi sau editorul Arduino. Linkurile spre ele din tutorial se deschid într-o <b>filă nouă</b> (un „tab”, sus, lângă fila tutorialului), așa că tutorialul nu se închide.</p>
+ <ul>
+  <li><b>Treci de la o filă la alta</b> dând click pe filă, sus, sau cu <b>Ctrl + Tab</b>.</li>
+  <li><b>Varianta cea mai comodă: jumătate de ecran fiecare.</b> Prinde cu mouse-ul fila Wokwi și trage-o în jos, afară din bara de file: devine o fereastră separată. Apoi, în fereastra aceea, apasă <b>tasta Windows + săgeata dreapta</b>, iar în fereastra tutorialului <b>tasta Windows + săgeata stânga</b>. Acum le vezi pe amândouă deodată.</li>
+ </ul>
+
+ <h3>2. Copiază și lipește codul</h3>
+ <p>În colțul fiecărui cod din tutorial e un buton <b>Copiază</b>. Așa nu trebuie să scrii programele literă cu literă (deși, când ai timp, e un exercițiu foarte bun!).</p>
  <ol class="steps">
-  <li>Leagă placa la calculator cu cablul USB albastru. Se aprinde LED-ul <b>ON</b>.</li>
-  <li>Prima dată, site-ul îți va cere să instalezi <b>Arduino Cloud Agent</b>. Este un program mic, de la Arduino, care îi dă voie browserului să vorbească cu placa prin USB. Un adult trebuie să-l instaleze o singură dată (detalii în <a href="#parinti">Ghidul pentru părinți</a>).</li>
-  <li>Din selectorul de placă alege portul plăcii. Pentru că placa ta are cipul CH340, s-ar putea să apară ca „placă necunoscută”. Nu e nimic grav: alege manual <b>Arduino UNO</b>.</li>
-  <li>Apasă <b>Upload</b>. LED-urile TX/RX de pe placă clipesc repede, iar jos apare un mesaj de succes („Success” sau „Done”).</li>
+  <li>Apasă butonul <b>Copiază</b> din colțul codului. Scrisul de pe buton se schimbă pentru o clipă în „Copiat!”. (Dacă scrie „Apasă Ctrl+C”, codul e deja selectat: apasă tu <b>Ctrl + C</b>.)</li>
+  <li>Mergi în editor (Wokwi sau Arduino) și <b>dă click oriunde în zona cu cod</b>. Apare o liniuță care clipește: cursorul. Așa știe editorul că acolo vrei să scrii.</li>
+  <li>Apasă <b>Ctrl + A</b>. Tot codul vechi se colorează: e selectat.</li>
+  <li>Apasă <b>Delete</b> (sau Backspace). Codul vechi dispare.</li>
+  <li>Apasă <b>Ctrl + V</b>. Codul din tutorial apare în editor.</li>
  </ol>
- <div class="box idea"><span class="t">Strategia noastră</span>Mereu testezi întâi în <b>Wokwi</b> (lecția următoare), unde nu ai nevoie de placă și nu poți strica nimic. Când merge acolo, copiezi codul în Cloud Editor și îl trimiți pe placa adevărată.</div>
- <div class="quiz"><h3>Quiz: Cloud Editor</h3>
-  <div class="q" data-a="0"><p>Ce face butonul Verify (✓)?</p><ol><li>Verifică dacă programul e scris corect</li><li>Șterge programul</li><li>Aprinde LED-ul</li></ol><div class="why">Verify caută greșeli și pregătește programul pentru placă, fără să-l trimită.</div></div>
-  <div class="q" data-a="2"><p>Ce placă alegi în selector pentru placa ta?</p><ol><li>Arduino Mega</li><li>ESP32</li><li>Arduino UNO</li></ol><div class="why">Placa ta este compatibilă UNO, chiar dacă apare ca „necunoscută” din cauza cipului CH340.</div></div>
-  <div class="q" data-a="1"><p>De ce e nevoie de Arduino Cloud Agent?</p><ol><li>Ca să scrii cod mai repede</li><li>Ca browserul să poată trimite programul pe placă prin USB</li><li>Ca să joci jocuri</li></ol><div class="why">Browserul singur nu are voie să folosească portul USB al plăcii. Agentul face legătura.</div></div>
+ <div class="box idea"><span class="t">Cum apeși „Ctrl + A”</span>Ții apăsată tasta <b>Ctrl</b> (jos, în stânga tastaturii), apeși o dată tasta <b>A</b>, apoi dai drumul la amândouă. La fel faci cu toate scurtăturile de mai jos.</div>
+ <table class="stack"><thead><tr><th>Apeși</th><th>Ce face</th></tr></thead><tbody>
+  <tr><td><b>Ctrl + A</b></td><td>selectează tot (A de la „all”, adică „tot”)</td></tr>
+  <tr><td><b>Ctrl + C</b></td><td>copiază ce ai selectat</td></tr>
+  <tr><td><b>Ctrl + V</b></td><td>lipește ce ai copiat</td></tr>
+  <tr><td><b>Ctrl + Z</b></td><td>anulează ultima schimbare din cod. Te salvează când ai șters ceva din greșeală!</td></tr>
+  <tr><td><b>Ctrl + Tab</b></td><td>trece la fila următoare din browser</td></tr>
+ </tbody></table>
+
+ <h3>3. Semnele speciale din cod</h3>
+ <p>În cod vei scrie des semne pe care în română nu le folosești aproape niciodată: <code>{ } ; ( ) &lt; &gt; = "</code>. Cel mai ușor le găsești cu tastatura pusă pe <b>engleză</b>.</p>
+ <ol class="steps">
+  <li>Uită-te în colțul din dreapta jos al ecranului, lângă ceas. Dacă scrie <b>ENG</b>, e perfect. Dacă scrie <b>RO</b> sau <b>ROU</b>, apasă <b>tasta Windows + bara de spațiu</b> până apare ENG. Poți și să dai click pe RO și să alegi English.</li>
+  <li>Dacă ENG nu apare deloc, roagă un adult să adauge tastatura „English (United States)” din <b>Setări → Oră și limbă → Limbă și regiune</b>.</li>
+  <li>Când scrii din nou teme în română, comuți înapoi pe RO la fel.</li>
+ </ol>
+ <p>Cu tastatura pe ENG, semnele sunt aici:</p>
+ <table class="stack"><thead><tr><th>Semnul</th><th>Cum îl scrii</th></tr></thead><tbody>
+  <tr><td><code>;</code></td><td>tasta din dreapta lui <b>L</b></td></tr>
+  <tr><td><code>{</code> și <code>}</code></td><td><b>Shift</b> + cele două taste din dreapta lui <b>P</b></td></tr>
+  <tr><td><code>[</code> și <code>]</code></td><td>cele două taste din dreapta lui <b>P</b>, fără Shift</td></tr>
+  <tr><td><code>(</code> și <code>)</code></td><td><b>Shift + 9</b> și <b>Shift + 0</b></td></tr>
+  <tr><td><code>&lt;</code> și <code>&gt;</code></td><td><b>Shift</b> + tasta cu virgula, <b>Shift</b> + tasta cu punctul</td></tr>
+  <tr><td><code>=</code></td><td>tasta din stânga lui <b>Backspace</b></td></tr>
+  <tr><td><code>+</code></td><td><b>Shift</b> + tasta <code>=</code> (sau tasta + din dreapta tastaturii)</td></tr>
+  <tr><td><code>"</code></td><td><b>Shift</b> + tasta din stânga lui <b>Enter</b></td></tr>
+  <tr><td><code>/</code></td><td>tasta din stânga lui <b>Shift</b>-ul din dreapta. Pentru un comentariu o apeși de două ori: <code>//</code></td></tr>
+  <tr><td><code>_</code></td><td><b>Shift</b> + tasta din dreapta lui <b>0</b></td></tr>
+  <tr><td><code>!</code> și <code>&amp;</code></td><td><b>Shift + 1</b> și <b>Shift + 7</b></td></tr>
+  <tr><td><code>|</code></td><td><b>Shift</b> + tasta pe care e desenat <code>\</code> (de obicei lângă Enter)</td></tr>
+ </tbody></table>
+ <div class="box warn"><span class="t">Ghilimelele românești nu merg în cod</span>În cod se folosesc doar ghilimelele drepte <code>"</code> de pe tastatură. Ghilimelele românești „ ” (cele pe care le pune singur Word-ul) dau eroare. De aceea nu scrie niciodată cod în Word: scrie-l direct în editor.</div>
+
+ <h3>4. Metoda detectivului: ce faci când nu merge</h3>
+ <ol class="steps">
+  <li><b>Citește mesajul.</b> Editorul scrie greșeala jos, de obicei cu roșu, împreună cu numărul rândului.</li>
+  <li><b>Compară cu tutorialul</b>, rând cu rând: lipsește un <code>;</code>? O acoladă? O literă mare?</li>
+  <li><b>Copiază din nou</b> codul din tutorial (Ctrl + A, Delete, Ctrl + V). Dacă acum merge, greșeala era în codul tău, iar acum știi unde să te uiți.</li>
+  <li><b>Schimbă un singur lucru o dată</b> și încearcă din nou. Așa afli exact ce a ajutat.</li>
+  <li>Dacă tot nu merge, cere ajutor și deschide capitolul <a href="#depanare">„Când ceva nu merge”</a>.</li>
+ </ol>
+
+ <div class="box wk"><span class="t">Exercițiu, pas cu pas</span>
+ <ol>
+  <li>Deschide <a href="https://wokwi.com/projects/new/arduino-uno">un proiect nou cu Arduino Uno</a>. Se deschide o filă nouă. Așteaptă să apară codul în stânga.</li>
+  <li>Întoarce-te în fila tutorialului și apasă <b>Copiază</b> la codul de mai jos.</li>
+  <li>În Wokwi: click în zona cu cod, <b>Ctrl + A</b>, <b>Delete</b>, <b>Ctrl + V</b>.</li>
+  <li>Dă click la finalul ultimului rând, apasă <b>Enter</b> și scrie tu, cu tastatura: <code>// Am scris singura: { } ( ) ; = &lt; &gt;</code></li>
+  <li><b>Verifică:</b> rândul tău e gri, ca un comentariu. Dacă e altfel colorat, ai uitat unul dintre cele două <code>/</code>.</li>
+ </ol>
+ <pre><code>// Acesta este primul meu cod lipit!
+void setup() {
+}
+
+void loop() {
+}</code></pre></div>
+
+ <div class="sum"><b>Pe scurt</b><ul><li>Linkurile din tutorial se deschid într-o filă nouă; treci între file cu Ctrl + Tab.</li><li>Ca să înlocuiești codul din editor: Copiază → click în editor → Ctrl + A → Delete → Ctrl + V.</li><li>Ctrl + Z anulează ultima greșeală.</li><li>Pentru semnele din cod, pune tastatura pe ENG (tasta Windows + Space).</li></ul></div>
+ <div class="quiz"><h3>Quiz: trucurile programatorului</h3>
+  <div class="q" data-a="1"><p>Ce face <b>Ctrl + Z</b>?</p><ol><li>Închide fereastra</li><li>Anulează ultima schimbare</li><li>Pornește simularea</li></ol><div class="why">Ctrl + Z este butonul de „înapoi” pentru greșeli.</div></div>
+  <div class="q" data-a="2"><p>Vrei să înlocuiești codul vechi din editor cu cel din tutorial. Care e ordinea corectă?</p><ol><li>Ctrl + V, apoi Ctrl + A, apoi Copiază</li><li>Delete, apoi Copiază</li><li>Copiază în tutorial → click în editor → Ctrl + A → Delete → Ctrl + V</li></ol><div class="why">Întâi copiezi, apoi selectezi și ștergi codul vechi, apoi lipești.</div></div>
+  <div class="q" data-a="0"><p>Pe tastatura pusă pe engleză, cum scrii acolada <code>{</code>?</p><ol><li>Shift + tasta din dreapta lui P</li><li>Tasta din dreapta lui L</li><li>Shift + 9</li></ol><div class="why">Tasta din dreapta lui P are [ și {. Cu Shift scrie {.</div></div>
+  <div class="q" data-a="1"><p>Ce ghilimele folosești în cod?</p><ol><li>Ghilimelele românești „ ”</li><li>Ghilimelele drepte " de pe tastatură</li><li>Oricare</li></ol><div class="why">Editorul înțelege doar ghilimelele drepte.</div></div>
  </div>
 </section>
 
@@ -1067,31 +1130,129 @@ void loop() {
 <section class="lesson" id="wokwi" data-t="Simulatorul Wokwi" data-p="Partea 2 · Programare și Wokwi">
  <p class="kicker">Partea 2 · Lecția 3</p>
  <h2>Wokwi, laboratorul tău virtual</h2>
- <p class="lead">Wokwi este un simulator: o placă Arduino desenată în browser, care rulează exact codul tău. Poți adăuga LED-uri, butoane, senzori și fire virtuale. Dacă greșești, nu se arde nimic!</p>
- <h3>Cum pornești</h3>
+ <div class="goals"><b>În lecția asta afli:</b><ul><li>ce vezi pe ecran în Wokwi și la ce folosește fiecare buton</li><li>cum adaugi, muți, rotești și ștergi piese</li><li>cum schimbi culoarea unui LED și valoarea unui rezistor</li><li>cum tragi fire și cum pornești simularea</li></ul></div>
+ <p class="lead">Wokwi este un simulator: o placă Arduino desenată în browser, care rulează exact codul tău. Poți adăuga LED-uri, butoane, senzori și fire virtuale. Dacă greșești, nu se arde nimic! Nu se instalează nimic și nu ai nevoie de cont ca să exersezi.</p>
+ <h3>Deschide Wokwi</h3>
  <ol class="steps">
-  <li>Mergi la <a href="https://wokwi.com">wokwi.com</a>. La secțiunea „Start from scratch”, alege <b>Arduino Uno</b>. (Sau direct: <a href="https://wokwi.com/projects/new/arduino-uno">wokwi.com/projects/new/arduino-uno</a>.)</li>
-  <li>În stânga vezi codul (fila <b>sketch.ino</b>). În dreapta vezi placa.</li>
-  <li>Ca să-ți salvezi proiectele, ai nevoie de cont (gratuit, cu ajutorul unui adult). Fără cont poți exersa, dar proiectul nu se păstrează.</li>
+  <li>Dă click aici: <a href="https://wokwi.com/projects/new/arduino-uno">un proiect nou cu Arduino Uno</a>. Se deschide o filă nouă.</li>
+  <li>Așteaptă câteva secunde, până apare codul în partea stângă.</li>
+  <li><b>Verifică:</b> în stânga, pe fond negru, codul începe cu <code>void setup() {</code>. În dreapta e o placă Arduino albastră. Ecranul arată ca în desenul de mai jos.</li>
  </ol>
- <h3>Ce poți face în Wokwi</h3>
- <table class="stack"><thead><tr><th>Vreau să…</th><th>Cum fac</th></tr></thead><tbody>
-  <tr><td>Adaug o piesă</td><td>Butonul albastru <b>+</b> deasupra plăcii. Scrii numele în engleză: „LED”, „Resistor”, „Pushbutton”, „Potentiometer”.</td></tr>
-  <tr><td>Trag un fir</td><td>Click pe capătul unui pin (apare un cerculeț verde), apoi click pe pinul unde vrei să ajungă. Dacă dai click în spațiu gol pe drum, firul face un colț.</td></tr>
-  <tr><td>Schimb culoarea firului</td><td>Click pe fir, apoi alegi culoarea. Folosește regula: roșu = 5V, negru = GND.</td></tr>
-  <tr><td>Rotesc o piesă</td><td>Click pe piesă și apeși tasta <b>R</b>.</td></tr>
-  <tr><td>Șterg ceva</td><td>Click pe el și apeși <b>Delete</b>.</td></tr>
-  <tr><td>Schimb valoarea unui rezistor sau culoarea unui LED</td><td>Click pe piesă: apare o fereastră mică cu proprietăți.</td></tr>
-  <tr><td>Aflu numele unui pin</td><td>Ține mouse-ul deasupra pinului. Apare numele (de exemplu „A” pentru anodul LED-ului).</td></tr>
-  <tr><td>Pornesc simularea</td><td>Butonul verde <b>▶</b>. Oprești cu ■.</td></tr>
-  <tr><td>Apăs un buton sau rotesc potențiometrul</td><td>În timpul simulării, dai click pe buton sau tragi de potențiometru cu mouse-ul.</td></tr>
+ <figure class="fig"><svg viewBox="0 0 640 330" width="640" role="img" aria-label="Desen simplificat al ecranului Wokwi, cu zonele numerotate de la 1 la 7">
+ <rect width="640" height="330" rx="10" fill="#333"/>
+ <rect width="640" height="40" rx="10" fill="#151515"/><rect y="30" width="640" height="10" fill="#151515"/>
+ <text x="16" y="27" font-size="18" font-weight="800" fill="#fff">WOKWI</text>
+ <rect x="118" y="8" width="76" height="24" rx="4" fill="#2f6fd6"/><text x="156" y="25" font-size="12" text-anchor="middle" fill="#fff" font-weight="800">SAVE</text>
+ <rect x="202" y="8" width="76" height="24" rx="4" fill="#2f6fd6"/><text x="240" y="25" font-size="12" text-anchor="middle" fill="#fff" font-weight="800">SHARE</text>
+ <rect x="556" y="8" width="72" height="24" rx="4" fill="#2f6fd6"/><text x="592" y="25" font-size="12" text-anchor="middle" fill="#fff" font-weight="800">SIGN IN</text>
+ <rect x="0" y="40" width="300" height="290" fill="#1e1e1e"/>
+ <rect x="0" y="40" width="300" height="50" fill="#e3e3e3"/>
+ <rect x="0" y="40" width="90" height="26" fill="#fff"/>
+ <text x="12" y="58" font-size="13" font-weight="800" fill="#111">sketch.ino</text>
+ <text x="102" y="58" font-size="13" fill="#111">diagram.json</text>
+ <text x="12" y="83" font-size="13" fill="#111">Library Manager ▾</text>
+ <g font-family="JetBrains Mono,Consolas,monospace" font-size="12">
+  <text x="14" y="114" fill="#e8c46a">void setup() {</text>
+  <text x="26" y="132" fill="#8a9a9b">// put your setup code here</text>
+  <text x="14" y="150" fill="#e8c46a">}</text>
+  <text x="14" y="186" fill="#e8c46a">void loop() {</text>
+  <text x="26" y="204" fill="#8a9a9b">// put your main code here</text>
+  <text x="14" y="222" fill="#e8c46a">}</text>
+ </g>
+ <rect x="306" y="44" width="96" height="24" rx="4" fill="#e3e3e3"/><text x="354" y="61" font-size="13" font-weight="800" text-anchor="middle" fill="#111">Simulation</text>
+ <circle cx="334" cy="100" r="17" fill="#3fa34d"/><path d="M328 91 v18 l15 -9z" fill="#fff"/>
+ <circle cx="376" cy="100" r="17" fill="#1f63c6"/><path d="M376 91 v18 M367 100 h18" stroke="#fff" stroke-width="3"/>
+ <circle cx="418" cy="100" r="17" fill="#777"/><circle cx="418" cy="93" r="2" fill="#fff"/><circle cx="418" cy="100" r="2" fill="#fff"/><circle cx="418" cy="107" r="2" fill="#fff"/>
+ <rect x="440" y="190" width="170" height="110" rx="8" fill="#2a6fb0"/>
+ <rect x="430" y="208" width="22" height="26" fill="#aaa"/><rect x="430" y="262" width="18" height="22" fill="#111"/>
+ <rect x="480" y="194" width="120" height="8" fill="#222"/><rect x="500" y="290" width="100" height="7" fill="#222"/>
+ <rect x="510" y="250" width="80" height="16" fill="#222"/>
+ <text x="530" y="236" font-size="14" text-anchor="middle" fill="#fff" font-weight="800">UNO</text>
+ <circle cx="270" cy="150" r="12" fill="#ffc23d" stroke="#111" stroke-width="1.5"/><text x="270" y="155" font-size="14" font-weight="800" text-anchor="middle" fill="#111">1</text><circle cx="198" cy="53" r="12" fill="#ffc23d" stroke="#111" stroke-width="1.5"/><text x="198" y="58" font-size="14" font-weight="800" text-anchor="middle" fill="#111">2</text><circle cx="152" cy="78" r="12" fill="#ffc23d" stroke="#111" stroke-width="1.5"/><text x="152" y="83" font-size="14" font-weight="800" text-anchor="middle" fill="#111">3</text><circle cx="334" cy="133" r="12" fill="#ffc23d" stroke="#111" stroke-width="1.5"/><text x="334" y="138" font-size="14" font-weight="800" text-anchor="middle" fill="#111">4</text><circle cx="376" cy="133" r="12" fill="#ffc23d" stroke="#111" stroke-width="1.5"/><text x="376" y="138" font-size="14" font-weight="800" text-anchor="middle" fill="#111">5</text><circle cx="624" cy="200" r="12" fill="#ffc23d" stroke="#111" stroke-width="1.5"/><text x="624" y="205" font-size="14" font-weight="800" text-anchor="middle" fill="#111">6</text><circle cx="103" cy="20" r="12" fill="#ffc23d" stroke="#111" stroke-width="1.5"/><text x="103" y="25" font-size="14" font-weight="800" text-anchor="middle" fill="#111">7</text>
+</svg><figcaption>Desen simplificat. Pe ecranul tău, culorile și pozițiile pot fi puțin diferite, dar butoanele sunt aceleași.</figcaption></figure>
+ <table class="stack"><thead><tr><th>Nr.</th><th>Ce este</th><th>La ce folosește</th></tr></thead><tbody>
+  <tr><td>1</td><td>Fila <b>sketch.ino</b></td><td>Aici e codul tău. Aici scrii și lipești programele.</td></tr>
+  <tr><td>2</td><td>Fila <b>diagram.json</b></td><td>Wokwi notează aici, singur, piesele și firele. Nu umbla în ea.</td></tr>
+  <tr><td>3</td><td><b>Library Manager</b></td><td>Pentru biblioteci. Îl folosești abia în Partea 3, la senzorul de temperatură.</td></tr>
+  <tr><td>4</td><td>Butonul verde <b>▶</b></td><td>Pornește simularea. Cât timp merge, devine un pătrat <b>■</b>, cu care o oprești.</td></tr>
+  <tr><td>5</td><td>Butonul albastru <b>+</b></td><td>Adaugă piese: LED-uri, rezistori, butoane, senzori.</td></tr>
+  <tr><td>6</td><td>Placa virtuală</td><td>Arduino Uno, la fel ca a ta. Lângă ea pui piesele.</td></tr>
+  <tr><td>7</td><td><b>SAVE</b></td><td>Salvează proiectul, dar doar dacă ai cont (vezi mai jos).</td></tr>
  </tbody></table>
- <div class="box wk"><span class="t">Wokwi vs. realitate</span>În Wokwi nu ai nevoie de breadboard: poți lega firele direct de la placă la piesă. Unele piese din trusa ta nu există în Wokwi (de exemplu senzorul de sol sau cel de sunet). În capitolele lor îți arăt cu ce piesă le „imităm”.</div>
- <div class="box idea"><span class="t">Exercițiu de încălzire</span>Deschide un proiect nou cu Arduino Uno, adaugă un LED și un rezistor, mută-le prin ecran, rotește-le cu R, trage un fir și schimbă-i culoarea. Nu e nevoie să funcționeze încă, doar te obișnuiești cu butoanele.</div>
+ <p>Butonul gri cu trei puncte (⋮), de lângă +, are opțiuni în plus. Deocamdată nu ai nevoie de el.</p>
+
+ <h3>Antrenament: fă exact pașii ăștia</h3>
+ <p>Nu construim încă nimic care să funcționeze. Doar înveți butoanele, ca la un joc nou. Fă pașii în ordine, fără grabă.</p>
+ <h4>A. Adaugă un LED</h4>
+ <ol class="steps">
+  <li>Apasă butonul albastru <b>+</b>. Se deschide o listă de piese, cu o căsuță de căutare sus.</li>
+  <li>Prima piesă din listă, la „Basic”, este <b>LED</b>. Dă click pe ea. (Dacă n-o vezi, scrie „LED” în căsuța de căutare.)</li>
+  <li>Lista se închide, iar LED-ul apare <b>mic, în colțul din stânga sus</b> al zonei cu placa. Uită-te atent: e un LED roșu mititel.</li>
+ </ol>
+ <h4>B. Mută și mărește</h4>
+ <ol class="steps">
+  <li>Pune mouse-ul pe corpul LED-ului, <b>ține apăsat butonul din stânga</b> al mouse-ului și trage LED-ul deasupra plăcii. Apoi dă drumul.</li>
+  <li>Totul e prea mic? Ține mouse-ul deasupra plăcii și <b>rotește rotița mouse-ului</b>: imaginea se mărește sau se micșorează.</li>
+  <li>Ca să muți toată imaginea, ține apăsat click pe un loc gol (fără piese) și trage.</li>
+ </ol>
+ <h4>C. Schimbă culoarea, rotește, șterge</h4>
+ <ol class="steps">
+  <li>Dă <b>un click</b> pe LED. Sus apare un panou cu pătrățele colorate, numerotate de la 0 la 9.</li>
+  <li>Click pe pătrățelul <b>galben</b> (numărul 3): LED-ul devine galben. Roșul este 0, verdele este 1.</li>
+  <li>Pe al doilea rând al panoului ai: săgeata rotundă, care <b>rotește</b> piesa, două pătrate, care fac o <b>copie</b>, și coșul de gunoi, care o <b>șterge</b>. Scurtături: tasta <b>R</b> rotește piesa selectată, tasta <b>Delete</b> o șterge.</li>
+  <li>Închide panoul cu <b>X</b> sau dând click pe un loc gol.</li>
+ </ol>
+ <h4>D. Adaugă un rezistor și schimbă-i valoarea</h4>
+ <ol class="steps">
+  <li><b>+</b> → <b>Resistor</b>. Apare și el în colțul din stânga sus. Trage-l lângă LED.</li>
+  <li>Dă click pe rezistor. În panou vezi căsuța <b>Resistance</b> (rezistența), în care scrie <b>1k</b>.</li>
+  <li>Dă click în căsuță, șterge „1k” și scrie <b>220</b>. Gata: rezistorul are acum 220 Ω, ca cel din trusa ta.</li>
+ </ol>
+ <h4>E. Află numele pinilor</h4>
+ <ol class="steps">
+  <li>Ține mouse-ul nemișcat deasupra capătului unui picior al LED-ului. Apare o etichetă mică: <b>A</b> (anodul, plusul, piciorul îndoit) sau <b>C</b> (catodul, minusul).</li>
+  <li>Fă la fel deasupra pinilor plăcii: vei vedea „13”, „12”, „5V”, iar la pinii de minus o etichetă care începe cu „GND”. Așa nu te încurci niciodată.</li>
+ </ol>
+ <h4>F. Trage un fir</h4>
+ <ol class="steps">
+  <li>Dă <b>un click</b> (nu ține apăsat) pe capătul piciorului <b>A</b> al LED-ului. Din el pornește un fir care îți urmărește mouse-ul.</li>
+  <li>Du mouse-ul până la pinul <b>13</b> al plăcii (verifică eticheta) și dă click pe el. Firul s-a lipit!</li>
+  <li>Vrei ca firul să facă un colț? Pe drum, dă click pe un loc gol: acolo face cot.</li>
+  <li>Ai pornit un fir din greșeală? Apasă <b>Esc</b> și dispare.</li>
+  <li>Click pe un fir gata făcut îl selectează: îi poți schimba culoarea din panou sau îl poți șterge cu <b>Delete</b>. Folosește regula: roșu = 5V, negru = GND.</li>
+ </ol>
+ <h4>G. Pornește și oprește simularea</h4>
+ <ol class="steps">
+  <li>Apasă butonul verde <b>▶</b>. Prima dată durează câteva secunde, pentru că Wokwi traduce codul pentru placă (îl „compilează”). Apoi placa virtuală pornește.</li>
+  <li>Codul de acum e gol, deci placa nu face nimic. E normal!</li>
+  <li>Apasă <b>■</b> ca s-o oprești.</li>
+ </ol>
+ <div class="box warn"><span class="t">Regula de aur a simulatorului</span>Când schimbi codul sau piesele, oprește simularea (<b>■</b>) și pornește-o din nou (<b>▶</b>). Abia atunci placa virtuală folosește ce ai schimbat.</div>
+
+ <h3>Cum îți păstrezi munca</h3>
+ <ul>
+  <li><b>Fără cont:</b> poți exersa cât vrei, dar când închizi fila proiectul se pierde. Nu e grav: codul îl ai mereu în tutorial, iar piesele le adaugi din nou în câteva minute.</li>
+  <li><b>Cu cont</b> (gratuit, făcut împreună cu un adult, din butonul <b>SIGN IN</b> din dreapta sus): apeși <b>SAVE</b> și proiectul rămâne salvat. Data viitoare îl găsești în lista proiectelor tale, după ce intri în cont.</li>
+ </ul>
+
+ <h3>Dacă ceva nu merge</h3>
+ <table class="stack"><thead><tr><th>Problema</th><th>Ce faci</th></tr></thead><tbody>
+  <tr><td>Nu găsesc piesa pe care am adăugat-o</td><td>E mică, în colțul din stânga sus al zonei cu placa. Rotește rotița mouse-ului ca să mărești.</td></tr>
+  <tr><td>Am șters o piesă din greșeală</td><td>O adaugi din nou cu <b>+</b>. Firele ei le tragi din nou.</td></tr>
+  <tr><td>Firul se duce unde nu vreau</td><td>Apasă <b>Esc</b>. Dacă firul e deja lipit, click pe el și apoi <b>Delete</b>.</td></tr>
+  <tr><td>Apăs ▶ și apare un mesaj cu roșu</td><td>Codul are o greșeală. Citește mesajul (arată și rândul) și folosește <a href="#tastatura">metoda detectivului</a>.</td></tr>
+  <tr><td>Am schimbat codul, dar placa face ce făcea înainte</td><td>Oprește (<b>■</b>) și pornește din nou (<b>▶</b>).</td></tr>
+ </tbody></table>
+ <div class="box wk"><span class="t">Wokwi și realitatea</span>În Wokwi nu ai nevoie de breadboard: legi firele direct de la placă la piesă. Unele piese din trusa ta nu există în Wokwi (de exemplu senzorul de sol sau cel de sunet). În capitolele lor îți arăt cu ce piesă le „imităm”.</div>
+ <div class="sum"><b>Pe scurt</b><ul><li>Codul e în fila sketch.ino; piesele se adaugă cu +; simularea pornește cu ▶ și se oprește cu ■.</li><li>Click pe o piesă = panoul ei (culoare, valoare, rotire, ștergere).</li><li>Fir: click pe un pin, apoi click pe celălalt pin. Esc anulează.</li><li>După orice schimbare: ■, apoi ▶.</li></ul></div>
  <div class="quiz"><h3>Quiz: Wokwi</h3>
   <div class="q" data-a="1"><p>Ce face butonul verde ▶ din Wokwi?</p><ol><li>Salvează proiectul</li><li>Pornește simularea</li><li>Adaugă o piesă</li></ol><div class="why">Cu ▶ pornește placa virtuală, care rulează codul tău.</div></div>
   <div class="q" data-a="2"><p>Cum rotești o piesă în Wokwi?</p><ol><li>Cu Delete</li><li>Nu se poate</li><li>O selectezi și apeși R</li></ol><div class="why">R vine de la „rotate”, adică „a roti”.</div></div>
   <div class="q" data-a="0"><p>Care e marele avantaj al simulatorului?</p><ol><li>Poți încerca orice fără să strici piese</li><li>LED-urile sunt mai luminoase</li><li>Nu trebuie să scrii cod</li></ol><div class="why">Greșelile din simulator nu costă nimic. De aceea testăm întâi acolo.</div></div>
+   <div class="q" data-a="0"><p>Unde apare o piesă pe care tocmai ai adăugat-o cu +?</p><ol><li>Mică, în colțul din stânga sus al zonei cu placa</li><li>Peste placă, în mijloc</li><li>În zona cu cod</li></ol><div class="why">Piesele noi apar în colțul din stânga sus. De acolo le tragi unde vrei.</div></div>
+  <div class="q" data-a="2"><p>Ai schimbat codul în timp ce simularea mergea. Ce faci ca placa virtuală să-l folosească?</p><ol><li>Nimic, se schimbă singur</li><li>Închizi fila</li><li>Oprești cu ■ și pornești din nou cu ▶</li></ol><div class="why">Placa virtuală folosește codul nou doar după ce repornești simularea.</div></div>
+  <div class="q" data-a="1"><p>Cum afli care picior al LED-ului este anodul?</p><ol><li>Nu se poate afla</li><li>Ții mouse-ul deasupra piciorului: apare eticheta A</li><li>Apeși R</li></ol><div class="why">Eticheta A = anod (+), C = catod (−).</div></div>
+  <div class="q" data-a="0"><p>Cum faci un rezistor de 220 Ω în Wokwi?</p><ol><li>Click pe rezistor și scrii 220 în căsuța Resistance</li><li>Adaugi 220 de rezistori</li><li>Nu se poate</li></ol><div class="why">Rezistorul nou are 1k. Valoarea se schimbă din panoul lui.</div></div>
  </div>
 </section>
 
@@ -1126,19 +1287,25 @@ void loop() {
   <li><b>De ce două <code>delay</code>-uri?</b> Placa e foarte rapidă. Fără al doilea <code>delay</code>, LED-ul ar sta stins doar o milionime de secundă, până când <code>loop()</code> o ia de la capăt și îl aprinde iar. Ochiul tău l-ar vedea mereu aprins.</li>
  </ul>
  <details class="think"><summary>Cum faci LED-ul să clipească de două ori mai repede?</summary><p>Înjumătățești pauzele: <code>delay(500);</code> în ambele locuri. 500 ms = o jumătate de secundă.</p></details>
- <h3>Pasul 1: în Wokwi</h3>
+ <h3>Fă și tu, pas cu pas (în Wokwi)</h3>
  <ol class="steps">
-  <li>Deschide <a href="https://wokwi.com/projects/new/arduino-uno">un proiect Arduino Uno nou</a>.</li>
-  <li>Șterge tot ce e în sketch.ino și scrie (sau copiază) codul de mai sus.</li>
-  <li>Apasă ▶. Uită-te la LED-ul mic, galben, de lângă pinul 13 de pe placa desenată: clipește!</li>
+  <li>Deschide <a href="https://wokwi.com/projects/new/arduino-uno">un proiect nou cu Arduino Uno</a> (se deschide într-o filă nouă). Așteaptă să apară codul în stânga.</li>
+  <li>Întoarce-te în tutorial și apasă butonul <b>Copiază</b> din colțul codului Blink de mai sus.</li>
+  <li>Mergi în fila Wokwi și dă click în zona cu cod, în stânga.</li>
+  <li>Apasă <b>Ctrl + A</b>, apoi <b>Delete</b>: codul vechi dispare.</li>
+  <li>Apasă <b>Ctrl + V</b>: apare codul Blink. <b>Verifică:</b> primul rând este <code>// Programul Blink: LED-ul L clipește</code>, iar ultimul este <code>}</code>.</li>
+  <li>Apasă butonul verde <b>▶</b> și așteaptă câteva secunde.</li>
+  <li>Uită-te pe placa desenată, aproape de pinul 13: lângă litera <b>L</b> e un LED mic, galben. El se aprinde și se stinge o dată pe secundă. Primul tău program merge!</li>
+  <li>Apasă <b>■</b> ca să oprești.</li>
  </ol>
- <h3>Pasul 2: pe placa adevărată</h3>
- <ol class="steps">
-  <li>Copiază codul în Arduino Cloud Editor.</li>
-  <li>Conectează placa prin USB și alege Arduino UNO și portul.</li>
-  <li>Apasă Upload. LED-ul L de pe placa ta clipește o dată pe secundă. Felicitări, ești programatoare!</li>
- </ol>
+ <table class="stack"><thead><tr><th>Dacă vezi asta…</th><th>…fă asta</th></tr></thead><tbody>
+  <tr><td>Un mesaj cu roșu, după ▶</td><td>S-a stricat ceva la copiere. Cel mai simplu: Ctrl + A, Delete și lipește din nou codul din tutorial.</td></tr>
+  <tr><td>Codul apare de două ori</td><td>Ai lipit fără să ștergi codul vechi. Ctrl + A, Delete, Ctrl + V.</td></tr>
+  <tr><td>Nu clipește nimic</td><td>Ai apăsat ▶? Te uiți la LED-ul potrivit, cel mic de lângă litera L?</td></tr>
+ </tbody></table>
+ <p>În lecția următoare trimiți același program pe <b>placa ta adevărată</b>.</p>
  <div class="box idea"><span class="t">Provocări</span>
+ <p style="margin:0 0 6px">La fiecare provocare: oprești simularea (■), schimbi numerele din <code>delay()</code>, pornești din nou (▶).</p>
   <ol>
    <li>Fă LED-ul să clipească de două ori mai repede. (Indiciu: ce număr schimbi?)</li>
    <li>Fă-l să stea aprins mult (2 secunde) și stins puțin (0,2 secunde).</li>
@@ -1155,9 +1322,108 @@ void loop() {
  </div>
 </section>
 
+<!-- ============ CLOUD EDITOR ============ -->
+<section class="lesson" id="cloud-editor" data-t="Programul pe placa adevărată" data-p="Partea 2 · Programare și Wokwi">
+ <p class="kicker">Partea 2 · Lecția 5</p>
+ <h2>Arduino Cloud Editor: programul pe placa ta adevărată</h2>
+ <div class="goals"><b>În lecția asta afli:</b><ul><li>ce trebuie pregătit o singură dată, împreună cu un adult</li><li>ce face fiecare buton din editor</li><li>cum trimiți programul Blink pe placa ta, pas cu pas</li><li>ce faci dacă placa nu e găsită</li></ul></div>
+ <p class="lead">Wokwi rulează codul pe o placă desenată. Ca să ruleze pe placa ta adevărată, programul trebuie trimis prin cablul USB. Pentru asta folosim <b>Arduino Cloud Editor</b>, editorul oficial Arduino, care merge în browser (Chrome sau Edge).</p>
+
+ <h3>Partea A: pregătirea, o singură dată, cu un adult</h3>
+ <ol class="steps">
+  <li><b>Contul.</b> Un adult deschide <a href="https://app.arduino.cc/sketches">app.arduino.cc</a> și face un cont gratuit.</li>
+  <li><b>Arduino Cloud Agent.</b> Este un program mic, de la Arduino, care îi dă voie browserului să trimită programe pe placă prin USB. Când editorul nu găsește agentul, afișează un mesaj cu link de descărcare. Adultul îl instalează o singură dată. După instalare, lângă ceasul din dreapta jos apare o iconiță Arduino: înseamnă că agentul merge.</li>
+  <li><b>Driverul plăcii, doar dacă e nevoie.</b> De obicei Windows recunoaște singur placa. Dacă nu, vezi <a href="#parinti">Ghidul pentru părinți</a>.</li>
+ </ol>
+
+ <h3>Partea B: cum arată editorul</h3>
+ <figure class="fig"><svg viewBox="0 0 640 330" width="640" role="img" aria-label="Desen simplificat al editorului Arduino Cloud, cu zonele numerotate de la 1 la 8">
+ <rect width="640" height="330" rx="10" fill="#fff" stroke="#c9d4d4"/>
+ <rect width="44" height="330" rx="10" fill="#17393b"/><rect x="34" width="10" height="330" fill="#17393b"/>
+ <rect x="12" y="62" width="20" height="20" rx="4" fill="#6fb7b9"/><rect x="12" y="96" width="20" height="20" rx="4" fill="#6fb7b9"/><rect x="12" y="130" width="20" height="20" rx="4" fill="#6fb7b9"/><rect x="12" y="164" width="20" height="20" rx="4" fill="#6fb7b9"/><rect x="12" y="198" width="20" height="20" rx="4" fill="#6fb7b9"/>
+ <rect x="44" width="596" height="48" fill="#f2f5f5"/>
+ <circle cx="76" cy="24" r="15" fill="#008184"/><path d="M69 24 l5 5 l9 -10" stroke="#fff" stroke-width="3" fill="none"/>
+ <circle cx="114" cy="24" r="15" fill="#008184"/><path d="M106 24 h14 M115 18 l6 6 l-6 6" stroke="#fff" stroke-width="3" fill="none"/>
+ <rect x="140" y="11" width="200" height="26" rx="4" fill="#fff" stroke="#9fb3b3"/><text x="150" y="29" font-size="13" fill="#111">Arduino UNO · COM3</text><text x="326" y="29" font-size="12" fill="#555">▾</text>
+ <rect x="500" y="11" width="124" height="26" rx="4" fill="#fff" stroke="#9fb3b3"/><text x="562" y="29" font-size="12" text-anchor="middle" fill="#111">Serial Monitor</text>
+ <rect x="44" y="48" width="596" height="30" fill="#e6eded"/><rect x="50" y="52" width="140" height="26" fill="#fff"/><text x="60" y="70" font-size="13" fill="#111" font-weight="700">blink_placa.ino</text>
+ <g font-family="JetBrains Mono,Consolas,monospace" font-size="12" fill="#1a1a1a">
+  <text x="60" y="102" fill="#999">1</text><text x="84" y="102">void setup() {</text>
+  <text x="60" y="120" fill="#999">2</text><text x="100" y="120">pinMode(LED_BUILTIN, OUTPUT);</text>
+  <text x="60" y="138" fill="#999">3</text><text x="84" y="138">}</text>
+  <text x="60" y="156" fill="#999">4</text>
+  <text x="60" y="174" fill="#999">5</text><text x="84" y="174">void loop() {</text>
+  <text x="60" y="192" fill="#999">6</text><text x="100" y="192">digitalWrite(LED_BUILTIN, HIGH);</text>
+  <text x="60" y="210" fill="#999">7</text><text x="100" y="210">delay(200);</text>
+ </g>
+ <rect x="44" y="232" width="596" height="98" fill="#111"/><rect x="44" y="232" width="596" height="22" fill="#2b2b2b"/><text x="56" y="248" font-size="12" fill="#ddd" font-weight="700">Console</text>
+ <g font-family="JetBrains Mono,Consolas,monospace" font-size="12"><text x="56" y="276" fill="#cfcfcf">Sketch uses 924 bytes (2%) of program storage space.</text><text x="56" y="296" fill="#8fe08f">Success!</text></g>
+ <circle cx="92" cy="10" r="10" fill="#ffc23d" stroke="#111" stroke-width="1.5"/><text x="92" y="15" font-size="12" font-weight="800" text-anchor="middle" fill="#111">1</text><circle cx="130" cy="10" r="10" fill="#ffc23d" stroke="#111" stroke-width="1.5"/><text x="130" y="15" font-size="12" font-weight="800" text-anchor="middle" fill="#111">2</text><circle cx="354" cy="24" r="10" fill="#ffc23d" stroke="#111" stroke-width="1.5"/><text x="354" y="29" font-size="12" font-weight="800" text-anchor="middle" fill="#111">3</text><circle cx="204" cy="64" r="10" fill="#ffc23d" stroke="#111" stroke-width="1.5"/><text x="204" y="69" font-size="12" font-weight="800" text-anchor="middle" fill="#111">4</text><circle cx="610" cy="150" r="10" fill="#ffc23d" stroke="#111" stroke-width="1.5"/><text x="610" y="155" font-size="12" font-weight="800" text-anchor="middle" fill="#111">5</text><circle cx="488" cy="24" r="10" fill="#ffc23d" stroke="#111" stroke-width="1.5"/><text x="488" y="29" font-size="12" font-weight="800" text-anchor="middle" fill="#111">6</text><circle cx="612" cy="243" r="10" fill="#ffc23d" stroke="#111" stroke-width="1.5"/><text x="612" y="248" font-size="12" font-weight="800" text-anchor="middle" fill="#111">7</text><circle cx="22" cy="250" r="10" fill="#ffc23d" stroke="#111" stroke-width="1.5"/><text x="22" y="255" font-size="12" font-weight="800" text-anchor="middle" fill="#111">8</text>
+</svg><figcaption>Desen simplificat al editorului. Pe ecranul tău poate arăta puțin altfel, dar zonele sunt aceleași.</figcaption></figure>
+ <table class="stack"><thead><tr><th>Nr.</th><th>Ce este</th><th>La ce folosește</th></tr></thead><tbody>
+  <tr><td>1</td><td>Butonul <b>✓ Verify</b></td><td>Verifică programul și îl traduce pentru placă, fără să-l trimită. Bun ca să prinzi greșelile.</td></tr>
+  <tr><td>2</td><td>Butonul <b>→ Upload</b></td><td>Verifică, traduce și <b>trimite</b> programul pe placă.</td></tr>
+  <tr><td>3</td><td>Meniul plăcii</td><td>Aici alegi placa (Arduino UNO) și portul ei (de exemplu COM3).</td></tr>
+  <tr><td>4</td><td>Numele programului</td><td>Fișierul tău, cu terminația <b>.ino</b>.</td></tr>
+  <tr><td>5</td><td>Zona cu cod</td><td>Aici scrii și lipești programul. Rândurile sunt numerotate în stânga.</td></tr>
+  <tr><td>6</td><td><b>Serial Monitor</b></td><td>Deschide fereastra cu mesajele trimise de placă (lecția <a href="#serial">Serial Monitor</a>).</td></tr>
+  <tr><td>7</td><td>Consola</td><td>Jos, pe negru. Aici editorul scrie ce face: progresul, mesajul de reușită sau greșelile.</td></tr>
+  <tr><td>8</td><td>Bara din stânga</td><td>Fișiere, exemple, biblioteci (Libraries, în Partea 3) și setări.</td></tr>
+ </tbody></table>
+
+ <h3>Partea C: Blink pe placa ta, pas cu pas</h3>
+ <h4>1. Creează un program nou</h4>
+ <ol class="steps">
+  <li>Deschide <a href="https://app.arduino.cc/sketches">app.arduino.cc/sketches</a> și intră în cont. Vezi lista programelor tale (la început e goală).</li>
+  <li>Apasă butonul <b>CREATE</b> și alege <b>New Sketch</b> (program nou). Se deschide editorul, cu un program gol care are deja <code>setup()</code> și <code>loop()</code>.</li>
+  <li>Click pe numele programului (ceva de genul „sketch_dec26a”), scrie <code>blink_placa</code> și apasă <b>Enter</b>. Programele se salvează singure, în cont.</li>
+ </ol>
+ <h4>2. Pune codul Blink, cu o mică schimbare</h4>
+ <ol class="steps">
+  <li>Copiază codul din <a href="#blink">lecția Blink</a> (butonul Copiază). În editor: click în zona cu cod, <b>Ctrl + A</b>, <b>Delete</b>, <b>Ctrl + V</b>.</li>
+  <li>Schimbă <b>ambele</b> <code>delay(1000);</code> în <code>delay(200);</code>. De ce? Multe plăci vin din fabrică cu Blink deja încărcat, care clipește o dată pe secundă. Dacă după încărcare LED-ul clipește <b>repede</b>, știi sigur că rulează programul <b>tău</b>.</li>
+  <li>Apasă <b>✓ Verify</b>. Jos, în consolă, apar câteva rânduri și la final un mesaj de reușită (cu „Success” sau „Done”). Dacă apare o greșeală, folosește <a href="#tastatura">metoda detectivului</a>.</li>
+ </ol>
+ <h4>3. Conectează placa</h4>
+ <ol class="steps">
+  <li>Leagă placa la calculator cu cablul USB din trusă. Pe placă se aprinde LED-ul <b>ON</b>.</li>
+  <li>Dă click pe meniul plăcii, sus, lângă butoanele ✓ și →. Agentul găsește placa și o arată în listă, împreună cu portul ei (de exemplu COM3).</li>
+  <li>Alege-o. Dacă apare ca placă necunoscută („Unknown”), din cauza cipului CH340, caută în listă <b>Arduino UNO</b> și alege-l, împreună cu portul COM. (Ce e un port COM: vezi caseta de mai jos.)</li>
+  <li><b>Verifică:</b> în meniul de sus scrie acum <b>Arduino UNO</b> și portul.</li>
+ </ol>
+ <div class="box idea"><span class="t">Ce înseamnă „COM3”?</span>Calculatorul dă un nume fiecărui aparat care „vorbește” cu el prin USB, cum face placa ta: COM3, COM4 și așa mai departe. Numărul nu contează. Contează să-l alegi pe cel care apare când conectezi placa (și dispare când o scoți): așa îl recunoști.</div>
+ <h4>4. Trimite programul</h4>
+ <ol class="steps">
+  <li>Apasă <b>→ Upload</b>.</li>
+  <li>Urmărește consola: întâi editorul verifică programul, apoi îl trimite. Pe placă, LED-urile <b>TX</b> și <b>RX</b> clipesc foarte repede câteva secunde: pe acolo trece programul.</li>
+  <li>La final apare mesajul de reușită, iar LED-ul <b>L</b> de pe placa ta clipește repede, de câteva ori pe secundă. Felicitări, ești programatoare!</li>
+  <li>Scoate cablul și pune-l la loc: LED-ul începe din nou să clipească repede. Programul a rămas în memoria plăcii.</li>
+ </ol>
+ <h3>Dacă ceva nu merge</h3>
+ <table class="stack"><thead><tr><th>Ce se întâmplă</th><th>Ce faci</th></tr></thead><tbody>
+  <tr><td>Editorul spune că nu găsește agentul (Cloud Agent)</td><td>Agentul nu e pornit sau nu e instalat. Caută iconița Arduino lângă ceas. Dacă nu e acolo, roagă un adult să-l pornească (<a href="#parinti">Ghidul pentru părinți</a>).</td></tr>
+  <tr><td>Placa nu apare deloc în meniu</td><td>Scoate cablul și pune-l la loc. Încearcă alt port USB al calculatorului. Unele cabluri doar încarcă telefonul și nu transmit date: folosește cablul din trusă.</td></tr>
+  <tr><td>Placa apare ca „Unknown”</td><td>E normal pentru placa ta. Alege manual <b>Arduino UNO</b>.</td></tr>
+  <tr><td>Upload se oprește cu o eroare</td><td>Verifică dacă ai ales Arduino UNO și portul corect. Închide Serial Monitor, dacă e deschis. Scoate orice fir pus pe pinii 0 și 1. Apoi încearcă din nou.</td></tr>
+  <tr><td>LED-ul L clipește tot o dată pe secundă</td><td>Programul tău n-a ajuns pe placă (acela e programul din fabrică). Caută mesajul de eroare în consolă.</td></tr>
+ </tbody></table>
+ <h3>Serial Monitor în editor</h3>
+ <p>Când un program trimite mesaje (vei învăța în lecția <a href="#serial">Serial Monitor</a>), apeși butonul <b>Serial Monitor</b> din dreapta sus. Se deschide o fereastră nouă cu mesajele plăcii. Viteza (baud) trebuie să fie <b>9600</b>, la fel ca în cod; de obicei e deja aleasă.</p>
+ <div class="box idea"><span class="t">Strategia noastră, de acum încolo</span>Întâi testezi în <b>Wokwi</b>, unde nu poți strica nimic. Când merge acolo, construiești montajul cu piesele adevărate și trimiți același cod cu Cloud Editor.</div>
+ <div class="sum"><b>Pe scurt</b><ul><li>O singură dată, cu un adult: contul și Arduino Cloud Agent.</li><li>CREATE → New Sketch, lipești codul, ✓ Verify.</li><li>Conectezi placa, alegi Arduino UNO și portul, apoi → Upload.</li><li>Mesajele editorului apar jos, în consolă.</li></ul></div>
+ <div class="quiz"><h3>Quiz: placa adevărată</h3>
+  <div class="q" data-a="0"><p>Ce face butonul Verify (✓)?</p><ol><li>Verifică dacă programul e scris corect</li><li>Șterge programul</li><li>Aprinde LED-ul</li></ol><div class="why">Verify caută greșeli și pregătește programul pentru placă, fără să-l trimită.</div></div>
+  <div class="q" data-a="2"><p>Ce placă alegi în selector pentru placa ta?</p><ol><li>Arduino Mega</li><li>ESP32</li><li>Arduino UNO</li></ol><div class="why">Placa ta este compatibilă UNO, chiar dacă apare ca „necunoscută” din cauza cipului CH340.</div></div>
+  <div class="q" data-a="1"><p>De ce e nevoie de Arduino Cloud Agent?</p><ol><li>Ca să scrii cod mai repede</li><li>Ca browserul să poată trimite programul pe placă prin USB</li><li>Ca să joci jocuri</li></ol><div class="why">Browserul singur nu are voie să folosească portul USB al plăcii. Agentul face legătura.</div></div>
+   <div class="q" data-a="1"><p>De ce schimbăm <code>delay(1000)</code> în <code>delay(200)</code> prima dată când încărcăm Blink pe placă?</p><ol><li>Ca placa să consume mai puțin</li><li>Ca să știm sigur că rulează programul nostru, nu cel din fabrică</li><li>Pentru că 1000 nu e voie</li></ol><div class="why">Programul din fabrică clipește o dată pe secundă. Clipitul rapid arată că a ajuns programul tău.</div></div>
+  <div class="q" data-a="2"><p>Unde scrie editorul dacă trimiterea a reușit sau ce greșeală ai?</p><ol><li>În Serial Monitor</li><li>Pe placă</li><li>În consola de jos</li></ol><div class="why">Consola, pe fond negru, arată tot ce face editorul.</div></div>
+  <div class="q" data-a="0"><p>În timpul trimiterii (Upload), LED-urile TX și RX clipesc foarte repede. Ce înseamnă?</p><ol><li>Programul trece prin cablul USB spre placă</li><li>Placa s-a stricat</li><li>E prea cald</li></ol><div class="why">TX și RX se aprind când placa primește sau trimite date.</div></div>
+ </div>
+</section>
+
 <!-- ============ VARIABILE ============ -->
 <section class="lesson" id="variabile" data-t="Variabile și greșeli" data-p="Partea 2 · Programare și Wokwi">
- <p class="kicker">Partea 2 · Lecția 5</p>
+ <p class="kicker">Partea 2 · Lecția 6</p>
  <h2>Variabile: cutii cu etichetă</h2>
  <p class="lead">O variabilă este o cutie în care păstrezi un număr. Pe cutie scrii o etichetă (numele), ca s-o găsești mai târziu.</p>
  <div class="codebox"><pre><code>int pauza = 500;          // o cutie numită "pauza", în care e 500
@@ -1174,6 +1440,24 @@ void loop() {
   delay(pauza);
 }</code></pre></div>
  <p>Acum, ca să schimbi viteza, modifici un singur număr, sus, în loc să-l cauți prin tot programul.</p>
+ <div class="box wk"><span class="t">Fă și tu, pas cu pas (în Wokwi)</span>
+ <p style="margin:0 0 6px">Programul de mai sus folosește un LED pe pinul 12. Întâi îl construim:</p>
+ <ol>
+  <li>Deschide <a href="https://wokwi.com/projects/new/arduino-uno">un proiect nou cu Arduino Uno</a>.</li>
+  <li><b>+</b> → <b>LED</b>. Trage LED-ul deasupra plăcii, aproape de pinii 12 și 13.</li>
+  <li><b>+</b> → <b>Resistor</b>. Click pe el și scrie <b>220</b> în căsuța Resistance. Trage-l lângă LED.</li>
+  <li><b>Firul 1:</b> click pe piciorul <b>A</b> al LED-ului (ține mouse-ul deasupra ca să verifici eticheta), apoi click pe pinul <b>12</b> al plăcii.</li>
+  <li><b>Firul 2:</b> click pe piciorul <b>C</b> al LED-ului, apoi click pe un capăt al rezistorului.</li>
+  <li><b>Firul 3:</b> click pe celălalt capăt al rezistorului, apoi pe pinul <b>GND</b> de lângă pinul 13 (eticheta lui începe cu „GND”). Fă firul negru.</li>
+  <li>Copiază codul de mai sus și lipește-l în locul codului din Wokwi (click în cod, Ctrl + A, Delete, Ctrl + V).</li>
+  <li>Apasă <b>▶</b>. <b>Verifică:</b> LED-ul tău stă aprins o jumătate de secundă, apoi stins o jumătate de secundă (pauza e de 500 ms).</li>
+ </ol>
+ <p style="margin:8px 0 6px"><b>Experimente</b> (de fiecare dată: ■, schimbi, ▶):</p>
+ <ol>
+  <li>Schimbă <code>int pauza = 500;</code> în <code>int pauza = 100;</code>. Cum clipește acum?</li>
+  <li>Schimbă <code>const int LED_ROSU = 12;</code> în <code>const int LED_ROSU = 13;</code>. Acum clipește LED-ul L de pe placă, iar LED-ul tău stă stins. De ce? (Programul folosește acum pinul 13.) Pune apoi 12 la loc.</li>
+  <li>Șterge <code>;</code> de la finalul rândului cu <code>int pauza</code> și apasă ▶. Citește mesajul de greșeală, apoi pune <code>;</code> la loc.</li>
+ </ol></div>
  <h3>Tipuri de cutii</h3>
  <table class="stack"><thead><tr><th>Tip</th><th>Ce ține</th><th>Exemplu</th></tr></thead><tbody>
   <tr><td><code>int</code></td><td>numere întregi</td><td><code>int lumina = 512;</code></td></tr>
@@ -1235,7 +1519,7 @@ void loop() {
 
 <!-- ============ SERIAL ============ -->
 <section class="lesson" id="serial" data-t="Serial Monitor" data-p="Partea 2 · Programare și Wokwi">
- <p class="kicker">Partea 2 · Lecția 6</p>
+ <p class="kicker">Partea 2 · Lecția 7</p>
  <h2>Serial Monitor: placa îți scrie mesaje</h2>
  <p class="lead">Placa nu are ecran, dar îți poate trimite mesaje pe calculator prin cablul USB. Le vezi în Serial Monitor. E cea mai bună unealtă de detectiv!</p>
  <div class="codebox"><pre><code>int numar = 0;
@@ -1258,6 +1542,19 @@ void loop() {
  </tbody></table>
  <div class="box idea"><span class="t">Ce înseamnă 9600?</span>Placa trimite mesajele literă cu literă, iar fiecare literă este un șir de biți (0 și 1). <b>9600</b> înseamnă 9600 de biți pe secundă, adică aproape 1000 de litere pe secundă. Unitatea se numește <b>baud</b> (citim „bod”). Placa și Serial Monitor trebuie să folosească aceeași viteză. Altfel apar semne ciudate pe ecran, ca atunci când cineva vorbește prea repede ca să-l înțelegi.</div>
  <p><b>Text sau număr?</b> Ce scrii între ghilimele (<code>"Salut"</code>) apare exact așa, ca text. Fără ghilimele, <code>Serial.println(numar)</code> afișează <b>valoarea</b> din cutia <code>numar</code> (de exemplu 7), nu cuvântul „numar”.</p>
+ <div class="box wk"><span class="t">Fă și tu, pas cu pas (în Wokwi)</span>
+ <ol>
+  <li>Deschide <a href="https://wokwi.com/projects/new/arduino-uno">un proiect nou cu Arduino Uno</a>. Pentru lecția asta nu ai nevoie de nicio piesă.</li>
+  <li>Copiază codul de mai sus și lipește-l în locul codului din Wokwi.</li>
+  <li>Apasă <b>▶</b>. În partea de jos a zonei cu placa se deschide singură o fereastră neagră: este <b>Serial Monitor</b>-ul din Wokwi.</li>
+  <li><b>Verifică:</b> întâi apare „Salut! Sunt placa ta Arduino.”, apoi, la fiecare secundă, un rând nou: „Am numarat pana la: 0”, „… 1”, „… 2” și tot așa.</li>
+ </ol>
+ <p style="margin:8px 0 6px"><b>Experimente</b> (■, schimbi, ▶):</p>
+ <ol>
+  <li>Schimbă <code>numar = numar + 1;</code> în <code>numar = numar + 2;</code>. Ce numere apar acum?</li>
+  <li>Schimbă <code>Serial.println(numar);</code> în <code>Serial.print(numar);</code>. Ce se întâmplă cu rândurile? (Se lipesc unul de altul, pentru că <code>print</code> nu trece la rând nou.) Pune apoi <code>println</code> la loc.</li>
+  <li>Scrie-ți numele în mesajul de salut, fără diacritice.</li>
+ </ol></div>
  <ul>
   <li><b>În Wokwi:</b> Serial Monitor apare singur sub placă când pornești simularea.</li>
   <li><b>În Cloud Editor:</b> apasă butonul <b>Serial Monitor</b> și alege viteza <b>9600</b>.</li>
@@ -1275,7 +1572,7 @@ void loop() {
 
 <!-- ============ DECIZII ============ -->
 <section class="lesson" id="decizii" data-t="Decizii cu if" data-p="Partea 2 · Programare și Wokwi">
- <p class="kicker">Partea 2 · Lecția 7</p>
+ <p class="kicker">Partea 2 · Lecția 8</p>
  <h2>Decizii: dacă… atunci… altfel</h2>
  <p class="lead">Programele devin inteligente când pot alege. „Dacă plouă, iau umbrela, altfel iau ochelarii de soare.” În cod scriem asta cu <code>if</code> și <code>else</code>.</p>
  <div class="codebox"><pre><code>int numar = 0;
@@ -1316,6 +1613,28 @@ if (temp &lt; 18) {
 }</code></pre></div>
  <p>Pentru <code>temp = 27</code>: 27 &lt; 18? Nu. 27 &lt; 25? Nu. Rămâne <code>else</code>: „E cald”.</p>
  <div class="box idea"><span class="t">Spațiile de la începutul rândului</span>Rândurile din acolade sunt mutate puțin la dreapta (cu 2 spații). Placa nu are nevoie de ele, dar așa vezi imediat ce aparține de fiecare <code>if</code>. Obișnuiește-te să le pui și tu.</div>
+ <div class="box wk"><span class="t">Fă și tu, pas cu pas (în Wokwi)</span>
+ <ol>
+  <li>Deschide <a href="https://wokwi.com/projects/new/arduino-uno">un proiect nou cu Arduino Uno</a>, copiază <b>primul</b> program din lecție (cel cu „Mic” și „Mare”), lipește-l și apasă <b>▶</b>.</li>
+  <li><b>Verifică:</b> în Serial Monitor apar, câte două pe secundă: Mic, Mic, Mic, Mic, Mic, Mare, Mare, Mare, Mare, Mare, apoi totul se repetă.</li>
+  <li><b>Ghicește, apoi încearcă:</b> ce se schimbă dacă scrii <code>if (numar &lt; 8)</code> în loc de <code>if (numar &lt; 5)</code>? Scrie-ți răspunsul pe o foaie, apoi ■, schimbă, ▶.</li>
+  <li>Acum programul cu temperatura. Copiază codul de mai jos, lipește-l în locul celui vechi și apasă ▶. Apoi schimbă <code>int temp = 27;</code> în 10, apoi în 20, și vezi ce scrie de fiecare dată.</li>
+ </ol>
+ <pre><code>void setup() {
+  Serial.begin(9600);
+  int temp = 27;          // schimbă numărul ăsta
+
+  if (temp &lt; 18) {
+    Serial.println("E frig");
+  } else if (temp &lt; 25) {
+    Serial.println("E placut");
+  } else {
+    Serial.println("E cald");
+  }
+}
+
+void loop() {
+}</code></pre></div>
  <h3>Semnele de comparare</h3>
  <table class="stack"><thead><tr><th>Semn</th><th>Înseamnă</th><th>Exemplu adevărat</th></tr></thead><tbody>
   <tr><td><code>==</code></td><td>este egal cu</td><td><code>3 == 3</code></td></tr>
@@ -1338,7 +1657,7 @@ if (temp &lt; 18) {
 
 <!-- ============ REPETITII ============ -->
 <section class="lesson" id="repetitii" data-t="Repetiții și funcții" data-p="Partea 2 · Programare și Wokwi">
- <p class="kicker">Partea 2 · Lecția 8</p>
+ <p class="kicker">Partea 2 · Lecția 9</p>
  <h2>Repetiții cu for și funcțiile tale</h2>
  <p class="lead">Când vrei să faci ceva de un anumit număr de ori, nu scrii codul de 10 ori. Folosești o buclă <code>for</code>.</p>
  <div class="codebox"><pre><code>void setup() {
@@ -1358,6 +1677,13 @@ void loop() {
   <tr><td><code>i &lt;= 5</code></td><td>înainte de fiecare tură</td><td>întreabă „mai continuăm?”. Dacă răspunsul e fals, bucla se termină.</td></tr>
   <tr><td><code>i++</code></td><td>după fiecare tură</td><td>crește <code>i</code> cu 1</td></tr>
  </tbody></table>
+ <div class="box wk"><span class="t">Fă și tu, pas cu pas (în Wokwi)</span>
+ <ol>
+  <li>Deschide <a href="https://wokwi.com/projects/new/arduino-uno">un proiect nou cu Arduino Uno</a>, lipește programul cu <code>for</code> de mai sus și apasă <b>▶</b>.</li>
+  <li><b>Verifică:</b> în Serial Monitor apar „Pasul 1” … „Pasul 5” și „Gata!”, o singură dată, pentru că bucla e în <code>setup()</code>.</li>
+  <li>Schimbă <code>i &lt;= 5</code> în <code>i &lt;= 10</code>. Câți pași apar?</li>
+  <li>Schimbă <code>i++</code> în <code>i = i + 2</code>. Ce numere apar acum?</li>
+ </ol></div>
  <h3>Bucla <code>while</code>: cât timp…</h3>
  <p><code>while</code> repetă ce e în acolade <b>cât timp</b> condiția e adevărată. Nu are numărător: o folosești când nu știi dinainte de câte ori se va repeta.</p>
  <div class="codebox"><pre><code>int numar = 1;
@@ -1388,6 +1714,13 @@ void loop() {
   delay(1500);
 }</code></pre></div>
 
+ <div class="box wk"><span class="t">Fă și tu, pas cu pas (în Wokwi)</span>
+ <ol>
+  <li>Deschide <a href="https://wokwi.com/projects/new/arduino-uno">un proiect nou cu Arduino Uno</a>, lipește programul cu <code>clipeste</code> și apasă <b>▶</b>. Nu ai nevoie de piese: programul folosește LED-ul L de pe placă.</li>
+  <li><b>Verifică:</b> LED-ul L clipește repede de 3 ori, face o pauză, clipește o dată, face o pauză, și tot așa.</li>
+  <li>Schimbă <code>clipeste(3);</code> în <code>clipeste(5);</code>.</li>
+  <li>Adaugă în <code>loop()</code>, chiar înainte de ultima acoladă <code>}</code>, două rânduri noi: <code>clipeste(2);</code> și <code>delay(1500);</code>. Ce secvență vezi acum?</li>
+ </ol></div>
  <h3>Cum funcționează ingredientele (parametrii)</h3>
  <p>În <code>void clipeste(int deCateOri)</code>, <code>deCateOri</code> este un <b>parametru</b>: o cutie care primește numărul pus între paranteze când chemi funcția. Când scrii <code>clipeste(3)</code>, în cutia <code>deCateOri</code> intră 3, iar bucla <code>for</code> se repetă de 3 ori.</p>
  <h3>Funcții care dau un răspuns</h3>
@@ -1421,20 +1754,22 @@ void loop() {
  <p class="kicker">Partea 2 · Proiect</p>
  <div class="proj"><h3>Proiectul 1: Semaforul</h3><p>Construiești un semafor adevărat, cu 3 LED-uri, iar apoi îi adaugi un buton pentru pietoni.</p></div>
  <div class="need"><span>3 LED-uri: roșu, galben, verde</span><span>3 rezistori de 220 Ω</span><span>1 buton (pentru varianta 2)</span><span>Fire: 4 (6 cu butonul)</span></div>
- <h3>Legăturile</h3>
- <table class="wire stack"><thead><tr><th>De la (placă)</th><th>La</th><th>Observații</th></tr></thead><tbody>
-  <tr><td>Pin 12</td><td>piciorul lung al LED-ului roșu</td><td>piciorul scurt → rezistor 220 Ω → șina GND</td></tr>
-  <tr><td>Pin 11</td><td>piciorul lung al LED-ului galben</td><td>piciorul scurt → rezistor 220 Ω → șina GND</td></tr>
-  <tr><td>Pin 10</td><td>piciorul lung al LED-ului verde</td><td>piciorul scurt → rezistor 220 Ω → șina GND</td></tr>
-  <tr><td>GND</td><td>șina albastră (−) a breadboard-ului</td><td>un singur fir pentru tot GND-ul</td></tr>
- </tbody></table>
- <div class="box idea"><span class="t">Cum pui un LED pe breadboard, fără fire în plus</span>Firul de la pin intră în coloana unde e piciorul lung. Piciorul scurt stă în coloana vecină. Din coloana piciorului scurt, rezistorul „sare” direct în șina GND. Așa ai nevoie de un singur fir pentru fiecare LED.</div>
- <h3>Pasul 1: construiește în Wokwi</h3>
+ <h3>Pasul 1: construiește semaforul în Wokwi</h3>
  <ol class="steps">
-  <li>Proiect nou Arduino Uno. Adaugă 3 LED-uri. Click pe fiecare și alege culoarea (red, yellow, green).</li>
-  <li>Adaugă 3 rezistori. Click pe fiecare și pune valoarea 220.</li>
-  <li>Trage firele ca în tabel: pin → <b>A</b> (anodul LED-ului), <b>C</b> (catodul) → rezistor → GND.</li>
+  <li>Deschide <a href="https://wokwi.com/projects/new/arduino-uno">un proiect nou cu Arduino Uno</a>.</li>
+  <li>Apasă <b>+</b> → <b>LED</b> de trei ori. Cele trei LED-uri apar unul peste altul, în colțul din stânga sus: trage-le pe rând deasupra plăcii, unul lângă altul.</li>
+  <li>Click pe primul LED și alege pătrățelul <b>roșu</b> (0). Pe al doilea, <b>galben</b> (3). Pe al treilea, <b>verde</b> (1).</li>
+  <li>Apasă <b>+</b> → <b>Resistor</b> de trei ori. La fiecare: click pe el și scrie <b>220</b> la Resistance. Pune câte unul sub fiecare LED.</li>
+  <li>Trage firele exact ca în tabelul de mai jos. Ține mouse-ul deasupra fiecărui pin ca să-i verifici eticheta înainte să dai click.</li>
  </ol>
+ <table class="wire stack"><thead><tr><th>Firul</th><th>De la</th><th>La</th></tr></thead><tbody>
+  <tr><td>1</td><td>piciorul <b>A</b> al LED-ului roșu</td><td>pinul <b>12</b></td></tr>
+  <tr><td>2</td><td>piciorul <b>A</b> al LED-ului galben</td><td>pinul <b>11</b></td></tr>
+  <tr><td>3</td><td>piciorul <b>A</b> al LED-ului verde</td><td>pinul <b>10</b></td></tr>
+  <tr><td>4, 5, 6</td><td>piciorul <b>C</b> al fiecărui LED</td><td>un capăt al rezistorului de sub el</td></tr>
+  <tr><td>7, 8, 9</td><td>celălalt capăt al fiecărui rezistor</td><td>un pin <b>GND</b> (poți lega mai multe fire la același GND)</td></tr>
+ </tbody></table>
+ <p>În Wokwi firele nu costă nimic, așa că folosim câte vrem. Pe breadboard-ul adevărat vom folosi doar 4, cu un truc.</p>
  <h3>Codul, varianta 1</h3>
  <div class="codebox"><pre><code>const int ROSU = 12;
 const int GALBEN = 11;
@@ -1462,14 +1797,46 @@ void loop() {
   delay(5000);
   digitalWrite(ROSU, LOW);
 }</code></pre></div>
- <h3>Pasul 2: construiește-l de-adevăratelea</h3>
+ <h3>Pornește și verifică în Wokwi</h3>
  <ol class="steps">
-  <li>Cu placa scoasă din USB, pune LED-urile și rezistorii pe breadboard.</li>
-  <li>Pune cele 4 fire. Verifică fiecare fir cu degetul.</li>
-  <li>Conectează placa, copiază codul în Cloud Editor și apasă Upload.</li>
+  <li>Apasă <b>Copiază</b> la codul de mai sus, apoi în Wokwi: click în cod, <b>Ctrl + A</b>, <b>Delete</b>, <b>Ctrl + V</b>.</li>
+  <li>Apasă <b>▶</b>.</li>
+  <li><b>Verifică:</b> verdele stă aprins 5 secunde, apoi galbenul 2 secunde, apoi roșul 5 secunde, apoi totul o ia de la capăt.</li>
+  <li>Se aprinde altă culoare decât te așteptai? Verifică în tabel ce LED e legat la ce pin. Nu se aprinde unul deloc? Verifică dacă firul lui pornește din piciorul A, nu din C.</li>
  </ol>
+
+ <h3>Pasul 2: construiește-l de-adevăratelea, pe breadboard</h3>
+ <p>Lucrează cu placa <b>scoasă din USB</b>. Folosim jumătatea de sus a breadboard-ului (rândurile a–e) și <b>șina − de sus</b>. Fiecare LED stă cu piciorul lung într-o coloană și cu piciorul scurt în coloana de alături. Rezistorul pleacă din coloana piciorului scurt și „sare” direct în șină: așa nu mai ai nevoie de fire pentru minus.</p>
+ <ol class="steps">
+  <li><b>LED-ul roșu:</b> piciorul lung în <b>e10</b>, piciorul scurt în <b>e11</b>.</li>
+  <li><b>Rezistorul lui:</b> un picior în <b>a11</b> (aceeași coloană cu piciorul scurt), celălalt îndoit direct în <b>șina −</b> de sus.</li>
+  <li><b>LED-ul galben:</b> piciorul lung în <b>e15</b>, scurtul în <b>e16</b>. Rezistorul: din <b>a16</b> în șina −.</li>
+  <li><b>LED-ul verde:</b> piciorul lung în <b>e20</b>, scurtul în <b>e21</b>. Rezistorul: din <b>a21</b> în șina −.</li>
+  <li><b>Fir 1:</b> de la pinul <b>12</b> al plăcii la <b>c10</b> (coloana piciorului lung al LED-ului roșu).</li>
+  <li><b>Fir 2:</b> de la pinul <b>11</b> la <b>c15</b>.</li>
+  <li><b>Fir 3:</b> de la pinul <b>10</b> la <b>c20</b>.</li>
+  <li><b>Fir 4 (negru):</b> de la un pin <b>GND</b> al plăcii la <b>șina −</b> de sus.</li>
+  <li><b>Verifică cu degetul</b> drumul fiecărui LED. Pentru roșu: pinul 12 → firul → c10 → coloana 10 → LED → coloana 11 → rezistorul → șina − → firul negru → GND. Un cerc închis!</li>
+  <li>Conectează placa prin USB. În Cloud Editor: <b>CREATE → New Sketch</b>, numește-l <code>semafor</code>, lipește codul, apasă <b>✓ Verify</b>, alege placa și portul, apoi <b>→ Upload</b> (pașii exacți sunt în lecția <a href="#cloud-editor">Programul pe placa adevărată</a>).</li>
+ </ol>
+ <div class="box warn"><span class="t">Nu se aprinde un LED?</span>Scoate placa din USB și verifică: piciorul lung e în coloana firului? Rezistorul e în coloana piciorului scurt? Rezistorul atinge chiar șina −, cea legată cu firul negru? Încearcă să întorci LED-ul: poate piciorul lung și cel scurt sunt inversate.</div>
  <h3>Varianta 2: butonul pentru pietoni</h3>
- <p>Adaugă un buton peste șanțul breadboard-ului: un picior la <b>pinul 2</b>, piciorul din partea opusă la <b>GND</b>. Acum, când un pieton apasă butonul, verdele se termină mai repede.</p>
+ <p>Acum, când un pieton apasă butonul, verdele se termină mai repede. Codul îl găsești mai jos.</p>
+ <h4>În Wokwi</h4>
+ <ol class="steps">
+  <li>În proiectul semaforului, apasă <b>+</b> → <b>Pushbutton</b> și trage butonul lângă placă.</li>
+  <li>Ține mouse-ul deasupra picioarelor lui: etichetele încep cu <b>1</b> sau cu <b>2</b> (de exemplu „1.l” și „2.r”). Butonul leagă partea 1 cu partea 2 doar cât e apăsat.</li>
+  <li><b>Fir:</b> de la un picior „1…” la pinul <b>2</b> al plăcii.</li>
+  <li><b>Fir:</b> de la un picior „2…” la un pin <b>GND</b>.</li>
+  <li>Înlocuiește codul cu varianta 2 de mai jos și apasă ▶. Cât e verde, dă click pe buton: după o secundă vine galbenul.</li>
+ </ol>
+ <h4>Pe breadboard</h4>
+ <ol class="steps">
+  <li>Scoate placa din USB. Pune butonul <b>călare peste șanț</b>, cu picioarele în coloanele <b>25</b> și <b>27</b> (sus în e, jos în f), la fel ca în <a href="#primul-circuit">primul tău circuit</a>.</li>
+  <li><b>Fir 5:</b> de la pinul <b>2</b> al plăcii la <b>a25</b>, coloana piciorului din stânga sus al butonului.</li>
+  <li><b>Fir 6:</b> de la <b>j27</b>, coloana piciorului din dreapta jos, la alt pin <b>GND</b> al plăcii (placa are trei pini GND). Am folosit picioarele de pe diagonală, care sunt sigur pe părți diferite ale butonului.</li>
+  <li>Conectează placa și încarcă varianta 2 cu Cloud Editor.</li>
+ </ol>
  <div class="codebox"><pre><code>const int ROSU = 12;
 const int GALBEN = 11;
 const int VERDE = 10;
@@ -3182,6 +3549,9 @@ document.querySelectorAll('pre').forEach(pre => {
   });
   box.appendChild(b);
 });
+
+/* ---------- linkurile externe se deschid într-o filă nouă ---------- */
+document.querySelectorAll('a[href^="http"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
 
 /* ---------- quiz ---------- */
 function qid(lesson, i) { return lesson.id + ':' + i; }
